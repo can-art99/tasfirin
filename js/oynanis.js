@@ -38,9 +38,13 @@ function ver(m,u){ // ürünü müşteriye ver
 const XM=m=>[330,610,890][m.yer];
 
 /* ============ GİRDİ ============ */
-function yerel(e){let x=e.clientX,y=e.clientY;if(rot)[x,y]=[y,innerWidth-x];return{x:(x-ox)/S,y:(y-oy)/S}}
+function yerel(e){
+ const r=cv.getBoundingClientRect?.();
+ let x=e.clientX,y=e.clientY;
+ if(r&&r.width&&r.height){x=(x-r.left)*innerWidth/r.width;y=(y-r.top)*innerHeight/r.height}
+ if(rot)[x,y]=[y,innerWidth-x];return{x:(x-ox)/S,y:(y-oy)/S}}
 const ic=(p,x,y,w,h)=>p.x>x&&p.x<x+w&&p.y>y&&p.y<y+h;
-const BT={gec:[1078,8,194,72],ses:[1000,10,66,66],ana:[490,392,300,92]};
+const BT={gec:[1078,8,194,72],ses:[1000,10,66,66],ana:[70,392,300,92]};
 const rafX=i=>RAF.x+RAF.w*(1+2*(i%3))/6,sepetX=i=>292+i*80;
 const kurekP=k=>{const t=k.t,e=t*t*(3-2*t);return{x:k.x,y:lerp(455,292,e),o:lerp(1,.8,e),b:lerp(1,.62,e)}};
 function dizili(u){let top=u.reduce((a,i)=>a+AYAR.urun[i.tip].boy,0),y=-top/2;u.forEach(i=>{const b=AYAR.urun[i.tip].boy;i.hy=y+b/2;y+=b;if(i.ly===undefined)i.ly=i.hy})}
@@ -49,10 +53,47 @@ function kuregeKoy(u){const k=G.kurek;if(!sigar(k.u,u)){yaz('Kürek doldu',k.x,3
 function rafaKoy(u){if(G.raf.length>=9){yaz('Raf doldu',400,200);Ses.cal('olmadi');return false}
  const [ad,p]=pisme(u.b);if(u.b>1.65)G.ozet.yanik++;G.raf.push(u);Ses.cal('tahta');yaz(ad,RAF.x+RAF.w/2,149,p===1?'#ffe08a':'#fff3d6');return true}
 let d=null; // etkin sürükleme
-cv.addEventListener('pointerdown',e=>{if(d)return;try{cv.setPointerCapture(e.pointerId)}catch(_){}
- Ses.basla();const p=yerel(e);d={id:e.pointerId,bx:p.x,by:p.y,x:p.x,y:p.y,ne:null};
+// Menüdeki gerçek düğme çizilen düğmeyle aynı yerde. Tek dokunuş bir gün açar.
+const gunDugme=document.querySelector?.('#gun-ac');
+let sonDugme='';
+function dugmeYerlestir(){
+ if(!gunDugme)return;
+ const aktif=G.ekran==='giris'||G.ekran==='ozet';
+ if(!aktif){gunDugme.hidden=true;sonDugme='';return}
+ const [x,y,w,h]=BT.ana,X=ox+x*S,Y0=oy+y*S;
+ const imza=[G.ekran,X,Y0,S,rot,innerWidth].join('/');
+ if(sonDugme===imza)return;
+ sonDugme=imza;
+ Object.assign(gunDugme.style,{
+  width:(w*S)+'px',height:(h*S)+'px',
+  transform:rot?'translate('+(innerWidth-Y0)+'px,'+X+'px) rotate(90deg)':'translate('+X+'px,'+Y0+'px)'
+ });
+ gunDugme.setAttribute('aria-label',G.ekran==='giris'?'Dükkânı aç':'Yeni gün');
+ gunDugme.hidden=false;
+}
+function dukkanAc(sesli=true){
+ if(G.ekran==='oyun')return;
+ d=null;
+ gunBasla();
+ dugmeYerlestir();
+ // Tarayıcı ses izni istemeden önce ilk oyun karesini hazırla.
+ ciz();
+ if(sesli){Ses.basla();Ses.cal('tikla')}
+}
+gunDugme?.addEventListener('click',()=>dukkanAc());
+cv.addEventListener('click',e=>{
+ if(G.ekran!=='oyun'&&ic(yerel(e),...BT.ana))dukkanAc();
+});
+cv.addEventListener('lostpointercapture',e=>{if(d?.id===e.pointerId)d=null});
+addEventListener('blur',()=>{d=null});
+cv.addEventListener('pointerdown',e=>{
+ const p=yerel(e);
  if(ic(p,...BT.ses)){Ses.sus();Ses.cal('tikla');return}
- if(G.ekran!=='oyun'){if(ic(p,...BT.ana)){Ses.cal('tikla');gunBasla()}return}
+ if(G.ekran!=='oyun'){if(ic(p,...BT.ana))dukkanAc();return}
+ if(d)return;
+ try{cv.setPointerCapture(e.pointerId)}catch(_){}
+ d={id:e.pointerId,bx:p.x,by:p.y,x:p.x,y:p.y,ne:null};
+ Ses.basla();
  if(ic(p,...BT.gec)){G.gor=G.gor==='firin'?'dukkan':'firin';G.kayma=1;G.yazi=[];Ses.cal('tikla');return}
  if(G.gor==='dukkan'){
   for(let i=0;i<G.raf.length;i++)if(Math.hypot(p.x-sepetX(i),p.y-500)<52){d.ne='mal';d.u=G.raf[i];d.kay='raf';d.i=i;Ses.cal('tikla');return}
@@ -138,7 +179,7 @@ function guncel(dt){
   else if(p.tur==='komur'){p.t+=dt*1.9;const t=cl(p.t);p.x=lerp(p.x0,838,t);p.y=lerp(p.y0,306,t)-Math.sin(t*Math.PI)*110;if(p.t>=1){p.o=0;G.yakit=cl(G.yakit+20,0,112);Ses.cal('komur');for(let i=0;i<8;i++)G.par.push({tur:'kiv',x:838,y:290,vx:rnd(-40,90),vy:rnd(-150,-50),o:1})}}
   else if(p.tur==='kiv'){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=120*dt;p.o-=dt*1.5}}
  G.par=G.par.filter(p=>p.o>0);
- if(Ses.ac)Ses.ates.gain.setTargetAtTime(G.ekran==='oyun'?(G.gor==='firin'?.2:.06)*cl(G.isi/80,.2,1):0,Ses.ac.currentTime,.3);
+ Ses.atesSesi(G.ekran==='oyun'?(G.gor==='firin'?.2:.06)*cl(G.isi/80,.2,1):0);
  if(G.ekran!=='oyun')return;
  G.t+=dt;G.yakit=Math.max(8,G.yakit-dt*.95);G.isi+=(G.yakit-G.isi)*dt*.22;
  const hiz=G.isi<25?.15:lerp(.35,1.55,cl((G.isi-25)/75));

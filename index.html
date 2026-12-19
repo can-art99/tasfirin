@@ -8,16 +8,20 @@
 :root{color-scheme:dark}
 html,body{margin:0;height:100%;background:#c8e5dc;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;font-family:"Baloo 2",sans-serif}
+#gun-ac{position:fixed;z-index:1;inset:0 auto auto 0;transform-origin:0 0;border:0;padding:0;background:transparent;appearance:none;touch-action:manipulation;cursor:pointer;border-radius:14px;-webkit-tap-highlight-color:transparent}
+#gun-ac:focus-visible{outline:3px solid #27645f;outline-offset:2px}
+#gun-ac:active{background:rgba(85,44,25,.10)}
 </style></head><body>
 <canvas id="c" role="img" aria-label="Taş Fırın: yatay oynanan fırıncılık oyunu. Dokunarak ve sürükleyerek oynanır."></canvas>
-<script src="js/ayarlar.js?v=4"></script>
-<script src="js/temel.js?v=4"></script>
-<script src="js/ses.js?v=4"></script>
-<script src="js/ustalik.js?v=4"></script>
-<script src="js/oynanis.js?v=4"></script>
-<script src="js/cizim.js?v=4"></script>
-<script src="js/pastel.js?v=4"></script>
-<script src="js/arkaplan.js?v=4"></script>
-<script src="js/sahneler.js?v=4"></script>
-<script src="js/baslat.js?v=4"></script>
+<button type="button" id="gun-ac" aria-label="Dükkânı aç" hidden></button>
+<script src="js/ayarlar.js?v=5"></script>
+<script src="js/temel.js?v=5"></script>
+<script src="js/ses.js?v=5"></script>
+<script src="js/ustalik.js?v=5"></script>
+<script src="js/oynanis.js?v=5"></script>
+<script src="js/cizim.js?v=5"></script>
+<script src="js/pastel.js?v=5"></script>
+<script src="js/arkaplan.js?v=5"></script>
+<script src="js/sahneler.js?v=5"></script>
+<script src="js/baslat.js?v=5"></script>
 </body></html>
