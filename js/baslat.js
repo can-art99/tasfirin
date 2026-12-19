@@ -1,5 +1,5 @@
 /* ============ DÖNGÜ ============ */
-function boyut(){const iw=innerWidth,ih=innerHeight;rot=ih>iw&&matchMedia('(pointer:coarse)').matches;const vw=rot?ih:iw,vh=rot?iw:ih;dpr=Math.min(3,devicePixelRatio||1);cv.width=iw*dpr;cv.height=ih*dpr;S=Math.min(vw/W,vh/H);ox=(vw-W*S)/2;oy=(vh-H*S)/2;ex=ox/S;ey=oy/S;arkalar()}
+function boyut(){const iw=innerWidth,ih=innerHeight;rot=ih>iw&&matchMedia('(pointer:coarse)').matches;const vw=rot?ih:iw,vh=rot?iw:ih;dpr=Math.min(3,devicePixelRatio||1);cv.width=iw*dpr;cv.height=ih*dpr;S=Math.min(vw/W,vh/H);ox=(vw-W*S)/2;oy=(vh-H*S)/2;ex=ox/S;ey=oy/S;yerlesim();arkalar()}
 function ciz(){g=g0;g.setTransform(dpr,0,0,dpr,0,0);if(rot){g.translate(innerWidth,0);g.rotate(Math.PI/2)}g.translate(ox,oy);g.scale(S,S);
  if(G.ekran==='giris')giris();else if(G.ekran==='ozet')ozet();else{g.save();if(!az&&G.kayma)g.translate(0,(G.gor==='firin'?1:-1)*G.kayma**2*60);G.gor==='firin'?sahneFirin():sahneDukkan();g.restore();ust();
   if(d&&d.ne==='mal')urun(d.u,d.x,d.y-10,d.kay==='tez'?1.5:1.1);

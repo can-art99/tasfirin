@@ -16,12 +16,10 @@ function kova(x,y,w1,w2,h,c){yerGolge(x+6,y+h+2,w2*.56,11);boya(P2(`M${x-w1/2},$
 function kasa(x,y,w,h){yerGolge(x+w/2+6,y+h/2+10,w*.54,h*.54);boya(kd(x,y,w,h,12),'#cf9263',{d:8});boya(kd(x+11,y+11,w-22,h-22,7),'#b27350',{g:0,w:1.8});
  const p=kd(x+16,y+18,w-32,h-34,8,2.5);boya(p,'#fff7e8',{d:6,w:1.8});g.save();g.clip(p);for(const q of[x+28,x+36,x+w-40,x+w-32]){g.fillStyle='#8fc0bb';g.fillRect(q,y,4,h)}g.restore()}
 function arkaFirin(){
- cini(-ey,216);
- R(22,196,752,13,0,'rgba(60,40,70,.14)');for(const x of[60,400,730])boya(P2(`M${x-10},194L${x+10},194L${x+3},214L${x-3},214Z`),'#b27350',{g:0});boya(kd(18,176,760,19,5),'#dda878',{d:5});
- tahtalar(-ex,214,780+ex,H+ey-214,7,'#dfa98e','#e8bb9e');boya(P2(`M${-ex-5},209L782,209L782,221L${-ex-5},221Z`),'#eac096',{g:0});
- for(const a of KASALAR)kasa(24,a.y,170,a.h);
- R(220,237,334,343,21,'#62243a2a');boya(kd(214,228,330,344,20,2),'#fae1c4',{d:9,k:'#a0522d'});damar(221,235,315,330);for(let i=0;i<9;i++){const y=256+i*36;cizgi(`M${230+sr()*40},${y}q${80+sr()*60},${(sr()-.5)*16} ${170+sr()*70},${(sr()-.5)*8}`,1,'#d9b07c55')}leke(380,408,130,120,'#fffdf6',.75);leke(330,330,70,40,'#fffdf6',.5);
- kova(650,492,112,92,92,'#b4c8ca');Y('Çöp',650,546,24,INK);
+ cini(-ey,115);
+ tahtalar(-ex,109,777+ex,H+ey-109,8,'#dfaa90','#e9bca0');
+ boya(kutu(-ex-4,100,780+ex,15,3),'#f1ceab',{d:4});
+ tezgahCiz();
  // zemin
  R(780,360,W+ex-780,H+ey-360,0,'#8aa6aa');g.save();g.beginPath();g.rect(782,360,W+ex-780,H+ey);g.clip();for(let y=376,r=0;y<H+ey;y+=72,r++)for(let x=720+(r%2?-62:0);x<W+ex;x+=124){const p=kd(x+1,y+1,122,70,5,1);g.fillStyle=mix('#8fadb0','#9ab7b8',sr());g.fill(p);g.save();g.clip(p);leke(x+80,y+52,60,24,'#5f7f88',.25);leke(x+34,y+16,46,16,'#f0f6ee',.25);g.restore();kontur(p,1.5,'#66848b')}g.restore();
  // tuğla gövde
@@ -35,6 +33,7 @@ function arkaFirin(){
  R(780,372,W+ex-780,15,0,'rgba(50,40,70,.2)');boya(P2(`M776,344L${W+ex+9},344L${W+ex+9},372L776,372Z`),'#f3e6cf',{d:6});cizgi(`M776,353L${W+ex},353`,1.2,'#c9ad92');for(const x of[900,1030,1165])cizgi(`M${x},353L${x},371`,1.5,'#a88a78');
  // ısı göstergesi yatağı
  boya(kutu(866,86,304,36,17),'#fff7e8',{g:0});const t=kutu(874,94,288,20,10);g.save();g.clip(t);R(870,94,112,20,0,'#a9cfd6');R(982,94,94,20,0,'#f6c765');R(1076,94,90,20,0,'#e27763');g.restore();kontur(t,1.8);cizgi('M982,94L982,114M1076,94L1076,114',1.8);
+ kova(831,492,84,69,89,'#b7ccca');Y('Çöp',831,544,22,INK);
  kova(1223,480,102,80,100,'#c3ccc8');cizgi('M1182,512Q1223,522 1264,512',1.5,'#8d9a98');for(const[a,b,r]of[[1192,474,16],[1254,474,17],[1222,466,22],[1206,454,15],[1239,453,14]])komurC(a,b,r);Y('Kömür',1223,545,24,INK)}
 function arkaDukkan(){
  cini(-ey,430);bg.cam=[224,92,800,322];
