@@ -96,7 +96,7 @@ function kisiGovde(tip){if(kisiBuf[tip])return kisiBuf[tip];const k=KISI[tip],c=
  if(tip==='dede'){b('M-46,-176C-52,-232 52,-232 46,-176Z','#a3606a',{d:6});boya(kutu(-50,-190,100,20,9),'#b9747c',{d:4});for(let i=0;i<8;i++)cizgi(`M${-40+i*11.5},-186l0,12`,1.3,'#8a4a56');b('M-43,-150C-36,-134 -24,-128 -14,-130C-6,-134 6,-134 14,-130C24,-128 36,-134 43,-150C50,-104 30,-70 0,-66C-30,-70 -50,-104 -43,-150Z','#f4eee2',{d:6});cizgi('M-18,-92q2,9 8,14M18,-92q-2,9 -8,14M0,-96l0,14',1.3,'#b9ab9c')}
  if(tip==='cocuk'){b('M-49,-150C-64,-206 -40,-226 -18,-218C-10,-232 8,-230 12,-220C34,-230 62,-208 49,-152C44,-166 38,-172 32,-180C26,-170 18,-168 10,-180C4,-168 -8,-166 -14,-180C-20,-168 -32,-168 -36,-176C-42,-168 -46,-162 -49,-150Z','#8a5b43',{d:5,i:.25})}
  g=o;olc=oo;return kisiBuf[tip]=c}
-function kisi(m){const k=KISI[m.tip],cz=m.tip==='cocuk',x=XM(m)+(1-m.gir)*-160+(m.cik>.8?(m.cik-.8)*45:0),n=G.sn+m.f,y=443+(cz?40:0)+Math.sin(n*1.7)*2+(m.cik>.45||m.gir<1?Math.abs(Math.sin(n*9))*-7:0);
+function kisi(m){const k=KISI[m.tip],cz=m.tip==='cocuk',x=XM(m)+(1-m.gir)*-160+(m.cik>.8?(m.cik-.8)*45:0),n=G.sn+m.f,y=443+SY+(cz?40:0)+Math.sin(n*1.7)*2+(m.cik>.45||m.gir<1?Math.abs(Math.sin(n*9))*-7:0);
  g.save();g.globalAlpha=cl(m.gir*2)*cl((1.3-m.cik)*3);g.translate(x,y);const o=cz?.86:.98;g.scale(o,o);g.drawImage(kisiGovde(m.tip),-130,-262,260,310);olc=1;
  const kp=(n%4.2)<.13,uz=m.kal/m.sab<.35&&m.ruh<1||m.ruh<0,eb=k.w*.4,ks={amca:'#8c857c',dede:'#d8d0c2',teyze:'#7a5244',cocuk:'#6f4534'}[m.tip]||'#4d2f2c';
  for(const s of[-1,1]){if(m.ruh>0||kp)cizgi(`M${s*eb-6},-148q6,-8 12,0`,2.9);else{E(s*eb,-151,3.9,5.2,INK);E(s*eb+1.3,-153,1.3,1.6,'#fff')}
@@ -109,10 +109,10 @@ function kisi(m){const k=KISI[m.tip],cz=m.tip==='cocuk',x=XM(m)+(1-m.gir)*-160+(
 function kagit(x,y,w,h,r,c='#fffaf0'){g.globalAlpha=.16;R(x+3,y+5,w,h,r,'#4a1f35');g.globalAlpha=1;const p=kutu(x,y,w,h,r);g.fillStyle=c;g.fill(p);kontur(p)}
 function balon(m){
  if(m.gir<.87||m.cik>.95)return;
- const x=XM(m),w=266,a=x-w/2,b=x+w/2,y=81;
+ const x=XM(m),w=266,a=x-w/2,b=x+w/2,y=94+Math.round(SY*.72);
  let size=24,l=sar(m.soz,size,240);
  while(l.length>2&&size>18)l=sar(m.soz,--size,240);
- const e=m.cik?y+66:185, h=e-y;
+ const e=m.cik?y+66:y+104, h=e-y;
  const p=P2(`M${a+16},${y}H${b-16}q16,0 16,16V${e-16}q0,16 -16,16H${x+12}l-12,12 -12,-12H${a+16}q-16,0 -16,-16V${y+16}q0,-16 16,-16Z`);
  g.save();g.translate(2,5);g.fillStyle='#48233329';g.fill(p);g.restore();
  g.fillStyle='#fffaf4';g.fill(p);kontur(p);

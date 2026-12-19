@@ -19,6 +19,24 @@ Pideye tırnak atmak için parmağını hamurda çapraz kaydır. Ters yönde de 
 | `pastel.js` | Tezgâh ve ürün çizimleri |
 | `arkaplan.js` | Fırın ve dükkân arka planı |
 | `sahneler.js` | Ekranlar, göstergeler, ipuçları |
+| `giris.js` | Yükleme ekranı ve dükkânın sokaktan görünüşü |
 | `baslat.js` | Boyutlandırma ve oyun döngüsü |
 
 Derleme adımı yok. Bir dosya değişince `index.html` içindeki `?v=` sayısı artırılır, yoksa telefon eski sürümü gösterebilir.
+
+Yazı tipi (Baloo 2) `font/` klasöründe, açık lisanslıdır.
+
+## Ekran düzeni
+
+Genişlik 1280 birimdir, yükseklik telefonun oranına göre 592 ile 790 arasında değişir. Tezgâhtaki her parçanın yeri `ustalik.js` içindeki `yerlesim()` ile hesaplanır; dokunma alanları aynı ölçüleri kullanır.
+
+## Sıradaki ürün fikirleri
+
+| Ürün | Etkileşim |
+|---|---|
+| Açma | Hamuru iki ucundan burup birleştirme |
+| Poğaça | İç harcı koyup kenarlarını kapatma |
+| Tahinli çörek | Tahin sürüp spiral sarma |
+| Çatal | Hamuru üç parçalı şekillendirme |
+| Kaşarlı pide | Kaşarı rendeleyip dağıtma |
+| Ramazan pidesi | Parmakla desen yapıp yumurta sarısı sürme |

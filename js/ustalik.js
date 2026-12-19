@@ -1,23 +1,26 @@
 /* Tarifler. Miktar bir kilit değil, yalnızca özel siparişlerde değerlendirilir. */
 // Çizimle dokunma alanları aynı ölçüleri kullanır.
-const KASALAR = ['somun','simit','pide'].map((tip,i)=>({tip,y:208+i*126,h:117}));
+const KASALAR = ['somun','simit','pide'].map(tip=>({tip}));
 const KASELER = [{tur:'susam',ad:'Susam'},{tur:'corek',ad:'Çörekotu'}];
-const TH={x:492,y:369,o:3.06}, RAF={}, JILET={}, GERI=[], ISLEM=[];
-const COP=[781,466,102,124];
+const TH={x:492,y:369,o:3.06}, RAF={}, JILET={}, GERI=[], ISLEM=[], COP=[], KOVA=[];
+const UST=90, ARA=12, KX=1018; // üst şeridin altı, boşluk, küreğin durduğu yer
+// Soldan sağa iş akışı: hamur kasaları, tezgâh, fırın. Pişenler sepeti fırının yanında.
 function yerlesim(){
-  const bos=Math.min(170,ex*.88),sol=14-bos,gen=197+bos*.43;
-  for(const a of KASALAR)Object.assign(a,{x:sol,w:gen});
-  Object.assign(RAF,{x:sol,w:gen,y:85,h:107});
-  const x=sol+gen+14,w=753-x;
-  Object.assign(TH,{sol:x,w,x:x+w/2,y:369,o:3.06});
-  const kap=(w-22)*.36;
-  KASELER.forEach((b,i)=>Object.assign(b,{x:x+i*(kap+11),y:85,w:kap,h:107}));
-  Object.assign(JILET,{x:x+2*(kap+11),y:85,w:w-2*(kap+11),h:107});
-  GERI.splice(0,4,TH.x-215,505,146,60);
-  ISLEM.splice(0,4,TH.x-56,505,271,60);
+  const alt=H-14,bos=Math.min(170,ex*.88),sol=14-bos,gen=188+bos*.36;
+  const kh=(alt-UST-2*ARA)/3;
+  KASALAR.forEach((a,i)=>Object.assign(a,{x:sol,w:gen,y:UST+i*(kh+ARA),h:kh}));
+  const x=sol+gen+14,w=758-x,sh=100+DY*.14,kap=Math.max(102,(w-3*ARA)*.205);
+  [...KASELER,JILET].forEach((b,i)=>Object.assign(b,{x:x+i*(kap+ARA),y:UST,w:kap,h:sh}));
+  const rx=x+3*(kap+ARA);Object.assign(RAF,{x:rx,w:x+w-rx,y:UST,h:sh});
+  const ust=UST+sh+ARA,bh=62,h=alt-bh-ARA-ust;
+  Object.assign(TH,{sol:x,w,ust,h,x:x+w/2,y:ust+38+(h-46)/2,o:Math.min((h-54)/80,(w-50)/112,3.9)});
+  GERI.splice(0,4,x,alt-bh,150,bh);
+  ISLEM.splice(0,4,x+150+ARA,alt-bh,w-150-ARA,bh);
+  COP.splice(0,4,792,456+DY,112,128);
+  KOVA.splice(0,4,1128,432+DY,120,158);
 }
-const tahtada=p=>ic(p,TH.sol,205,TH.w,373);
-const calismaAlani=p=>ic(p,TH.sol,209,TH.w,296);
+const tahtada=p=>ic(p,TH.sol,TH.ust,TH.w,TH.h);
+const calismaAlani=p=>ic(p,TH.sol,TH.ust,TH.w,TH.h);
 const kutuda=(p,b)=>ic(p,b.x,b.y,b.w,b.h);
 const hamurKoord=p=>[(p.x-TH.x)/TH.o,(p.y-TH.y)/TH.o];
 
@@ -112,19 +115,20 @@ function taneBirak(u,x,y){
     // Çizim bütçesi sınırlı, sayım ve serpmeye devam etmek serbest.
     if(u.sus.length<240)u.sus.push(tane);
     else u.sus[(u.adet.susam+u.adet.corek-1)%240]=tane;
-  }else if(Math.abs(x-TH.x)<202&&Math.abs(y-TH.y)<124){
+  }else if(Math.abs(x-TH.x)<TH.w*.42&&Math.abs(y-TH.y)<TH.h*.42){
     G.dok.push([x,y,aci,siyah]);if(G.dok.length>72)G.dok.shift();
   }
 }
 function serp(u,x,y){
-  if(Math.abs(x-TH.x)>203||Math.abs(y-TH.y)>125)return;
+  if(Math.abs(x-TH.x)>TH.w*.43||Math.abs(y-TH.y)>TH.h*.43)return;
   taneBirak(u,x,y);taneBirak(u,x+rnd(-14,14),y+rnd(-14,14));
   Ses.cal('susam',.065);
 }
 function islemeBasla(p,u){
-  if(!u||!['tirnak','serp'].includes(u.as))return false;
+  if(!u)return ic(p,...GERI)||ic(p,...ISLEM);
   if(ic(p,...GERI)){d.ne='geri';return true}
-  if(ic(p,...ISLEM)){d.ne='islem';return true}
+  if(ic(p,...ISLEM)){d.ne=['tirnak','serp','hazir'].includes(u.as)?'islem':null;return true}
+  if(!['tirnak','serp'].includes(u.as))return false;
   if(u.as==='serp'){
     const kase=KASELER.find(b=>kutuda(p,b));
     if(kase){u.serpme=kase.tur;d.ne='serp';d.artik=0;Ses.cal('tikla');return true}
@@ -149,13 +153,14 @@ function islemSur(d,u,p,m){
 
 function islemOnayla(u){
   if(u.as==='tirnak'){
-    if(!u.iz.length){yaz('Çapraz kaydır',TH.x,360);return}
+    if(!u.iz.length){yaz('Çapraz kaydır',TH.x,TH.y);return}
     u.as='serp';Ses.cal('tahta');
-  }else if(u.as==='serp'){tasi(u,'tez',kuregeKoy);if(!G.tez)u.gecmis=[]}
+  }else if(u.as==='serp'||u.as==='hazir'){tasi(u,'tez',kuregeKoy);if(!G.tez)u.gecmis=[]}
 }
 
 function geriAl(u){
   if(u.as==='tirnak'){u.iz.pop();return}
+  if(u.tip==='somun'&&(u.as==='cizik'||u.as==='hazir')){if(u.ciz.pop()){u.as='cizik';u.el=1}return}
   if(u.as!=='serp')return;
   const son=u.gecmis.pop();
   if(son){u.adet=son.adet;u.sus=son.sus;G.dok=son.dok;G.par=G.par.filter(p=>p.tur!=='susam')}
