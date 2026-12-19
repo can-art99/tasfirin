@@ -38,7 +38,7 @@ function yerel(e){let x=e.clientX,y=e.clientY;if(rot)[x,y]=[y,innerWidth-x];retu
 const ic=(p,x,y,w,h)=>p.x>x&&p.x<x+w&&p.y>y&&p.y<y+h;
 const BT={gec:[1078,8,194,72],ses:[1000,10,66,66],ana:[490,392,300,92]};
 const TH={x:380,y:408,o:2.35}; // tezgâhtaki ürün: merkez, ölçek
-const rafX=i=>80+i*84,sepetX=i=>258+i*86;
+const rafX=i=>80+i*84,sepetX=i=>292+i*80;
 const kurekP=k=>{const t=k.t,e=t*t*(3-2*t);return{x:k.x,y:lerp(455,292,e),o:lerp(1,.8,e),b:lerp(1,.62,e)}};
 function dizili(u){let top=u.reduce((a,i)=>a+AYAR.urun[i.tip].boy,0),y=-top/2;u.forEach(i=>{const b=AYAR.urun[i.tip].boy;i.hy=y+b/2;y+=b;if(i.ly===undefined)i.ly=i.hy})}
 const sigar=(u,y)=>u.reduce((a,i)=>a+AYAR.urun[i.tip].boy,0)+AYAR.urun[y.tip].boy<=172;
