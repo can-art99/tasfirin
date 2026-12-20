@@ -7,21 +7,24 @@ const ALETLER = [
   {tur:'yumurta',ad:'Yumurta'},{tur:'jilet',ad:'Jilet'}
 ];
 const TH={x:492,y:369,o:3.06}, RAF={}, GERI=[], BITTI=[], COP=[], KOVA=[];
-const UST=88, ARA=12, KX=1018, SAG=738; // üst şeridin altı, boşluk, küreğin yeri, tezgâhın sağ kenarı
-// Soldan sağa iş akışı: hamur kasaları, tezgâh, fırın. Pişenler sepeti tezgâhın altında, fırının yanında.
+// Fırın kendi ölçüsünde çizilir, sonra küçültülüp sağa yaslanır. fx ve fy oradaki bir noktayı ekrana çevirir.
+const OS=.92, OX=106, fx=x=>OX+x*OS, fy=y=>FY+11+y*OS;
+const UST=88, ARA=12, KX=fx(1018), SAG=786; // üst şeridin altı, boşluk, küreğin yeri, tezgâhın sağ kenarı
+const GX=i=>fx(AYAR.goz[i].x), yakinGoz=x=>[0,1,2].reduce((a,i)=>Math.abs(GX(i)-x)<Math.abs(GX(a)-x)?i:a,0);
+// Soldan sağa iş akışı: hamur kasaları, geniş tahta, fırın. Pişenler sepeti fırına en yakın köşede.
 function yerlesim(){
-  const alt=H-14,bos=Math.min(170,ex*.88),sol=14-bos,gen=182+bos*.36;
+  const alt=H-14,bos=Math.min(170,ex*.88),sol=14-bos,gen=138+bos*.36;
   const kh=(alt-UST-2*ARA)/3;
   KASALAR.forEach((a,i)=>Object.assign(a,{x:sol,w:gen,y:UST+i*(kh+ARA),h:kh}));
-  const x=sol+gen+14,w=SAG-x,sh=98+DY*.14,kap=(w-3*ARA)/4;
+  const x=sol+gen+ARA,w=SAG-x,sh=92+DY*.13,kap=Math.max(94,(w-4*ARA)*.163);
   ALETLER.forEach((b,i)=>Object.assign(b,{x:x+i*(kap+ARA),y:UST,w:kap,h:sh}));
-  const bh=74+DY*.06,ust=UST+sh+ARA,h=alt-bh-ARA-ust;
-  Object.assign(TH,{sol:x,w,ust,h,x:x+w/2,y:ust+36+(h-44)/2,o:Math.min((h-50)/80,(w-50)/112,3.9)});
-  BITTI.splice(0,4,x+w-114,alt-bh-ARA-74,102,62);
-  GERI.splice(0,4,x,alt-bh,112,bh);
-  Object.assign(RAF,{x:x+112+ARA,w:w-112-ARA,y:alt-bh,h:bh});
-  COP.splice(0,4,792,456+DY,112,128);
-  KOVA.splice(0,4,1128,432+DY,120,158);
+  const rx=x+4*(kap+ARA);Object.assign(RAF,{x:rx,w:x+w-rx,y:UST,h:sh});
+  const ust=UST+sh+ARA,h=alt-ust;
+  Object.assign(TH,{sol:x,w,ust,h,x:x+w/2,y:ust+36+(h-46)/2,o:Math.min((h-60)/84,(w-60)/116,3.7+DY*.003)});
+  GERI.splice(0,4,x+14,alt-74,130,62);
+  BITTI.splice(0,4,x+w-136,alt-74,122,62);
+  COP.splice(0,4,806,H-160,122,152);
+  const yh=Math.min(210,H-34-fy(372)-40);KOVA.splice(0,4,1142,H-34-yh,124,yh+6);
 }
 const tahtada=p=>ic(p,TH.sol,TH.ust,TH.w,TH.h);
 const kutuda=(p,b)=>ic(p,b.x,b.y,b.w,b.h);

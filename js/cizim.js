@@ -2,7 +2,9 @@
 const INK='#503038',LW=2.5;let olc=1; // olc: o an çizilen nesnenin ölçeği, kontur hep aynı incelikte kalsın diye
 const R=(x,y,w,h,r,c)=>{g.beginPath();g.roundRect(x,y,w,h,r);if(c){g.fillStyle=c;g.fill()}};
 const E=(x,y,a,b,c,q=0)=>{g.beginPath();g.ellipse(x,y,Math.max(.1,a),Math.max(.1,b),q,0,T);if(c){g.fillStyle=c;g.fill()}};
-const Y=(s,x,y,b,c,al='center',w=800)=>{g.font=w+' '+b+'px "Baloo 2",sans-serif';g.textAlign=al;g.textBaseline='middle';g.fillStyle=c;g.fillText(s,x,y+b*.06)};
+// Safari ve Chrome yazının 'orta'sını farklı hesaplıyor. Büyük harf yüksekliğinin yarısı ikisinde de aynı yeri verir.
+const BUYUK=.312;
+const Y=(s,x,y,b,c,al='center',w=800)=>{g.font=w+' '+b+'px "Baloo 2",sans-serif';g.textAlign=al;g.textBaseline='alphabetic';g.fillStyle=c;g.fillText(s,x,y+b*BUYUK)};
 function sar(s,b,gen){g.font='600 '+b+'px "Baloo 2",sans-serif';const o=[];let l='';for(const k of s.split(' ')){if(l&&g.measureText(l+' '+k).width>gen){o.push(l);l=k}else l=l?l+' '+k:k}o.push(l);return o}
 const P2=s=>new Path2D(s);
 const elips=(x,y,a,b,q=0)=>{const p=new Path2D();p.ellipse(x,y,a,b,q,0,T);return p};

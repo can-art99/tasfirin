@@ -91,7 +91,7 @@ const YUK_SOZ=['Ateş yakılıyor','Hamur kabarıyor','Simitler susama bulanıyo
 function yukleme(){
   const z=1.035+.02*Math.sin(G.sn*.35),K=Math.sin(G.sn*.28)*9;
   g.save();g.translate(W/2+K,H/2);g.scale(z,z);g.translate(-W/2,-H/2);serBg('yukleme');
-  const m=H*.63;g.save();const a=new Path2D();a.ellipse(352,m+2,246,H*.43,0,Math.PI,T);g.clip(a);alevler(188,m-H*.075,118,H*.21);for(let i=0;i<8;i++)komurC(138+i*15,m-H*.062-(i%3)*6,15);g.restore();
+  const m=H*.63;g.save();const a=new Path2D();a.ellipse(352,m+2,246,H*.43,0,Math.PI,T);g.clip(a);alevler(188,m-H*.075,118,H*.21);odunAtesi(190,m-H*.055,1.15,1,4);g.restore();
   buhar(816,H-158,1.1);buhar(440,H*.735-58,1.2);g.restore();
   const w=470,x=262,y=H-78;kagit(x,y,w,60,18);Y(YUK_SOZ[Math.min(YUK_SOZ.length-1,YUK.a*YUK_SOZ.length|0)],x+26,y+20,23,INK,'left',600);Y('%'+Math.round(YUK.a*100),x+w-26,y+20,23,'#b9664e','right');cubuk(x+24,y+36,w-48,13,YUK.a,'#e98568');
 }
@@ -124,9 +124,8 @@ function arkaSokak(){
   const yb=kutu(-ex-10,-ey-10,104+ex,y0+ey+12,0);boya(yb,'#e8a48e',{d:8});g.save();g.clip(yb);leke(20,y0-80,90,60,'#a8483f',.25);leke(40,y0-320,70,110,'#fff0dc',.3);g.restore();for(let y=y0-290;y>-ey-150;y-=170)pencere(14-ex*.2,y,44,82);
   boya(kd(8,y0-112,62,114,4),'#8a6a5c',{d:6});boya(kd(16,y0-102,46,46,3),'#b98a70',{g:0,w:1.8});E(58,y0-46,3.4,3.4,'#f6cf6a');
   // dükkân binası
-  const bx=96,bw=716,by=y0-372;boya(kutu(bx,-ey-10,bw,y0+ey+12,0),'#f8e2c4',{d:12});g.save();g.beginPath();g.rect(bx,-ey,bw,y0+ey);g.clip();leke(bx+200,by-60,220,60,'#fffaf0',.5);leke(bx+640,by-40,90,160,'#d9a583',.35);leke(bx+80,y0-30,130,30,'#c98f70',.3);for(const[x,y]of[[330,by-34],[610,by-110],[150,by-120]])for(let i=0;i<3;i++){const p=kd(x+(i%2)*14,y+i*13,30,12,2,.8);g.fillStyle='#dc8979';g.fill(p);kontur(p,1.2,'#a3594c')}g.restore();
-  for(let y=by-148;y>-ey-140;y-=176)for(const x of[168,346,524,700])pencere(x,y,66,98,'#cfe3e2',y>by-160);
-  if(by-30<150)for(const x of[168,346,524,700]){}
+  const bx=96,bw=716,by=y0-372;boya(kutu(bx,-ey-10,bw,y0+ey+12,0),'#f8e2c4',{d:12});g.save();g.beginPath();g.rect(bx,-ey,bw,y0+ey);g.clip();leke(bx+200,by-60,220,60,'#fffaf0',.5);leke(bx+640,by-40,90,160,'#d9a583',.35);leke(bx+80,y0-30,130,30,'#c98f70',.3);for(const[x,y]of[[408,by-166],[232,by-290]])for(let i=0;i<3;i++){const p=kd(x+(i%2)*14,y+i*13,30,12,2,.8);g.fillStyle='#dc8979';g.fill(p);kontur(p,1.2,'#a3594c')}g.restore();
+  for(let y=by-148;y>-ey-140;y-=176)for(const x of[140,296,546,702])pencere(x,y,66,98,'#cfe3e2',y>by-160);
   boya(kd(bx-8,by-12,bw+16,16,3),'#e9c49e',{d:4});
   // cephe
   const cy=y0-186;boya(kutu(bx+24,by+8,bw-48,y0-by-8,4),'#4f8c8c',{d:8,k:'#1f4a5a'});
@@ -141,9 +140,17 @@ function arkaSokak(){
   // sağ pencere: içerideki fırın
   p=vit(638,132);g.save();g.clip(p);g.fillStyle='#d98b74';g.fillRect(638,cy,132,160);kemerTas(704,cy+144,46,66,13,11);const a=new Path2D();a.ellipse(704,cy+144,46,66,0,Math.PI,T);a.closePath();g.fillStyle='#6b3a44';g.fill(a);kontur(a,2);g.restore();kontur(p);
   // tabela ve tente
-  const ty=by+20;g.globalAlpha=.16;R(bx+50,ty+10,bw-88,104,12,'#2a2035');g.globalAlpha=1;boya(kd(bx+46,ty,bw-92,102,12,2),'#b27350',{d:6});boya(kd(bx+56,ty+9,bw-112,84,8,1.5),'#fff1d6',{d:7});
-  g.save();g.translate(454,ty+53);g.lineJoin='round';g.textAlign='center';Y('Taş Fırın',0,4,88,'#c9604d');Y('Taş Fırın',0,0,88,'#e07a5f');g.restore();
-  for(const s of[-1,1]){g.save();g.translate(454+s*246,ty+52);g.scale(s,1);for(let i=0;i<5;i++){g.save();g.translate(0,26-i*13);g.rotate(.55);boya(elips(10,0,11,5),'#f0bd55',{g:0,w:1.7});g.rotate(-1.1);boya(elips(-10,0,11,5),'#f0bd55',{g:0,w:1.7});g.restore()}boya(elips(0,-37,5,10),'#f0bd55',{g:0,w:1.7});g.restore()}
+  // ışık zinciri: binadan fenere
+  for(const [x0,y1,x2,y2,s] of [[bx+bw-6,by+34,1238,y0-304,64],[bx+bw-6,by-70,W+ex+30,by-120,70]]){const q=t=>[lerp(x0,x2,t),lerp(y1,y2,t)+4*t*(1-t)*s];cizgi(`M${x0},${y1}Q${(x0+x2)/2},${(y1+y2)/2+s*2} ${x2},${y2}`,2,'#5d4450');for(let i=1;i<12;i++){const [X,Yy]=q(i/12);E(X,Yy+9,13,13,'#fff0b04d');R(X-2.5,Yy-1,5,5,1,'#5d4450');boya(elips(X,Yy+9,5,6),i%3?'#ffe9ad':'#f6a77f',{g:0,w:1.6})}}
+  // sarmaşık
+  for(let i=0;i<70;i++){const t=sr(),y=lerp(y0-30,by-96,t),x=bx+bw-6-sr()*(16+20*Math.sin(t*9)**2);boya(elips(x,y,7+sr()*3,5+sr()*2,sr()*3),pick2(['#7fae86','#8fbd8f','#6b9c7c']),{g:0,w:1.3,r:'#3f6655'})}
+  // büyük tabela
+  const yt=by-16,yd=by+124,tab=(a)=>P2(`M${150+a},${yd-a}L${150+a},${yt+34+a*.6}Q${152+a},${yt+16+a} ${174+a},${yt+11+a}Q454,${yt-50+a*1.1} ${734-a},${yt+11+a}Q${756-a},${yt+16+a} ${758-a},${yt+34+a*.6}L${758-a},${yd-a}Z`);
+  g.save();g.translate(5,9);g.globalAlpha=.18;g.fillStyle='#2a2035';g.fill(tab(0));g.restore();boya(tab(0),'#b27350',{d:6});boya(tab(11),'#3f7f80',{d:10,k:'#16384a',a:.24,i:.22});cizgi(tab(19),2,'#f3e6cf');
+  {const ym=(yt+yd)/2-1,b=116;g.font='800 '+b+'px "Baloo 2",sans-serif';g.textAlign='center';g.textBaseline='alphabetic';g.lineJoin='round';const yy=ym+b*BUYUK;g.strokeStyle=INK;g.lineWidth=17;g.strokeText('Taş Fırın',454,yy+5);g.strokeText('Taş Fırın',454,yy);g.fillStyle='#d9694f';g.fillText('Taş Fırın',454,yy+6);g.fillStyle='#fff1d2';g.fillText('Taş Fırın',454,yy)}
+  // arma: ekmek ve başaklar
+  {const ya=yt-32;for(const s of[-1,1]){g.save();g.translate(454+s*40,ya+14);g.scale(s,1);g.rotate(1.02);for(let i=0;i<5;i++){g.save();g.translate(0,-i*12);g.rotate(.55);boya(elips(9,0,10,4.6),'#f0bd55',{g:0,w:1.7});g.rotate(-1.1);boya(elips(-9,0,10,4.6),'#f0bd55',{g:0,w:1.7});g.restore()}boya(elips(0,-62,4.6,9),'#f0bd55',{g:0,w:1.7});g.restore()}
+  boya(elips(454,ya,45,42),'#b27350',{d:4});boya(elips(454,ya,37,34),'#fff1d6',{d:5,w:2});urun(ORN.somun,454,ya+1,.5,1,false)}
   const t0=by+130,t1=cy+14,n=14,b1=(bw-20)/n;R(bx+16,t1+6,bw-32,16,0,'rgba(40,30,60,.2)');for(let i=0;i<n;i++){const u=x=>454+(x-454)*.955,x=bx+10+i*b1,q=P2(`M${u(x)},${t0}L${u(x+b1)},${t0}L${x+b1},${t1-8}Q${x+b1},${t1+14} ${x+b1/2},${t1+14}Q${x},${t1+14} ${x},${t1-8}Z`);boya(q,i%2?'#fff6e4':'#5f9f9c',{d:5,w:2.1})}
   cizgi(`M${bx+10},${t1-8}L${bx+bw-10},${t1-8}`,1.4,'#46292f66');
   // kapı önü

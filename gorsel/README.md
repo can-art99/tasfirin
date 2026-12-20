@@ -21,7 +21,7 @@ Her ürünün bütün halleri aynı boyda, aynı yerde ve aynı dış hatla çiz
 ## 3. Fırın ekranı (tam üstten; kovalar hafif önden)
 
 - `kurek.png` (1024×1536, sapı aşağıda), `tahta.png`, `hamur-kasasi.png` (boş)
-- `susam-kasesi.png`, `jilet.png`, `komur-kovasi.png`, `komur.png`, `cop-kovasi.png`
+- `susam-kasesi.png`, `jilet.png`, `odun.png`, `cop-kutusu.png`
 - `duvar-firin.png`, `tezgah-ustu.png`, `zemin.png` (1536×1024, saydam değil)
 
 ## 4. Dükkân ekranı (karşıdan)

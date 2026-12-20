@@ -11,7 +11,7 @@ Kısa MP3, WAV veya M4A. Dosyayı buraya yükle, adını aşağıdaki gibi koy; 
 | `firca` | Yumurta sürerken |
 | `tahta` | Ürünü küreğe veya rafa koyunca |
 | `kurek` | Fırına sürüp çekerken |
-| `komur` | Ateşe kömür düşünce |
+| `odun` | Ateşe odun atınca |
 | `hazir` | Ürün pişince |
 | `para` | Satış olunca |
 | `kapi` | Müşteri girince |

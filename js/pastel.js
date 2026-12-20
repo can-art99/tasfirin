@@ -160,18 +160,18 @@ function tezgahCiz(){
   g.restore();
   // hamur kasaları
   for(const a of KASALAR){
-    const {x,y,w,h,tip}=a,X=x+w/2,Y0=y+43+(h-55)/2,o=Math.min((h-58)/100,(w-48)/128);
+    const {x,y,w,h,tip}=a,X=x+w/2,Y0=y+43+(h-55)/2,o=Math.min((h-58)/100,(w-38)/112);
     R(x+4,y+6,w,h,15,'#643e3530');
     boya(kutu(x,y,w,h,15),'#cf9a73',{d:6});
     for(const s of [-1,1])boya(kutu(X+s*(w/2-5)-3,y+h/2-16,6,32,3),'#9a6048',{g:0,w:1.5});
     bez(x+10,y+10,w-20,h-20,9);
-    if(tip==='somun')for(const [i,j] of [[-1,-.5],[1,-.5],[-1,.5],[1,.5]])urun(HAMUR,X+i*w*.19,Y0+j*Math.min(h-58,o*112)*.49,o*.6,.92);
+    if(tip==='somun')for(const [i,j] of [[-1,-.5],[1,-.5],[-1,.5],[1,.5]])urun(HAMUR,X+i*w*.195,Y0+j*Math.min(h-58,o*118)*.5,o*.6,.92);
     else if(tip==='simit')for(const i of [-1,0,1]){
-      const y1=Y0+i*(h-58)*.31,l=w-62,k=(h-58)*.245;
+      const y1=Y0+i*Math.min(40,(h-58)*.31),l=w-46,k=Math.min(30,(h-58)*.245);
       R(X-l/2+2,y1-k/2+4,l,k,k/2,'#4a1f352e');
       boya(kutu(X-l/2,y1-k/2,l,k,k/2),'#faecd6',{d:4,k:'#ac7451',w:2.1});
       for(let q=X-l/2+14;q<X+l/2-10;q+=18)cizgi('M'+q+','+(y1+k*.28)+'q5,-3 7,'+(-k*.6),1.2,'#bc9071');
-    }else urun(HAMPIDE,X,Y0,o*1.08,.98);
+    }else urun(HAMPIDE,X,Y0,o*.98,1);
     etiket({pide:'Pide',somun:'Ekmek',simit:'Simit'}[tip],X,y+23);
   }
   // malzeme kapları
@@ -196,7 +196,7 @@ function tezgahCiz(){
       }
     }
     g.restore();kontur(ic,1.9);
-    kagit(x+8,y+h-30,w-16,30,9,'#fff8ed');Y(b.ad,X,y+h-15,21,INK);
+    kagit(x+3,y+h-29,w-6,29,9,'#fff8ed');Y(b.ad,X,y+h-14.5,19.5,INK);
   }
   // pişenler sepeti
   const {x:rx,y:ry,w:rw,h:rh}=RAF;
@@ -261,15 +261,15 @@ const HAMPIDE={tip:'pide',b:0,p:1,iz:ornekIzler(),sus:[]};
 function rafCiz(){
   const n=G.raf.length,X=RAF.x+RAF.w/2,Y0=RAF.y+RAF.h/2;
   if(!n){Y('Pişenler',X,Y0,24,'#a0705a');return}
-  const o=Math.min(.58,(RAF.h-14)/96);
-  G.raf.forEach((u,i)=>urun(u,rafX(i),Y0,u.tip==='simit'?o*1.12:o));
+  const iki=n>4,o=iki?.4:.46;
+  G.raf.forEach((u,i)=>urun(u,rafX(i),iki?Y0+(i<5?-.5:.5)*(RAF.h-26)*.48:Y0,u.tip==='simit'?o*1.14:o));
 }
 function malzeme(){
   const [,,y,j]=ALETLER,al=d?.ne==='alet'&&Math.hypot(d.x-d.bx,d.y-d.by)>=6?d.alet:null;
   if(al!=='yumurta')firca(y.x+y.w*.36,y.y+y.h*.52,1.2,.62);
   if(al!=='jilet')jilet(j.x+j.w*.2,j.y+j.h*.44,-.22,.82);
   // kap etiketleri aletin üstünde kalsın
-  for(const b of [y,j]){const p=kutu(b.x+8,b.y+b.h-30,b.w-16,30,9);g.fillStyle='#fff8ed';g.fill(p);kontur(p);Y(b.ad,b.x+b.w/2,b.y+b.h-15,21,INK)}
+  for(const b of [y,j]){const p=kutu(b.x+3,b.y+b.h-29,b.w-6,29,9);g.fillStyle='#fff8ed';g.fill(p);kontur(p);Y(b.ad,b.x+b.w/2,b.y+b.h-14.5,19.5,INK)}
   const a=ALETLER.find(b=>b.tur===(al||G.alet));
   if(a){
     const p=kutu(a.x-3,a.y-3,a.w+6,a.h+6,17);
@@ -299,15 +299,15 @@ function islemPaneli(u){
   g.save();if(!aktif)g.globalAlpha=.55;
   else boya(kutu(gx,gy+5,gw,gh-5,16),'#c9a88c',{g:0});
   boya(kutu(gx,gy,gw,gh-5,16),'#fff6e7',{d:5,w:2.2});
-  g.save();g.translate(m,gy+gh*.3);cizgi('M10,11C20,-2 6,-13 -9,-6M-1,-15L-11,-6L-1,3',3.6,'#754547');g.restore();
-  Y('Geri al',m,gy+gh*.69,23,INK);g.restore();
+  g.save();g.translate(gx+26,gy+gh/2-2);cizgi('M9,11C19,-2 5,-13 -9,-6M-1,-15L-11,-6L-1,3',3.4,'#754547');g.restore();
+  Y('Geri al',gx+81,gy+gh/2-2,22,INK);g.restore();
   if(u&&u.p<1)cubuk(TH.x-100,TH.ust+TH.h-30,200,14,u.p,'#6fb3a6');
   if(u&&u.p>=1&&d?.ne!=='mal'){
     const [x,y,w,h]=BITTI,X=x+w/2,Y0=y+h/2-2;
     boya(kutu(x,y+5,w,h-5,17),u.bitti?'#c9a88c':'#507f78',{g:0});
     boya(kutu(x,y,w,h-5,17),u.bitti?'#fff6e7':'#9bd4be',{d:5,w:2.4});
     if(u.bitti)Y('Düzenle',X,Y0,23,INK);
-    else{cizgi(`M${X-39},${Y0}l7,8 12,-15`,4.6,'#2f6f66');Y('Bitti',X+14,Y0+1,27,INK)}
+    else{cizgi(`M${X-44},${Y0}l7,8 12,-15`,4.6,'#2f6f66');Y('Bitti',X+14,Y0+1,27,INK)}
   }
   // Bitti denince hamurdan küreğe doğru oklar akar.
   if(u?.bitti&&!d){const t=G.sn*2.6;for(let i=0;i<3;i++){g.save();g.globalAlpha=.3+.7*Math.max(0,Math.sin(t-i*.8));cizgi(`M${SAG-64+i*19},${TH.y-15}l12,15 -12,15`,7.5,INK);cizgi(`M${SAG-64+i*19},${TH.y-15}l12,15 -12,15`,4.4,'#f3a06f');g.restore()}}
