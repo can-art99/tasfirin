@@ -13,13 +13,18 @@ const UST=88, ARA=12, KX=fx(1018), SAG=786; // üst şeridin altı, boşluk, kü
 const GX=i=>fx(AYAR.goz[i].x), yakinGoz=x=>[0,1,2].reduce((a,i)=>Math.abs(GX(i)-x)<Math.abs(GX(a)-x)?i:a,0);
 // Soldan sağa iş akışı: hamur kasaları, geniş tahta, fırın. Pişenler sepeti fırına en yakın köşede.
 function yerlesim(){
-  const alt=H-14,bos=Math.max(0,Math.min(170,(ex-gx)*.88)),sol=14-bos,gen=138+bos*.36;
+  const alt=H-14,bos=Math.max(0,Math.min(170,ex*.88)),sol=14-bos,gen=138+bos*.36;
   const kh=(alt-UST-3*ARA)/4;
   KASALAR.forEach((a,i)=>Object.assign(a,{x:sol,w:gen,y:UST+i*(kh+ARA),h:kh}));
-  const x=sol+gen+ARA,w=SAG-x,sh=92+DY*.13,kap=Math.max(94,(w-4*ARA)*.163);
+  // Adanın altında kalan kasalar yanına kayar, ötekiler yerinde durur. Tahta en sağdaki kasadan başlar.
+  if(ADA.sol>sol)for(const a of KASALAR)if(a.y<H/2+ADA.boy&&a.y+kh>H/2-ADA.boy)a.x=ADA.sol;
+  const sagi=l=>Math.max(...l.map(a=>a.x+a.w))+ARA;
+  // En alttaki kasa solda kaldıysa tahtaya kadar genişler, yanında boşluk kalmaz.
+  const son=KASALAR.at(-1);son.w=Math.max(...KASALAR.map(b=>b.x+b.w))-son.x;
+  let x=sagi(KASALAR.slice(0,1)),w=SAG-x;const sh=92+DY*.13,kap=Math.max(94,(w-4*ARA)*.163);
   ALETLER.forEach((b,i)=>Object.assign(b,{x:x+i*(kap+ARA),y:UST,w:kap,h:sh}));
   const rx=x+4*(kap+ARA);Object.assign(RAF,{x:rx,w:x+w-rx,y:UST,h:sh});
-  const ust=UST+sh+ARA,h=alt-ust;
+  const ust=UST+sh+ARA,h=alt-ust;x=sagi(KASALAR);w=SAG-x;
   Object.assign(TH,{sol:x,w,ust,h,x:x+w/2,y:ust+36+(h-46)/2,o:Math.min((h-60)/84,(w-60)/116,3.7+DY*.003)});
   GERI.splice(0,4,x+14,alt-74,130,62);
   BITTI.splice(0,4,x+w-136,alt-74,122,62);

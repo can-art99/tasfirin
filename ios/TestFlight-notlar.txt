@@ -6,8 +6,11 @@ Yenilikler
 • Askıdan ekmek alanlar bazen hediye getiriyor, dükkânda duruyor.
 • Arada bir müşteri indirim ya da veresiye istiyor: Evet veya Hayır.
 • Gün sonu ekranı yenilendi.
+• Dinamik ada artık hamurların üstüne gelmiyor: Simit ve Pide kasası yanına kaydı.
+• Hamur kasalarında tek örnek hamur var.
 
 Lütfen dene
+• Telefonu ters çevirince de kasalar ve askı panosu rahat görünüyor mu?
 • Ürünlerin ücreti az mı, çok mu? Günde ne kadar kazanıyorsun?
 • Konuşmalar yeterince nadir mi?
 • Yeni sırayı görmek için Ayarlar'dan ilerlemeyi sıfırlayabilirsin.

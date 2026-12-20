@@ -1,5 +1,11 @@
 /* ============ DÖNGÜ ============ */
-function boyut(){const iw=innerWidth,ih=innerHeight;rot=ih>iw&&matchMedia('(pointer:coarse)').matches;const pay=getComputedStyle(document.getElementById('guvenli')),kenar=rot?0:Math.max(parseFloat(pay.paddingLeft)||0,parseFloat(pay.paddingRight)||0);const vw=(rot?ih:iw)-2*kenar,vh=rot?iw:ih;H=cl(Math.round(W*vh/vw),592,790);DY=H-592;FY=Math.round(DY*.5);SY=Math.round(DY*.62);dpr=Math.min(3,devicePixelRatio||1);cv.width=iw*dpr;cv.height=ih*dpr;S=Math.min(vw/W,vh/H);gx=kenar/S;ox=kenar+(vw-W*S)/2;oy=(vh-H*S)/2;ex=ox/S;ey=oy/S;yerlesim();arkalar();sonDugme='';ciz()}
+// iOS kenar payını bazen oyun açıldıktan sonra bildirir, telefon ters çevrilince de haber vermez. Bu yüzden arada bir bakılır.
+let centikSon='';
+function centik(){
+ const p=getComputedStyle(document.getElementById('guvenli')),k=innerHeight>innerWidth?0:Math.max(parseFloat(p.paddingLeft)||0,parseFloat(p.paddingRight)||0);
+ return [k,k&&window.orientation===-90?'sag':'sol'];
+}
+function boyut(){const iw=innerWidth,ih=innerHeight;rot=ih>iw&&matchMedia('(pointer:coarse)').matches;const vw=rot?ih:iw,vh=rot?iw:ih;H=cl(Math.round(W*vh/vw),592,790);DY=H-592;FY=Math.round(DY*.5);SY=Math.round(DY*.62);dpr=Math.min(3,devicePixelRatio||1);cv.width=iw*dpr;cv.height=ih*dpr;S=Math.min(vw/W,vh/H);ox=(vw-W*S)/2;oy=(vh-H*S)/2;ex=ox/S;ey=oy/S;const c=centik(),[k,yan]=c;centikSon=c+'';ADA={sol:0,sag:0,boy:(k>54?64:108)/S};if(k)ADA[yan]=(k-7)/S-ex;yerlesim();arkalar();sonDugme='';ciz()}
 function ciz(){g=g0;g.setTransform(dpr,0,0,dpr,0,0);if(rot){g.translate(innerWidth,0);g.rotate(Math.PI/2)}g.translate(ox,oy);g.scale(S,S);
  if(G.ekran==='yukleme')yukleme();else if(G.ekran==='giris')giris();else if(G.ekran==='ozet')ozet();else{g.save();if(!az&&G.kayma)g.translate(0,(G.gor==='firin'?1:-1)*G.kayma**2*60);G.gor==='firin'?sahneFirin():sahneDukkan();g.restore();ust();
   if(d&&d.ne==='mal')urun(d.u,d.x,d.y-10,d.kay==='tez'?1.5:1.1);
@@ -8,8 +14,8 @@ function ciz(){g=g0;g.setTransform(dpr,0,0,dpr,0,0);if(rot){g.translate(innerWid
  bildirimCiz();
  dugmeYerlestir();
 }
-let son=0;G.sn=0;G.adim=dt=>{G.sn+=dt;guncel(dt)};G.ciz=ciz;
-function kare(t){if(!G.dur){const dt=Math.min(.05,(t-son)/1000||0);G.adim(dt);if(G.ekran==='yukleme')yukAdim(dt);ciz()}son=t;requestAnimationFrame(kare)}
+let son=0,bak=0;G.sn=0;G.adim=dt=>{G.sn+=dt;guncel(dt)};G.ciz=ciz;
+function kare(t){if(++bak%20===0&&centik()+''!==centikSon)boyut();if(!G.dur){const dt=Math.min(.05,(t-son)/1000||0);G.adim(dt);if(G.ekran==='yukleme')yukAdim(dt);ciz()}son=t;requestAnimationFrame(kare)}
 let bz;addEventListener('resize',()=>{clearTimeout(bz);bz=setTimeout(boyut,80)});
 addEventListener('pagehide',()=>{if(G.ekran!=='yukleme')sakla()});
 document.addEventListener('visibilitychange',()=>{

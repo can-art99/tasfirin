@@ -94,7 +94,7 @@ const CAM=()=>[224,96,800,318+SY];
 function arkaDukkan(){
  cini(-ey,430+SY);
  boya(kd(206,80,836,354+SY,8),'#d29a6c',{d:6});R(224,96,800,318+SY,0,'#dfeee6');
- g.save();g.translate(0,askiY());
+ g.save();askiYerine();
  yerGolge(1174,260,102,160);boya(kd(1070,96,196,306,14,2),'#d29a6c',{d:6});boya(kd(1081,107,174,284,8,1.5),'#e69782',{d:6});
  Y('Askıda',1168,136,32,'#fff7e8');Y('ekmek',1168,165,32,'#fff7e8');for(let i=0;i<6;i++){const x=1112+(i%3)*56,y=212+(i/3|0)*94;boya(kutu(x-3.5,y-12,7,17,3),'#f6cf6a',{g:0,w:1.6});boya(elips(x,y+5,5.5,5),'#f6cf6a',{g:0,w:1.6})}
  g.restore();g.save();g.translate(0,SY);cuval(30,296,128,140);cuval(112,328,108,110);g.restore();ustSerit()}

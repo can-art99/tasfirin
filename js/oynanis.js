@@ -52,7 +52,10 @@ function yerel(e){
  if(rot)[x,y]=[y,innerWidth-x];return{x:(x-ox)/S,y:(y-oy)/S}}
 const ic=(p,x,y,w,h)=>p.x>x&&p.x<x+w&&p.y>y&&p.y<y+h;
 const BT={gec:[1056,7,210,68],defter:[900,8,66,66],dur:[978,8,66,66],ana:[70,392,300,92]};
-const rafSira=()=>G.raf.length>4?5:4,rafX=i=>{const n=G.raf.length,s=rafSira();return RAF.x+RAF.w/2+(i%s-(Math.min(n,s)-1)/2)*(RAF.w-76)/(s-1)},sepetX=i=>292+i*80,sepetY=()=>500+SY+(DY-SY)*.45,askiY=()=>SY*.6;
+const rafSira=()=>G.raf.length>4?5:4,rafX=i=>{const n=G.raf.length,s=rafSira();return RAF.x+RAF.w/2+(i%s-(Math.min(n,s)-1)/2)*(RAF.w-76)/(s-1)},sepetX=i=>292+i*80,sepetY=()=>500+SY+(DY-SY)*.45,askiY=()=>SY*.6,askiX=()=>ADA.sag?-28:0;
+// Ada sağdaysa askı panosu küçülüp pencereyle adanın arasına girer.
+function askiYerine(){g.translate(0,askiY());if(ADA.sag){g.translate(1046,96);g.scale(.79,.79);g.translate(-1070,-96)}}
+
 const kurekP=k=>{const t=k.t,e=t*t*(3-2*t),c=cl((t-.3)/.4);return{x:lerp(k.x,GX(yakinGoz(k.x)),c*c*(3-2*c)),y:lerp(fy(372)+110+(H-fy(372)-236)*.3,fy(292),e),o:lerp(1,.8*OS,e),b:lerp(1,.62,e)}};
 function dizili(u){let top=u.reduce((a,i)=>a+boyu(i),0),y=-top/2;u.forEach(i=>{const b=boyu(i);i.hy=y+b/2;y+=b;if(i.ly===undefined)i.ly=i.hy})}
 const sigar=(u,y)=>u.length<AYAR.gozYeri&&u.reduce((a,i)=>a+boyu(i),0)+boyu(y)<=172;
@@ -108,7 +111,7 @@ cv.addEventListener('pointerdown',e=>{
  if(G.gor==='dukkan'){
   for(const m of G.must)if(m.soru&&m.gir>=.87&&!m.cik)for(const i of [0,1])if(ic(p,...soruAlan(m,i))){cevapla(m,!i);return}
   for(let i=0;i<G.raf.length;i++)if(Math.hypot(p.x-sepetX(i),p.y-sepetY())<52){d.ne='mal';d.u=G.raf[i];d.kay='raf';d.i=i;Ses.cal('tikla');return}
-  if(ic(p,1070,96+askiY(),200,320)&&G.aski.length){d.ne='mal';d.u=G.aski[G.aski.length-1];d.kay='aski';Ses.cal('tikla')}
+  if(ic(p,1070+askiX(),96+askiY(),200,320)&&G.aski.length){d.ne='mal';d.u=G.aski[G.aski.length-1];d.kay='aski';Ses.cal('tikla')}
   return}
  const k=G.kurek,kp=kurekP(k);
  const u=G.tez,kasa=KASALAR.find(a=>kutuda(p,a));
@@ -190,8 +193,8 @@ function malBirak(k,p,tik){const u=k.u;
   else if(tahtada(p)){if(G.tez)yaz('Tezgâh dolu',TH.x,TH.y);else{const a=G.kurek.u;a.splice(a.indexOf(u),1);dizili(a);u.gecmis=[];G.tez=u;G.dok=[];Ses.cal('tahta')}}
   return}
  const al=()=>{if(k.kay==='raf')G.raf.splice(G.raf.indexOf(u),1);else G.aski.pop()};
- if(k.kay==='raf'&&ic(p,1060,80+askiY(),220,350)){const q=pisme(u.b)[1];if(u.tip!=='somun'||q<.5){yaz(u.tip!=='somun'?'Askıya ekmek asılır':'Bu askıya olmaz',1150,110+askiY());Ses.cal('olmadi');return}
-  if(G.aski.length>=6){yaz('Askı dolu',1160,110+askiY());return}al();G.aski.push(u);G.ozet.aski++;say('aski');G.gonul=cl(G.gonul+5,0,100);yaz('+5 gönül',1160,110+askiY(),'#ffd977');Ses.cal('hazir');return}
+ if(k.kay==='raf'&&ic(p,1060+askiX(),80+askiY(),220,350)){const q=pisme(u.b)[1];if(u.tip!=='somun'||q<.5){yaz(u.tip!=='somun'?'Askıya ekmek asılır':'Bu askıya olmaz',1150+askiX(),110+askiY());Ses.cal('olmadi');return}
+  if(G.aski.length>=6){yaz('Askı dolu',1160+askiX(),110+askiY());return}al();G.aski.push(u);G.ozet.aski++;say('aski');G.gonul=cl(G.gonul+5,0,100);yaz('+5 gönül',1160+askiX(),110+askiY(),'#ffd977');Ses.cal('hazir');return}
  const aday=G.must.filter(m=>!m.cik&&m.gir>=.8&&!m.soru);
  if(!tik){const s=G.must.find(m=>m.soru&&!m.cik&&Math.abs(p.x-XM(m))<135&&p.y<440+SY);if(s){yaz('Önce cevap ver',XM(s),250+SY);return}}
  let m=tik?aday.filter(m=>k.kay==='aski'?m.fakir:m.s.includes(u.tip)&&!m.fakir).sort((a,b)=>miktarPuani(b.istek,u)-miktarPuani(a.istek,u))[0]:aday.find(m=>Math.abs(p.x-XM(m))<135&&p.y<440+SY);
