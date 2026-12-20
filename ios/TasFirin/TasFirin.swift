@@ -1,4 +1,5 @@
 import AVFoundation
+import CoreHaptics
 import SwiftUI
 import UIKit
 import WebKit
@@ -42,6 +43,37 @@ final class DosyaSunucusu: NSObject, WKURLSchemeHandler {
     func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {}
 }
 
+/// Oyunun gönderdiği vuruşları titreşime çevirir. Desenler js/titresim.js içindedir.
+final class Titresim: NSObject, WKScriptMessageHandler {
+    private var motor: CHHapticEngine?
+    private(set) var sayi = 0
+
+    override init() {
+        super.init()
+        guard CHHapticEngine.capabilitiesForHardware().supportsHaptics else { return }
+        motor = try? CHHapticEngine()
+        motor?.playsHapticsOnly = true
+        motor?.isAutoShutdownEnabled = true
+        motor?.resetHandler = { [weak self] in try? self?.motor?.start() }
+    }
+
+    func userContentController(_ denetci: WKUserContentController, didReceive ileti: WKScriptMessage) {
+        guard let vuruslar = ileti.body as? [[Double]] else { return }
+        sayi += 1
+        guard let motor else { return }
+        let olaylar = vuruslar.filter { $0.count == 4 }.map { v in
+            CHHapticEvent(eventType: v[1] > 0 ? .hapticContinuous : .hapticTransient,
+                          parameters: [.init(parameterID: .hapticIntensity, value: Float(v[2])),
+                                       .init(parameterID: .hapticSharpness, value: Float(v[3]))],
+                          relativeTime: v[0], duration: v[1])
+        }
+        do {
+            try motor.start()
+            try motor.makePlayer(with: CHHapticPattern(events: olaylar, parameters: [])).start(atTime: CHHapticTimeImmediate)
+        } catch {}
+    }
+}
+
 struct OyunGorunumu: UIViewRepresentable {
     func makeCoordinator() -> Koordinator { Koordinator() }
 
@@ -51,6 +83,7 @@ struct OyunGorunumu: UIViewRepresentable {
         ayar.allowsInlineMediaPlayback = true
         ayar.mediaTypesRequiringUserActionForPlayback = []
         ayar.websiteDataStore = .default()
+        ayar.userContentController.add(context.coordinator.titresim, name: "titre")
         let web = WKWebView(frame: .zero, configuration: ayar)
         web.navigationDelegate = context.coordinator
         web.isOpaque = false
@@ -68,6 +101,7 @@ struct OyunGorunumu: UIViewRepresentable {
 
     final class Koordinator: NSObject, WKNavigationDelegate {
         weak var web: WKWebView?
+        let titresim = Titresim()
         private var yonTakibi: NSKeyValueObservation?
 
         override init() {
@@ -130,12 +164,12 @@ struct OyunGorunumu: UIViewRepresentable {
                 const ses=await fetch('ses/README.md').then(r=>r.status).catch(e=>String(e));
                 const yazi=await fetch('font/baloo-2-latin-wght-normal.woff2').then(async r=>r.status+'/'+(await r.arrayBuffer()).byteLength).catch(e=>String(e));
                 const giris=G.ekran;dukkanAc(false);G.gor='firin';for(let i=0;i<90;i++)oyun.adim(1/30);ciz();
-                const p=g0.getImageData(cv.width/2,cv.height/2,1,1).data;sakla();
+                const p=g0.getImageData(cv.width/2,cv.height/2,1,1).data;Titre.el=performance.now()/1000;Titre.cal('kurek');sakla();
                 return JSON.stringify({giris,ekran:G.ekran,en:innerWidth,boy:innerHeight,rot,H,ada:ADA,centik:centik(),yan:window.adaYani,aski:askiX(),kasa:KASALAR.map(a=>Math.round(a.x)),pay:getComputedStyle(document.getElementById('guvenli')).padding,yaziTipi:document.fonts.check('800 30px "Baloo 2"'),ses,yazi,piksel:[...p],kayit:(localStorage.getItem(KAYIT)||'').length,oncekiAcilis:once});
                 """
                 webView.callAsyncJavaScript(js, arguments: [:], in: nil, in: .page) { sonuc in
                     switch sonuc {
-                    case .success(let v): print("DENEME", v, "arayuz", webView.window?.windowScene?.interfaceOrientation.rawValue ?? -1); case .failure(let e): print("DENEME HATA", e)
+                    case .success(let v): print("DENEME", v, "arayuz", webView.window?.windowScene?.interfaceOrientation.rawValue ?? -1, "titresim", self.titresim.sayi); case .failure(let e): print("DENEME HATA", e)
                     }
                     fflush(stdout)
                 }

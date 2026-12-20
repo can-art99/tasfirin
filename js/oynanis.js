@@ -149,7 +149,7 @@ function tasimayaGec(u){
 cv.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;const p=yerel(e),dx=p.x-d.x,dy=p.y-d.y,m=Math.hypot(dx,dy),u=G.tez;
  if(u&&p.x>SAG+14&&(d.ne==='sekil'||!d.bosta&&(d.ne==='tirnak'||d.ne==='alet'&&!d.kaptan)))tasimayaGec(u);
  if(d.ne==='belki'){const X=p.x-d.bx,Y=p.y-d.by;if(Math.hypot(X,Y)>14){if(Y<0&&-Y>Math.abs(X)*.7){d.ne='kurek';d.kx=G.kurek.x;d.kt=0}else{d.ne='mal';d.kay='kurek'}}}
- if(d.ne==='kurek'){const k=G.kurek;k.t=cl(d.kt+(d.by-p.y)/170);k.x=cl(d.kx+(p.x-d.bx),GX(0)-30,GX(2)+30);surus()}
+ if(d.ne==='kurek'){const k=G.kurek;k.t=cl(d.kt+(d.by-p.y)/170);k.x=cl(d.kx+(p.x-d.bx),GX(0)-30,GX(2)+30);const a=Math.floor(k.t*9);if(a!==d.adim){if(d.adim!==undefined)Titre.cal('surme');d.adim=a}surus()}
  if(d.ne==='sekil'&&u){if(u.tip==='somun')u.p+=m/1150;else if(u.tip==='acma')u.p=u.p<BURMA?Math.min(BURMA,u.p+(Math.abs(dy)+Math.abs(dx)*.3)/950):u.p+m/800;else{const a=Math.atan2(p.y-TH.y,p.x-TH.x);let f=a-d.a;f=Math.atan2(Math.sin(f),Math.cos(f));if(Math.hypot(p.x-TH.x,p.y-TH.y)>25)u.p+=Math.min(.12,Math.abs(f)/(T*1.35));d.a=a}
   if(m>2)Ses.cal('hamur',.2);u.salla=cl((u.salla||0)+m/300);
   if(u.p>=1){u.p=1;d.ne=null;Ses.cal('tahta');toz(TH.x,TH.y+20,14,'#fff6e0')}}

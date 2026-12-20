@@ -170,7 +170,7 @@ function serp(u,x,y,tur){
     }
     if((bos||Math.random()<.25)&&ic({x:X,y:Y0},TH.sol+14,TH.ust+14,TH.w-28,TH.h-28))taneBirak(u,X,Y0,tur);
   }
-  Ses.cal('susam',.065);
+  Ses.cal('susam',.065);Titre.cal(tur);
 }
 
 /* ---- aletler: kaptan sürükle ya da dokunup seç, hamurun üstünde gezdir ---- */
@@ -190,6 +190,7 @@ function aletSur(u,p,m){
     if(!d.surus){d.surus=[q];u.yum.push(d.surus)}
     const s=d.surus.at(-1),yol=Math.hypot(q[0]-s[0],q[1]-s[1]);if(yol>1.6){d.surus.push(q);harca(u,yol*AYAR.alet.yumurta.gider);Ses.cal('firca',.16)}
   }else{
+    if(ustte&&m>1&&!halka(u))Titre.cal('kesik');
     if(ustte&&!d.kes)d.kes=[p.x,p.y];
     else if(!ustte&&d.kes){cizikAt(...d.kes,p.x,p.y);d.kes=null}
   }

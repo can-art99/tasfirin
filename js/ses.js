@@ -40,6 +40,7 @@ const Ses={ac:null,acik:true,buf:{},son:{},
   try{this.ates.gain.setTargetAtTime(v,this.ac.currentTime,.3)}catch(hata){this.devreDisi(hata)}
  },
  cal(k,ara=0){
+  if(k!=='susam')Titre.cal(k); // serpme kendi titreşimini çağırır
   if(!this.ac||!this.acik||!G.ses.efekt)return;
   try{this.efekt(k,ara)}catch(hata){this.devreDisi(hata)}
  },

@@ -1,4 +1,5 @@
 Yenilikler
+• Dokunuşlarda titreşim var: hamur açarken, susam ve çörekotu serperken, yumurta sürerken, keserken, kürekte ve odun atarken.
 • Ürünlerin sırası değişti: önce ekmek, sonra susam, simit, çörekotu, pide ve açma.
 • Yeni ürünler günü gelince parayla açılıyor. Gün sonunda ya da Defter > Ürünler sayfasından alabilirsin.
 • Susam, çörekotu ve yumurta artık döktükçe azar azar para düşürüyor. Boşa dökmemeye bak.
@@ -10,6 +11,7 @@ Yenilikler
 • Hamur kasalarında tek örnek hamur var.
 
 Lütfen dene
+• Titreşimler güçlü mü, hafif mi? Hangisi rahatsız ediyor?
 • Telefonu ters çevirince de kasalar ve askı panosu rahat görünüyor mu?
 • Ürünlerin ücreti az mı, çok mu? Günde ne kadar kazanıyorsun?
 • Konuşmalar yeterince nadir mi?

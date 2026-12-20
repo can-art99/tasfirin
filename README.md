@@ -29,6 +29,7 @@ Adımların sırası yok, hepsi sürükleyerek yapılır.
 | `ayarlar.js` | Süreler, fiyatlar, pişme hızları, ses dosyası listesi |
 | `temel.js` | Tuval, ölçek, yardımcılar |
 | `ses.js` | Ses motoru |
+| `titresim.js` | Dokunuş titreşimi (yalnız iPhone uygulaması) |
 | `ustalik.js` | Aletler, tırnak, yumurta, serpme, yerleşim ve özel siparişler |
 | `ilerleme.js` | Açılan ürünler, görevler, başarımlar ve kayıt |
 | `oynanis.js` | Kurallar, dokunma, müşteriler |
