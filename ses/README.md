@@ -10,7 +10,8 @@ M4A dosyaları. Erol Can'ın ürettiği sesler, WAV'dan dönüştürüldü (kıs
 | `susam` | Susam serperken |
 | `firca` | Yumurta sürerken |
 | `tahta` | Ürünü küreğe veya rafa koyunca |
-| `kurek` | Fırına sürüp çekerken |
+| `kurek` | Kürekle göze bırakınca ya da gözden alınca (ahşap) |
+| `kurekSur` | Kürek fırına doğru kaymaya başlayınca (hızlı) |
 | `odun` | Ateşe odun atınca |
 | `hazir` | Ürün pişince |
 | `para` | Satış olunca |

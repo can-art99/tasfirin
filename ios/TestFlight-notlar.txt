@@ -1,4 +1,5 @@
 Yenilikler
+• Yeni fırça ve kürek sesleri: kürek kayarken ve göze bırakırken ayrı sesler var.
 • Sesler geldi: müzik, fırın ateşi, sokak, dükkân zili, hamur, para ve diğerleri. Hepsi Erol Can'ın üretimi.
 • Susam ve çörekotu titreşimi geri geldi, daha yumuşak.
 • Giriş ekranı yenilendi: tabela yazısı küçüldü, cephe ayrıntıları ve uzak silüet eklendi, ekmek sepeti üst kattan sarkıyor.

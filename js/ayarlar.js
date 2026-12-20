@@ -20,7 +20,7 @@ const AYAR={gunSuresi:170,muzikSesi:.3,maxMusteri:2,gozYeri:1,hamurBedeli:4,odun
 
 /* ============ SES DOSYALARI ============
    Dosyası olmayan (null) sesler kodla üretilen yumuşak sesle çalar. */
-const SES_DOSYA={tikla:'ses/tikla.m4a',hamur:'ses/hamur.m4a',cizik:'ses/cizik.m4a',susam:'ses/susam.m4a',firca:'ses/firca.m4a',tahta:'ses/tahta.m4a',kurek:'ses/kurek.m4a',odun:'ses/odun.m4a',hazir:'ses/hazir.m4a',para:'ses/para.m4a',kapi:'ses/kapi.m4a',olmadi:'ses/olmadi.m4a',bahsis:'ses/bahsis.m4a',gunsonu:'ses/gunsonu.m4a',hediye:'ses/hediye.m4a',konusma:'ses/konusma.m4a',kepenk:'ses/kepenk.m4a',
+const SES_DOSYA={tikla:'ses/tikla.m4a',hamur:'ses/hamur.m4a',cizik:'ses/cizik.m4a',susam:'ses/susam.m4a',firca:'ses/firca.m4a',tahta:'ses/tahta.m4a',kurek:'ses/kurek.m4a',kurekSur:'ses/kurekSur.m4a',odun:'ses/odun.m4a',hazir:'ses/hazir.m4a',para:'ses/para.m4a',kapi:'ses/kapi.m4a',olmadi:'ses/olmadi.m4a',bahsis:'ses/bahsis.m4a',gunsonu:'ses/gunsonu.m4a',hediye:'ses/hediye.m4a',konusma:'ses/konusma.m4a',kepenk:'ses/kepenk.m4a',
   ates:'ses/ates.m4a',   // fırın ateşi, döngüde çalar
   sokak:'ses/sokak.m4a', // giriş ekranında martı ve dalga, döngüde çalar
   muzik:'ses/muzik.m4a'  // arka plan müziği, döngüde çalar
