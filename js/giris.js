@@ -177,6 +177,6 @@ function giris(){
   sepet(690,y0+44,124,56,()=>{for(let i=0;i<4;i++)urun(ORN.simit,668,y0-12-i*9,.7,.48);for(const[x,r]of[[704,-1.3],[724,-1.05]]){g.save();g.translate(x,y0-28);g.rotate(r);urun(ORN.somun,0,0,.66,1,false);g.restore()}});
   buhar(190,y0-40,.5);buhar(238,y0-38,.5);kedi(800,y0+36);
    const bx=872,bw=346,bh=92,by=y0-bh-14;BT.ana.splice(0,4,bx,by,bw,bh);
-  kagit(bx+26,by-46,bw-52,66,14,'#fff6e4');Y(G.an?G.gun+'. gün  ·  '+saatYaz(G.an.t)+'  ·  '+Math.round(G.para)+' ₺':G.gun>1?G.gun+'. gün  ·  '+Math.round(G.para)+' ₺':'İlk gün',bx+bw/2,by-25,27,INK);
+  kagit(bx+26,by-46,bw-52,66,14,'#fff6e4');Y(G.an?G.gun+'. gün  ·  '+saatYaz(G.an.t)+'  ·  '+Math.floor(G.para)+' ₺':G.gun>1?G.gun+'. gün  ·  '+Math.floor(G.para)+' ₺':'İlk gün',bx+bw/2,by-25,27,INK);
   dugme(anaYazi());ustDugmeler(1118,true);
 }

@@ -14,6 +14,7 @@ Adımların sırası yok, hepsi sürükleyerek yapılır.
 - **Fırın:** Küreği yukarı sür; dolu kürek hamuru göze bırakır, boş kürek pişeni alır. Her göze bir ürün sığar. Gözün altındaki gösterge altın rengindeyken çıkar. Ateş düşünce odunluktan odun at.
 - **Müşteriler:** Aynı anda en çok iki müşteri olur, biri gidince yenisi gelir.
 - **Açılışlar:** Susam 2. gün hediye gelir. Simit 3. gün (150 ₺), çörekotu 5. gün (100 ₺), pide ve yumurta 6. gün (300 ₺), açma 8. gün (400 ₺) alınabilir olur. Gün sonunda ya da **Defter > Ürünler** sayfasından açılır. Günler ve ücretler `ayarlar.js` içindeki `acilis` ve `bedel` değerleridir.
+- **Malzeme ücreti:** Hamur alınca 4 ₺, odun atınca 3 ₺ düşer. Susam, çörekotu ve yumurta döktükçe ve sürdükçe azar azar düşer, Geri al parasını da geri verir. Ücretler `ayarlar.js` içindeki `gider` değerleridir.
 - **Bahşiş:** Hızlı ve iyi pişmiş teslimat tezgâhtaki kavanozu doldurur, gün sonunda kasaya eklenir.
 - **Hediyeler:** Askıdan ekmek alanlar bazen bir hediye bırakır. Altı hediye dükkânda durur.
 - **Konuşmalar:** Arada bir müşteri indirim ya da veresiye ister, Evet veya Hayır denir. Veresiye ertesi sabah ödenir. Sıklığı `mahalle.js` içindeki `SORU_OLASILIK` değeridir.

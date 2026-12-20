@@ -62,11 +62,13 @@ function miktarPuani(istek,u){
   return q*(1-.42*diger/(diger+n+1));
 }
 function yeniHamur(tip){
-  return {tip,p:tip==='pide'?1:0,b:0,f:rnd(99),el:1,ciz:[],sus:[],iz:[],yum:[],gecmis:[],adet:{susam:0,corek:0}};
+  return {tip,p:tip==='pide'?1:0,b:0,f:rnd(99),el:1,ciz:[],sus:[],iz:[],yum:[],gecmis:[],adet:{susam:0,corek:0},harc:0};
 }
 // Her el hareketinden önce alınan görüntü. Geri al ve yarım kalan hareketler bunu kullanır.
-const goruntu=u=>({ciz:u.ciz.slice(),sus:u.sus.slice(),iz:u.iz.slice(),yum:u.yum.map(y=>y.slice()),adet:{...u.adet},dok:G.dok.slice()});
+const goruntu=u=>({ciz:u.ciz.slice(),sus:u.sus.slice(),iz:u.iz.slice(),yum:u.yum.map(y=>y.slice()),adet:{...u.adet},harc:u.harc,dok:G.dok.slice()});
 function goruntuKoy(u,s){
+  // Geri alınan malzemenin parası da geri gelir.
+  const fark=u.harc-s.harc;G.para=Math.max(0,G.para+fark);if(G.ozet)G.ozet.gider=Math.max(0,G.ozet.gider-fark);u.harc=s.harc;
   Object.assign(u,{ciz:s.ciz.slice(),sus:s.sus.slice(),iz:s.iz.slice(),yum:s.yum.map(y=>y.slice()),adet:{...s.adet}});
   G.dok=s.dok.slice();G.par=G.par.filter(p=>p.tur!=='susam');
 }
@@ -128,6 +130,13 @@ function ornekIzler(){
   return izler;
 }
 
+/* ---- malzeme ücreti: döktükçe ve sürdükçe azar azar düşer, para bitince iş durmaz ---- */
+function harca(u,n){
+  const a=Math.min(n,G.para);G.para-=a;G.ozet.gider+=a;G.harcaSn=.25;
+  if(u)u.harc+=a;if(d)d.harc=(d.harc||0)+a;
+}
+const tl=n=>(Math.round(n*10)/10).toLocaleString('tr-TR',{maximumFractionDigits:1});
+
 /* ---- serpme: taneler parmağın altına tek tek, dağınık düşer ---- */
 const TANE=6,PAY=.36; // her adımda düşen tane ve bir tanenin sipariş ölçüsündeki payı
 function taneBirak(u,x,y,tur){
@@ -147,6 +156,7 @@ function bosMu(u,x,y){
 }
 function serp(u,x,y,tur){
   if(!ic({x,y},TH.sol+16,TH.ust+16,TH.w-32,TH.h-32))return;
+  harca(u,AYAR.alet[tur].gider);
   for(let i=0;i<TANE;i++){
     let X,Y0,bos=false;
     for(let k=0;k<4&&!bos;k++){
@@ -173,7 +183,7 @@ function aletSur(u,p,m){
   if(tur==='yumurta'){
     if(!ustte){d.surus=null;return}
     if(!d.surus){d.surus=[q];u.yum.push(d.surus)}
-    const s=d.surus.at(-1);if(Math.hypot(q[0]-s[0],q[1]-s[1])>1.6){d.surus.push(q);Ses.cal('firca',.16)}
+    const s=d.surus.at(-1),yol=Math.hypot(q[0]-s[0],q[1]-s[1]);if(yol>1.6){d.surus.push(q);harca(u,yol*AYAR.alet.yumurta.gider);Ses.cal('firca',.16)}
   }else{
     if(ustte&&!d.kes)d.kes=[p.x,p.y];
     else if(!ustte&&d.kes){cizikAt(...d.kes,p.x,p.y);d.kes=null}

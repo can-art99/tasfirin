@@ -74,7 +74,7 @@ function ust(){const dk=360+cl(G.t/AYAR.gunSuresi)*360|0,o=39;
  kagit(14,10,402,58,16);cizgi('M160,20L160,58M274,20L274,58',1.6,'#dcc6ab');
  g.save();g.translate(44,o);if(dk<400){boya(P2('M4,-15A15,15 0 1 0 14,8A13,13 0 0 1 4,-15Z'),'#f6cf6a',{g:0,w:2})}else{for(let i=0;i<8;i++){g.rotate(T/8);cizgi('M0,-14l0,-5',3.4,'#eaa53f')}boya(elips(0,0,10,10),'#f9d36b',{g:0,w:2})}g.restore();Y(saatYaz(G.t),108,o,28,INK);
  g.save();g.translate(196,o+2);boya(P2('M0,14C-28,-5 -12,-25 0,-10C12,-25 28,-5 0,14Z'),'#e9705c',{d:3,w:2.2});g.restore();Y(Math.round(G.gonul)+'',240,o,28,INK);
- boya(elips(306,o,15,15),'#f9d36b',{d:3,w:2.2});Y('₺',306,o,18,'#9a5a30');Y(Math.round(G.para)+'',366,o,28,INK);
+ boya(elips(306,o,15,15),'#f9d36b',{d:3,w:2.2});Y('₺',306,o,18,'#9a5a30');sigdir(G.para<1000?tl(G.para):Math.floor(G.para)+'',366,o,28,72,G.harcaSn?'#c9584a':INK,'center');
  const pi=G.goz.flat(),mx=Math.max(0,...pi.map(u=>u.b));
  if(G.gor==='firin')biletler();
  else{const t=G.t>AYAR.gunSuresi?'Son müşteriler':G.gun+'. gün';Y(t,438,o,30,'#fff6e4','left');

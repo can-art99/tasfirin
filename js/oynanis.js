@@ -140,7 +140,7 @@ function hazirla(u){if(u){d.once=goruntu(u);d.imza=imza(u)}}
 // Hamuru tahtadan sağa çekmek onu küreğe taşır. O hareketle serpilen ya da çizilen geri alınır.
 function tasimayaGec(u){
  d.sonra={ne:d.ne,yol:d.yol,basinc:d.basinc,hal:goruntu(u)};
- goruntuKoy(u,d.once);
+ goruntuKoy(u,d.once);d.harc=0;
  d.ne='mal';d.u=u;d.kay='tez';d.surus=d.kes=null;Ses.cal('hamur');
 }
 cv.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;const p=yerel(e),dx=p.x-d.x,dy=p.y-d.y,m=Math.hypot(dx,dy),u=G.tez;
@@ -170,6 +170,7 @@ function aletBitir(u,k,tik){
  if(k.kaptan&&u)u.bitti=false;
  if(k.kaptan&&tik){G.alet=G.alet===k.alet?null:k.alet;return}
  aletBirak(u,k);hareketBitti(u,k);
+ if(k.harc>=.05){const a=ALETLER.find(b=>b.tur===k.alet);yaz('-'+tl(k.harc)+' ₺',a.x+a.w/2,a.y+a.h*.7,'#ffd2bd')}
  if(k.kaptan)G.alet=null;
  else if(tik&&k.bosta){if(u&&k.once)goruntuKoy(u,k.once);G.alet=null}
 }
@@ -213,7 +214,7 @@ function toz(x,y,n,r){for(let i=0;i<(az?3:n);i++)G.par.push({tur:'toz',x:x+rnd(-
 function guncel(dt){
  G.bildirim=G.bildirim.filter((b,i)=>i>0||(b.o-=dt)>0);
  if(G.panel){Ses.atesSesi(0);return}
- G.kayma=Math.max(0,G.kayma-dt*5);
+ G.kayma=Math.max(0,G.kayma-dt*5);G.harcaSn=Math.max(0,(G.harcaSn||0)-dt);
  G.yazi=G.yazi.filter(y=>(y.o-=dt)>0);
  for(const p of G.par){if(p.tur==='toz'){p.x+=p.vx*dt;p.y+=p.vy*dt;p.o-=dt*1.7}else if(p.tur==='susam'){p.vy+=900*dt;p.y+=p.vy*dt;if(p.y>=p.hy)p.o=0}
   else if(p.tur==='duman'){p.x+=p.vx*dt;p.y-=34*dt;p.b+=14*dt;p.o-=dt*.75}

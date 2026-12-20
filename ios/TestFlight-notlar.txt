@@ -1,6 +1,7 @@
 Yenilikler
 • Ürünlerin sırası değişti: önce ekmek, sonra susam, simit, çörekotu, pide ve açma.
 • Yeni ürünler günü gelince parayla açılıyor. Gün sonunda ya da Defter > Ürünler sayfasından alabilirsin.
+• Susam, çörekotu ve yumurta artık döktükçe azar azar para düşürüyor. Boşa dökmemeye bak.
 • Bahşiş kavanozu: hızlı ve güzel verince müşteri fazladan bırakıyor.
 • Askıdan ekmek alanlar bazen hediye getiriyor, dükkânda duruyor.
 • Arada bir müşteri indirim ya da veresiye istiyor: Evet veya Hayır.
