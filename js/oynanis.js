@@ -1,6 +1,6 @@
 /* ============ DURUM ============ */
 const G=window.oyun={ekran:'yukleme',gor:'firin',gun:1,para:60,gonul:50,t:0,raf:[],aski:[],must:[],goz:[[],[],[]],tez:null,kurek:{x:KX,t:0,u:[],kilit:false},yakit:62,isi:62,par:[],yazi:[],dok:[],ozet:null,alet:null,sonraki:2,kayma:0,ders:0};
-Object.assign(G,{top:{},bas:{},gorev:null,an:null,ses:{efekt:1,muzik:1},bildirim:[],panel:null,yigin:[],sakSure:0,sahip:{somun:1,jilet:1},yeniSor:[],hediye:[],hediyeBekle:0,veresiye:[],ozetKart:null,kavSalla:0});
+Object.assign(G,{top:{},bas:{},gorev:null,an:null,ses:{efekt:1,muzik:1,titre:1},bildirim:[],panel:null,yigin:[],sakSure:0,sahip:{somun:1,jilet:1},yeniSor:[],hediye:[],hediyeBekle:0,veresiye:[],ozetKart:null,kavSalla:0});
 try{yukle(JSON.parse(localStorage.getItem(KAYIT)))}catch(e){}
 window.claude?.hot?.snapshot?.(kayit);window.claude?.hot?.ready?.(yukle);
 function gunBasla(){Object.assign(G,{ekran:'oyun',gor:'dukkan',t:0,raf:[],must:[],goz:[[],[],[]],tez:null,yakit:66,isi:62,par:[],yazi:[],dok:[],alet:null,sonraki:.6,ozet:{sat:0,aski:0,kayip:0,yanik:0,kazanc:0,gider:0,bahsis:0,az:0,fazla:0,yanlis:0,soru:0}});
