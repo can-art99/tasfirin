@@ -163,7 +163,7 @@ function arkaSokak(){
   // büyük tabela
   const yt=by-16,yd=by+124,tab=(a)=>P2(`M${150+a},${yd-a}L${150+a},${yt+34+a*.6}Q${152+a},${yt+16+a} ${174+a},${yt+11+a}Q454,${yt-50+a*1.1} ${734-a},${yt+11+a}Q${756-a},${yt+16+a} ${758-a},${yt+34+a*.6}L${758-a},${yd-a}Z`);
   g.save();g.translate(5,9);g.globalAlpha=.18;g.fillStyle='#2a2035';g.fill(tab(0));g.restore();boya(tab(0),'#b27350',{d:6});boya(tab(11),'#3f7f80',{d:10,k:'#16384a',a:.24,i:.22});cizgi(tab(19),2,'#f3e6cf');
-  {const ym=(yt+yd)/2-8,b=94;g.font='800 '+b+'px "Baloo 2",sans-serif';g.textAlign='center';g.textBaseline='alphabetic';g.lineJoin='round';const yy=ym+b*BUYUK;g.strokeStyle=INK;g.lineWidth=14;g.strokeText('Taş Fırın',454,yy+5);g.strokeText('Taş Fırın',454,yy);g.fillStyle='#d9694f';g.fillText('Taş Fırın',454,yy+6);g.fillStyle='#fff1d2';g.fillText('Taş Fırın',454,yy)}
+  {const ym=(yt+yd)/2-15,b=92;g.font='800 '+b+'px "Baloo 2",sans-serif';g.textAlign='center';g.textBaseline='alphabetic';g.lineJoin='round';const yy=ym+b*BUYUK;g.strokeStyle=INK;g.lineWidth=14;g.strokeText('Taş Fırın',454,yy+5);g.strokeText('Taş Fırın',454,yy);g.fillStyle='#d9694f';g.fillText('Taş Fırın',454,yy+6);g.fillStyle='#fff1d2';g.fillText('Taş Fırın',454,yy)}
   // arma: ekmek ve başaklar
   {const ya=yt-32;for(const s of[-1,1]){g.save();g.translate(454+s*40,ya+14);g.scale(s,1);g.rotate(1.02);for(let i=0;i<5;i++){g.save();g.translate(0,-i*12);g.rotate(.55);boya(elips(9,0,10,4.6),'#f0bd55',{g:0,w:1.7});g.rotate(-1.1);boya(elips(-9,0,10,4.6),'#f0bd55',{g:0,w:1.7});g.restore()}boya(elips(0,-62,4.6,9),'#f0bd55',{g:0,w:1.7});g.restore()}
   boya(elips(454,ya,45,42),'#b27350',{d:4});boya(elips(454,ya,37,34),'#fff1d6',{d:5,w:2});urun(ORN.somun,454,ya+1,.5,1,false)}
