@@ -13,7 +13,10 @@ Adımların sırası yok, hepsi sürükleyerek yapılır.
 - **Küreğe koymak:** İşin bitince tahtadaki **Bitti** düğmesine bas, sonra tahtanın neresinden tutarsan tut hamuru küreğe sürükle. **Düzenle** ile işlemeye dönersin. Çiğ hamur kürekten tahtaya geri alınabilir.
 - **Fırın:** Küreği yukarı sür; dolu kürek hamuru göze bırakır, boş kürek pişeni alır. Her göze bir ürün sığar. Gözün altındaki gösterge altın rengindeyken çıkar. Ateş düşünce odunluktan odun at.
 - **Müşteriler:** Aynı anda en çok iki müşteri olur, biri gidince yenisi gelir.
-- **Ürünler gün geçtikçe açılır:** Ekmek 1., simit 2., pide 3., açma 5. gün. Günler `ayarlar.js` içindeki `acilis` değeridir.
+- **Açılışlar:** Susam 2. gün hediye gelir. Simit 3. gün (150 ₺), çörekotu 5. gün (100 ₺), pide ve yumurta 6. gün (300 ₺), açma 8. gün (400 ₺) alınabilir olur. Gün sonunda ya da **Defter > Ürünler** sayfasından açılır. Günler ve ücretler `ayarlar.js` içindeki `acilis` ve `bedel` değerleridir.
+- **Bahşiş:** Hızlı ve iyi pişmiş teslimat tezgâhtaki kavanozu doldurur, gün sonunda kasaya eklenir.
+- **Hediyeler:** Askıdan ekmek alanlar bazen bir hediye bırakır. Altı hediye dükkânda durur.
+- **Konuşmalar:** Arada bir müşteri indirim ya da veresiye ister, Evet veya Hayır denir. Veresiye ertesi sabah ödenir. Sıklığı `mahalle.js` içindeki `SORU_OLASILIK` değeridir.
 - **Defter:** Günlük görevler, başarımlar, ürünler ve ilerleme. Ödüller buradan alınır.
 - **Mola ve kayıt:** Durdur düğmesi günü dondurur. İlerleme telefonda saklanır, yarıda kalan gün kaldığı saatten devam eder.
 - **Eksik işlem serbest:** Çiziksiz ekmek ya da tırnaksız pide de pişer, yalnızca daha az kazandırır. İyi yumurtalanmış pide biraz fazla kazandırır.
@@ -32,6 +35,8 @@ Adımların sırası yok, hepsi sürükleyerek yapılır.
 | `pastel.js` | Tezgâh ve ürün çizimleri |
 | `arkaplan.js` | Fırın ve dükkân arka planı |
 | `sahneler.js` | Ekranlar, göstergeler, ipuçları |
+| `mahalle.js` | Bahşiş kavanozu, hediyeler, konuşmalar ve veresiye |
+| `gunsonu.js` | Gün sonu kara tahtası |
 | `giris.js` | Yükleme ekranı ve dükkânın sokaktan görünüşü |
 | `defter.js` | Defter, mola ve ayarlar ekranları |
 | `baslat.js` | Boyutlandırma ve oyun döngüsü |
@@ -53,8 +58,10 @@ Genişlik 1280 birimdir, yükseklik telefonun oranına göre 592 ile 790 arasın
 | Çatal | Hamuru üç parçalı şekillendirme |
 | Kaşarlı pide | Kaşarı rendeleyip dağıtma |
 
-## İleride: yükseltmeler
+## İleride
 
+- **Günün menüsü:** Ürün sayısı dördü geçince, sabah o gün satılacak dört ürünü seçmek. Soldaki dört kasa böylece yeter.
+- **Mağaza:** Yükseltmeler için ayarların içinde bir bölüm.
 - **İkili fırın gözü:** Göze ve küreğe iki ürün sığması. `ayarlar.js` içindeki `gozYeri` değeri 2 yapılınca çalışır, şimdilik 1.
 
 ## iPhone uygulaması (`ios/`)

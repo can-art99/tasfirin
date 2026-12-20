@@ -12,9 +12,10 @@ function cam(){const[x,y,w,h]=CAM(),f=cl(G.t/AYAR.gunSuresi);g.save();g.beginPat
  g.fillStyle='rgba(255,250,247,.32)';g.fillRect(x,y,w,h);g.globalAlpha=.22;g.fillStyle='#fff';for(const[q,e]of[[110,70],[210,24],[640,90]])g.fill(P2(`M${x+q},${y}L${x+q+e},${y}L${x+q+e-130},${y+h}L${x+q-130},${y+h}Z`));g.globalAlpha=1;g.restore();
  kontur(kutu(x,y,w,h,0),2);for(const i of[1,2])boya(kutu(x+w*i/3-7,y-1,14,h+2,0),'#d29a6c',{d:4})}
 function poset(x,y){cizgi(`M${x-12},${y+22}Q${x},${y-24} ${x+12},${y+22}`,2.4,'#9a6048');urun(ORN.somun,x,y+15,.33,1,false);boya(P2(`M${x-20},${y+20}L${x-22},${y+62}Q${x},${y+68} ${x+22},${y+62}L${x+20},${y+20}L${x+12},${y+24}L${x+4},${y+20}L${x-4},${y+24}L${x-12},${y+20}Z`),'#f8e6c2',{d:4,w:2})}
-function sahneDukkan(){serBg('dukkan');cam();G.must.forEach(kisi);serBg('tezgah');const A=askiY(),B=sepetY();
+function sahneDukkan(){serBg('dukkan');cam();hediyeler(false);G.must.forEach(kisi);serBg('tezgah');bahsisKavanozu(...KAV(),G.ozet.bahsis);hediyeler(true);const A=askiY(),B=sepetY();
  for(let i=0;i<G.aski.length;i++)if(!(d&&d.ne==='mal'&&d.kay==='aski'&&i===G.aski.length-1))poset(1112+(i%3)*56,212+A+(i/3|0)*94);
- G.must.forEach(balon);
+ G.must.forEach(balon);G.must.forEach(soruDugme);
+ for(const p of G.par)if(p.tur==='bozuk'&&p.t>0)boya(elips(p.x,p.y,10,10),'#f9d36b',{g:0,w:2});
  G.raf.forEach((u,i)=>{if(!(d&&d.u===u))urun(u,sepetX(i),B,{somun:.68,pide:.68,simit:.88,acma:.88}[u.tip])});
  if(!G.raf.length)Y('Sepet boş. Fırına geçip siparişi hazırla.',610,B+3,26,'#9a6048','center',600);
  else if(G.gun===1&&G.ozet.sat<2)ipucu('Ürünü müşteriye sürükle veya dokun.',610,B+68)}
@@ -90,8 +91,3 @@ function defterIkon(){boya(kutu(-17,-18,34,37,5),'#e98568',{d:3,w:2.2});R(-11,-1
 function disliIkon(o=1){const p=new Path2D(),n=8;for(let i=0;i<n*4;i++){const a=(i-.5)/(n*4)*T,r=(i%4<2?17:12.5)*o,f=i?'lineTo':'moveTo';p[f](Math.cos(a)*r,Math.sin(a)*r)}p.closePath();boya(p,'#8fc0bb',{g:0,w:2.1});boya(elips(0,0,5.4*o,5.4*o),'#fffaf0',{g:0,w:2})}
 function dugmeCiz(x,y,w,h){g.globalAlpha=.16;R(x+3,y+9,w,h,18,'#4a1f35');g.globalAlpha=1;const a=kutu(x,y+6,w,h,18),b=kutu(x,y,w,h,18);g.fillStyle='#b9574a';g.fill(a);kontur(a);boya(b,'#e98568',{d:5,i:.5})}
 function dugme(s){const[x,y,w,h]=BT.ana;dugmeCiz(x,y,w,h-6);Y(s,x+w/2,y+h/2-2,40,'#fffaf0')}
-function ozet(){serBg('dukkan');cam();serBg('tezgah');g.fillStyle='rgba(70,41,47,.45)';g.fillRect(-ex,-ey,W+2*ex,H+2*ey);const o=G.ozet,q=DY/2;BT.ana.splice(0,4,490,392+q,300,92);g.save();g.translate(0,q);kagit(330,44,620,496,26);Y((G.gun-1)+'. gün bitti',640,92,48,INK);
- [['Satılan',o.sat],['Askıya asılan',o.aski],['Kaçan müşteri',o.kayip],['Yanan',o.yanik],['Kazanç',o.kazanc+' ₺'],['Gider','-'+o.gider+' ₺']].forEach(([a,b],i)=>{const x=i%2?655:380,y=150+(i/2|0)*74;{const p=kutu(x,y,245,60,12);g.fillStyle='#fbeccb';g.fill(p);kontur(p,1.8)};Y(a,x+16,y+31,24,INK,'left',600);Y(b+'',x+231,y+31,28,'#c9584a','right')});g.restore();dugme('Yeni gün');
- // Yeni gün yeni bir ürün getiriyorsa yanında göster.
- const y=gunUrunu();if(y){g.save();g.translate(0,q);kagit(978,122,254,300,22,'#fff3cf');Y('Yeni ürün!',1105,160,32,'#c9584a');g.save();g.translate(1105,272);g.globalAlpha=.6;g.fillStyle=doku('#f6cf6a');g.beginPath();g.arc(0,0,88,0,T);g.fill();g.restore();urun(ORN[y],1105,272+Math.sin(G.sn*2)*4,1.55);Y(AYAR.urun[y].baslik,1105,388,36,INK);g.restore()}
- ustDugmeler(1118,true)}

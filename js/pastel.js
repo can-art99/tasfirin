@@ -164,7 +164,7 @@ function kilit(x,y,o=1){
 function kilitliKasa(x,y,w,h,gun){
   const p=kutu(x+8,y+8,w-16,h-16,8);boya(p,'#c08d69',{d:5,w:2});g.save();g.clip(p);
   for(let i=1;i<4;i++)cizgi(`M${x+8},${y+8+(h-16)*i/4}l${w-16},0`,1.6,'#8d5f47');damar(x+8,y+8,w-16,h-16);g.restore();
-  kilit(x+w/2,y+h*.42-2,Math.min(1.05,h/118));etiket(gun+'. gün',x+w/2,y+h-26);
+  kilit(x+w/2,y+h*.42-2,Math.min(1.05,h/118));etiket(gun,x+w/2,y+h-26);
 }
 function tezgahCiz(){
   // açma tahtası
@@ -178,13 +178,13 @@ function tezgahCiz(){
   for(let j=0;j<240;j++){const a=T*sr(),r=Math.sqrt(sr());E(TH.x+w*.4*r*Math.cos(a),TH.y+h*.38*r*Math.sin(a),.4+sr(),.4+sr(),'#fffdf692')}
   g.restore();
   // hamur kasaları
-  KASALAR.acik=aciklar().length;
+  KASALAR.imza=tezgahImza();
   for(const a of KASALAR){
     const {x,y,w,h,tip}=a,X=x+w/2,Y0=y+43+(h-55)/2,o=Math.min((h-58)/100,(w-38)/112);
     R(x+4,y+6,w,h,15,'#643e3530');
     boya(kutu(x,y,w,h,15),'#cf9a73',{d:6});
     for(const s of [-1,1])boya(kutu(X+s*(w/2-5)-3,y+h/2-16,6,32,3),'#9a6048',{g:0,w:1.5});
-    if(!acikMi(tip)){kilitliKasa(x,y,w,h,AYAR.urun[tip].acilis);continue}
+    if(!acikMi(tip)){kilitliKasa(x,y,w,h,kilitYazi(tip));continue}
     bez(x+10,y+10,w-20,h-20,9);
     if(tip==='somun')for(const [i,j] of [[-1,-.5],[1,-.5],[-1,.5],[1,.5]])urun(HAMUR,X+i*w*.195,Y0+j*Math.min(h-58,o*118)*.5,o*.6,.92);
     else if(tip==='simit')for(const i of [-1,0,1]){
@@ -201,6 +201,7 @@ function tezgahCiz(){
     const {x,y,w,h,tur}=b,X=x+w/2,siyah=tur==='corek';
     R(x+4,y+6,w,h,14,'#6f353226');
     boya(kutu(x,y,w,h,14),'#c5d2cf',{d:5});
+    if(!acikMi(tur)){const p=kutu(x+8,y+8,w-16,h-16,9);boya(p,'#a9bab6',{d:5,w:1.9});for(const q of [.3,.5,.7])cizgi(`M${x+16},${y+h*q-8}l${w-32},0`,1.3,'#7f9691');kilit(X,y+h*.4,.82);kagit(x+3,y+h-29,w-6,29,9,'#fff8ed');Y(kilitYazi(tur),X,y+h-14.5,19.5,'#8d6a5c');continue}
     const ic=kutu(x+8,y+8,w-16,h-16,9);
     boya(ic,{susam:'#ebc887',corek:'#665763',yumurta:'#f6b93f',jilet:'#f4e6d2'}[tur],{d:6,w:1.9});
     g.save();g.clip(ic);
@@ -288,10 +289,10 @@ function rafCiz(){
 }
 function malzeme(){
   const [,,y,j]=ALETLER,al=d?.ne==='alet'&&Math.hypot(d.x-d.bx,d.y-d.by)>=6?d.alet:null;
-  if(al!=='yumurta')firca(y.x+y.w*.36,y.y+y.h*.52,1.2,.62);
+  if(al!=='yumurta'&&acikMi('yumurta'))firca(y.x+y.w*.36,y.y+y.h*.52,1.2,.62);
   if(al!=='jilet')jilet(j.x+j.w*.2,j.y+j.h*.44,-.22,.82);
   // kap etiketleri aletin üstünde kalsın
-  for(const b of [y,j]){const p=kutu(b.x+3,b.y+b.h-29,b.w-6,29,9);g.fillStyle='#fff8ed';g.fill(p);kontur(p);Y(b.ad,b.x+b.w/2,b.y+b.h-14.5,19.5,INK)}
+  for(const b of [y,j]){if(!acikMi(b.tur))continue;const p=kutu(b.x+3,b.y+b.h-29,b.w-6,29,9);g.fillStyle='#fff8ed';g.fill(p);kontur(p);Y(b.ad,b.x+b.w/2,b.y+b.h-14.5,19.5,INK)}
   const a=ALETLER.find(b=>b.tur===(al||G.alet));
   if(a){
     const p=kutu(a.x-3,a.y-3,a.w+6,a.h+6,17);
@@ -312,8 +313,8 @@ function yonerge(u){
   if(al==='jilet')return halka(u)?'Buna çizik atılmaz':'Hamurun üstünden kaydır, çizik at';
   if(u.tip==='pide'&&!u.iz.length)return 'Parmağını çapraz kaydır, tırnak at';
   if(u.tip==='somun'&&!u.ciz.length)return 'Jileti hamura sürükle, çizik at';
-  if(u.tip==='simit'&&!u.sus.length)return 'Susamı hamura sürükle';
-  if(u.tip==='acma'&&!u.yum.length)return 'Fırçayla yumurta sür';
+  if(u.tip==='simit'&&!u.sus.length&&acikMi('susam'))return 'Susamı hamura sürükle';
+  if(u.tip==='acma'&&!u.yum.length&&acikMi('yumurta'))return 'Fırçayla yumurta sür';
   return 'İşin bitince Bitti\'ye bas';
 }
 function islemPaneli(u){
@@ -346,7 +347,8 @@ function bilet(m,i){
   const x=biletX(i),w=BG,oran=m.kal/m.sab;
   kagit(x,9,w,60,11,m.fakir?'#ffe4d6':'#fffaf4');
   if(oran<.25)kontur(kutu(x,9,w,60,11),4,'#d9604e');
-  if(m.istek||m.fakir){
+  if(m.soru)Y('Soru soruyor',x+w/2,32,25,'#c9584a');
+  else if(m.istek||m.fakir){
     urun(ORN[m.s[0]],x+33,31,.44,1,false);
     const satir=m.fakir?['Askıdan']:m.istek.ad.split(' ');
     satir.forEach((s,j)=>Y(s,x+68,32-(satir.length-1)*10+j*20,satir.length>1?22:24,INK,'left'));

@@ -1,13 +1,13 @@
 /* ============ DURUM ============ */
 const G=window.oyun={ekran:'yukleme',gor:'firin',gun:1,para:60,gonul:50,t:0,raf:[],aski:[],must:[],goz:[[],[],[]],tez:null,kurek:{x:KX,t:0,u:[],kilit:false},yakit:62,isi:62,par:[],yazi:[],dok:[],ozet:null,alet:null,sonraki:2,kayma:0,ders:0};
-Object.assign(G,{top:{},bas:{},gorev:null,an:null,ses:{efekt:1,muzik:1},bildirim:[],panel:null,yigin:[],sakSure:0});
+Object.assign(G,{top:{},bas:{},gorev:null,an:null,ses:{efekt:1,muzik:1},bildirim:[],panel:null,yigin:[],sakSure:0,sahip:{somun:1,jilet:1},yeniSor:[],hediye:[],hediyeBekle:0,veresiye:[],ozetKart:null,kavSalla:0});
 try{yukle(JSON.parse(localStorage.getItem(KAYIT)))}catch(e){}
 window.claude?.hot?.snapshot?.(kayit);window.claude?.hot?.ready?.(yukle);
-function gunBasla(){Object.assign(G,{ekran:'oyun',gor:'dukkan',t:0,raf:[],must:[],goz:[[],[],[]],tez:null,yakit:66,isi:62,par:[],yazi:[],dok:[],alet:null,sonraki:.6,ozet:{sat:0,aski:0,kayip:0,yanik:0,kazanc:0,gider:0}});
+function gunBasla(){Object.assign(G,{ekran:'oyun',gor:'dukkan',t:0,raf:[],must:[],goz:[[],[],[]],tez:null,yakit:66,isi:62,par:[],yazi:[],dok:[],alet:null,sonraki:.6,ozet:{sat:0,aski:0,kayip:0,yanik:0,kazanc:0,gider:0,bahsis:0,az:0,fazla:0,yanlis:0,soru:0}});
  G.kurek={x:KX,t:0,u:[],kilit:false};G.gel=0;
- if(G.an){try{yaridanAc(G.an)}catch(e){G.raf=[];G.must=[]}G.an=null}
- // Yeni ürün açıldıysa kasası çizilsin diye tezgâh yenilenir.
- if(KASALAR.acik!==aciklar().length)delete bg.firin}
+ if(G.an){try{yaridanAc(G.an)}catch(e){G.raf=[];G.must=[]}G.an=null}else borclar();
+ // Bir kilidin durumu değiştiyse tezgâh yeniden çizilir.
+ if(KASALAR.imza!==tezgahImza())delete bg.firin}
 const pisme=b=>b<.7?['Çiğ',.1]:b<.9?['Az pişmiş',.7]:b<=1.32?['Nar gibi',1]:b<=1.65?['Fazla pişmiş',.6]:['Yanık',.05];
 const boyu=u=>u.tip==='somun'?lerp(76,54,u.p??1):AYAR.urun[u.tip].boy;
 const yaz=(s,x,y,r='#fff3d6')=>G.yazi.push({s,x,y,r,o:1.7});
@@ -25,17 +25,19 @@ function gelsin(){const yer=[0,1].find(i=>!G.must.some(m=>m.yer===i));if(yer===u
  const soz=fakir?(tip==='dede'?'Askıda ekmek var mı evladım?':'Abi, askıda ekmek var mı?'):
    istek?istek.ad+' '+AYAR.urun[s[0]].ad+' lütfen.':
    s.length>1?siparisYaz(s)+' lütfen.':pick(SOZ).replace('%s',siparisYaz(s));
- G.must.push({tip,yer,fakir,s,istek,soz:soz.replace(/(^|[.!?] )(\S)/g,(_,a,b)=>a+b.toLocaleUpperCase('tr')),sab,kal:sab,gir:0,cik:0,ruh:0,f:rnd(9)});Ses.cal('kapi')}
+ G.must.push({tip,yer,fakir,s,istek,tanit:secim.tanit,soz:soz.replace(/(^|[.!?] )(\S)/g,(_,a,b)=>a+b.toLocaleUpperCase('tr')),sab,kal:sab,gir:0,cik:0,ruh:0,f:rnd(9)});belkiSor(G.must.at(-1));Ses.cal('kapi')}
 function ver(m,u){ // ürünü müşteriye ver
  const [ad,p]=pisme(u.b);
  if(p<.2){m.soz=u.b<.7?'Bunun içi hamur kalmış usta.':'Bu yanmış ama usta...';m.ruh=-1;Ses.cal('olmadi');return false}
  const i=m.s.indexOf(u.tip);if(i<0){m.soz='Ben bunu istememiştim ki.';Ses.cal('olmadi');return false}
  m.s.splice(i,1);const tercih=miktarPuani(m.istek,u),k=p*(.6+.4*u.el)*(.55+.45*tercih);
+ if(u.b<.9)G.ozet.az++;if(u.b>1.32)G.ozet.fazla++;if(tercih<.52)G.ozet.yanlis++;
  if(p===1)say('nar');if(m.istek&&tercih>.7)say('istek');
  if(m.fakir){G.gonul=cl(G.gonul+8,0,100);yaz('+8 gönül',XM(m),250+SY,'#ffd977');m.ucret=0;say('fakir')}
- else{const u2=Math.round(AYAR.urun[u.tip].fiyat*(.35+.65*k)*(m.kal/m.sab>.6?1.15:1)*(u.tip==='pide'&&yumurtaOrani(u)>.6?1.1:1));m.ucret=(m.ucret||0)+u2;G.para+=u2;G.ozet.kazanc+=u2;G.ozet.sat++;say('sat');say(u.tip);say('kazanc',u2);yaz('+'+u2+' ₺',XM(m),250+SY,'#ffe08a');G.gonul=cl(G.gonul+(k>.85?1.5:k<.6?-2:0),0,100)}
+ else{const u2=Math.round(AYAR.urun[u.tip].fiyat*(.35+.65*k)*(m.indirim||1)*(u.tip==='pide'&&yumurtaOrani(u)>.6?1.1:1));m.ucret=(m.ucret||0)+u2;if(!m.veresiye){G.para+=u2;G.ozet.kazanc+=u2;say('kazanc',u2)}G.ozet.sat++;say('sat');say(u.tip);yaz((m.veresiye?'Deftere ':'+')+u2+' ₺',XM(m),250+SY,'#ffe08a');G.gonul=cl(G.gonul+(k>.85?1.5:k<.6?-2:0),0,100)}
  m.kalite=Math.min(m.kalite??1,k);Ses.cal('para');
- if(!m.s.length){siradaki();say('musteri');m.cik=.01;m.ruh=tercih<.52?-1:1;m.soz=m.fakir?'Allah razı olsun, sağ ol.':tercih<.52?m.istek.ad+' istemiştim.':m.kalite>.85?'Nar gibi olmuş, eline sağlık!':m.kalite>.6?'Eline sağlık usta.':'Eh, idare eder...'}
+ if(!m.s.length){siradaki();say('musteri');m.cik=.01;m.ruh=tercih<.52?-1:1;m.soz=m.fakir?'Allah razı olsun, sağ ol.':tercih<.52?m.istek.ad+' istemiştim.':m.kalite>.85?'Nar gibi olmuş, eline sağlık!':m.kalite>.6?'Eline sağlık usta.':'Eh, idare eder...';
+  bahsisBirak(m);if(m.veresiye)G.veresiye.push({tip:m.tip,n:Math.round(m.ucret*1.1)});if(m.fakir)hediyeGetir(m)}
  else m.soz=siparisYaz(m.s)+' kaldı.';
  return true}
 // Bir müşterinin işi bitince yenisi birkaç saniyeye gelir.
@@ -96,6 +98,7 @@ cv.addEventListener('pointerdown',e=>{
  const p=yerel(e);
  if(G.panel){panelBas(p,e);return}
  if(G.ekran!=='yukleme')for(const b of ['defter','dur'])if(ic(p,...BT[b])){Ses.basla();Ses.cal('tikla');panelAc(b==='defter'?'defter':G.ekran==='oyun'?'durdur':'ayar');return}
+ if(G.ekran==='ozet'&&G.ozetKart&&!acikMi(G.ozetKart)&&ic(p,...BAL)){Ses.basla();kalemAl(G.ozetKart);return}
  if(G.ekran!=='oyun'){if(menude()&&ic(p,...BT.ana))dukkanAc();return}
  if(d)return;
  try{cv.setPointerCapture(e.pointerId)}catch(_){}
@@ -103,16 +106,18 @@ cv.addEventListener('pointerdown',e=>{
  Ses.basla();
  if(ic(p,...BT.gec)){G.gor=G.gor==='firin'?'dukkan':'firin';G.kayma=1;G.yazi=[];Ses.cal('tikla');return}
  if(G.gor==='dukkan'){
+  for(const m of G.must)if(m.soru&&m.gir>=.87&&!m.cik)for(const i of [0,1])if(ic(p,...soruAlan(m,i))){cevapla(m,!i);return}
   for(let i=0;i<G.raf.length;i++)if(Math.hypot(p.x-sepetX(i),p.y-sepetY())<52){d.ne='mal';d.u=G.raf[i];d.kay='raf';d.i=i;Ses.cal('tikla');return}
   if(ic(p,1070,96+askiY(),200,320)&&G.aski.length){d.ne='mal';d.u=G.aski[G.aski.length-1];d.kay='aski';Ses.cal('tikla')}
   return}
  const k=G.kurek,kp=kurekP(k);
  const u=G.tez,kasa=KASALAR.find(a=>kutuda(p,a));
- if(kasa&&!acikMi(kasa.tip)){yaz(AYAR.urun[kasa.tip].acilis+'. günde açılacak',kasa.x+kasa.w/2+60,kasa.y+kasa.h/2);Ses.cal('olmadi');return}
+ if(kasa&&!acikMi(kasa.tip)){yaz(gunuGeldi(kasa.tip)?'Defterden aç: '+KALEM[kasa.tip].bedel+' ₺':KALEM[kasa.tip].acilis+'. günde gelecek',kasa.x+kasa.w/2+80,kasa.y+kasa.h/2);Ses.cal('olmadi');return}
  if(kasa){if(u&&(u.gecmis.length||u.p>(u.tip==='pide'?1:.02))){yaz('Önce tezgâhtakini küreğe koy',TH.x,TH.y);Ses.cal('olmadi');return}
   d.ne='hamur';d.tip=kasa.tip;Ses.cal('hamur');return}
  if(ic(p,...GERI)){d.ne='geri';return}
  const kap=ALETLER.find(b=>kutuda(p,b));
+ if(kap&&!acikMi(kap.tur)){const a=KALEM[kap.tur];yaz(a.ile?a.ile+' gelecek':gunuGeldi(kap.tur)?'Defterden aç: '+a.bedel+' ₺':a.acilis+'. günde gelecek',kap.x+kap.w/2+40,kap.y+kap.h/2);Ses.cal('olmadi');return}
  if(kap){d.ne='alet';d.alet=kap.tur;d.kaptan=true;d.artik=0;hazirla(u);Ses.cal('tikla');return}
  if(u&&u.p>=1&&ic(p,...BITTI)){d.ne='bitti';return}
  // Bitti dendiyse tahtanın neresinden tutulursa tutulsun hamur kalkar.
@@ -186,7 +191,8 @@ function malBirak(k,p,tik){const u=k.u;
  const al=()=>{if(k.kay==='raf')G.raf.splice(G.raf.indexOf(u),1);else G.aski.pop()};
  if(k.kay==='raf'&&ic(p,1060,80+askiY(),220,350)){const q=pisme(u.b)[1];if(u.tip!=='somun'||q<.5){yaz(u.tip!=='somun'?'Askıya ekmek asılır':'Bu askıya olmaz',1150,110+askiY());Ses.cal('olmadi');return}
   if(G.aski.length>=6){yaz('Askı dolu',1160,110+askiY());return}al();G.aski.push(u);G.ozet.aski++;say('aski');G.gonul=cl(G.gonul+5,0,100);yaz('+5 gönül',1160,110+askiY(),'#ffd977');Ses.cal('hazir');return}
- const aday=G.must.filter(m=>!m.cik&&m.gir>=.8);
+ const aday=G.must.filter(m=>!m.cik&&m.gir>=.8&&!m.soru);
+ if(!tik){const s=G.must.find(m=>m.soru&&!m.cik&&Math.abs(p.x-XM(m))<135&&p.y<440+SY);if(s){yaz('Önce cevap ver',XM(s),250+SY);return}}
  let m=tik?aday.filter(m=>k.kay==='aski'?m.fakir:m.s.includes(u.tip)&&!m.fakir).sort((a,b)=>miktarPuani(b.istek,u)-miktarPuani(a.istek,u))[0]:aday.find(m=>Math.abs(p.x-XM(m))<135&&p.y<440+SY);
  if(!m)return;if(k.kay==='aski'&&!m.fakir){m.soz='Yok, o ihtiyacı olana kalsın.';return}
  if(ver(m,u))al()}
@@ -211,9 +217,10 @@ function guncel(dt){
  G.yazi=G.yazi.filter(y=>(y.o-=dt)>0);
  for(const p of G.par){if(p.tur==='toz'){p.x+=p.vx*dt;p.y+=p.vy*dt;p.o-=dt*1.7}else if(p.tur==='susam'){p.vy+=900*dt;p.y+=p.vy*dt;if(p.y>=p.hy)p.o=0}
   else if(p.tur==='duman'){p.x+=p.vx*dt;p.y-=34*dt;p.b+=14*dt;p.o-=dt*.75}
+  else if(p.tur==='bozuk'){p.t+=dt*1.7;const t=cl(p.t),[kx,ky]=KAV();p.x=lerp(p.x0,kx,t);p.y=lerp(p.y0,ky-96,t)-Math.sin(t*Math.PI)*120;if(p.t>=1){p.o=0;G.kavSalla=.5;Ses.cal('para',.12)}}
   else if(p.tur==='odun'){p.t+=dt*1.9;const t=cl(p.t);p.x=lerp(p.x0,fx(842),t);p.y=lerp(p.y0,fy(306),t)-Math.sin(t*Math.PI)*110;if(p.t>=1){p.o=0;G.yakit=cl(G.yakit+20,0,112);Ses.cal('odun');for(let i=0;i<8;i++)G.par.push({tur:'kiv',x:fx(842),y:fy(290),vx:rnd(-40,90),vy:rnd(-150,-50),o:1})}}
   else if(p.tur==='kiv'){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=120*dt;p.o-=dt*1.5}}
- G.par=G.par.filter(p=>p.o>0);
+ G.par=G.par.filter(p=>p.o>0);G.kavSalla=Math.max(0,G.kavSalla-dt);
  Ses.atesSesi(G.ekran==='oyun'?(G.gor==='firin'?.2:.06)*cl(G.isi/80,.2,1):0);
  if(G.ekran!=='oyun')return;
  G.sakSure+=dt;if(G.sakSure>12){G.sakSure=0;if(!d)sakla()}
@@ -228,9 +235,9 @@ function guncel(dt){
  // müşteriler
  const kap=G.t>AYAR.gunSuresi;G.sonraki-=dt;
  if(!kap&&G.sonraki<=0&&G.must.length<(G.gun===1&&G.t<24?1:AYAR.maxMusteri)){gelsin();G.sonraki=rnd(4,8)}
- for(const m of G.must){m.gir=Math.min(1,m.gir+dt*1.6);if(m.cik){m.cik+=dt*.62;continue}
+ for(const m of G.must){m.gir=Math.min(1,m.gir+dt*1.6);if(m.cik){m.cik+=dt*(m.yavas?.34:.62);continue}
   const ilk=G.gun===1&&G.gel<3?.45:1;m.kal-=dt*ilk*(1.3-G.gonul/170);
   if(m.kal<=0){m.cik=.01;m.ruh=-1;m.soz=m.fakir?'Olsun, sağlık olsun.':'Geç kaldım, başka fırına bakayım.';G.ozet.kayip++;siradaki();G.gonul=cl(G.gonul-5,0,100);Ses.cal('olmadi')}}
  G.must=G.must.filter(m=>m.cik<1.3);
- if(kap&&!G.must.length){d=null;say('gun');if(!G.ozet.kayip&&G.ozet.sat>2)say('kusursuz');G.ekran='ozet';G.gun++;G.par=[];sakla();Ses.cal('para')}
+ if(kap&&!G.must.length){d=null;gunuKapat()}
 }

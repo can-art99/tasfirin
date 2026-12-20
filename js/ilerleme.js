@@ -1,8 +1,25 @@
 /* ============ İLERLEME: açılan ürünler, görevler, başarımlar, kayıt ============ */
 const URUNLER=Object.keys(AYAR.urun);
-const acikMi=tip=>G.gun>=AYAR.urun[tip].acilis;
+/* Her ürün ve malzeme günü gelince alınabilir olur, sonra Defter'den ya da gün sonunda parayla açılır. */
+const KALEM={...AYAR.urun,...AYAR.alet};
+const acikMi=t=>!!G.sahip[t];
+const gunuGeldi=t=>G.gun>=KALEM[t].acilis;
 const aciklar=()=>URUNLER.filter(acikMi);
-const gunUrunu=()=>G.gun>1?URUNLER.find(t=>AYAR.urun[t].acilis===G.gun):undefined;
+const alinabilir=()=>Object.keys(KALEM).filter(t=>KALEM[t].bedel&&!acikMi(t)&&gunuGeldi(t));
+const kilitYazi=t=>KALEM[t].ile||(gunuGeldi(t)?KALEM[t].bedel+' ₺':KALEM[t].acilis+'. gün');
+const tezgahImza=()=>Object.keys(KALEM).map(t=>acikMi(t)?1:gunuGeldi(t)?2:0).join('');
+function kalemAc(t){G.sahip[t]=1;if(KALEM[t].yaninda)G.sahip[KALEM[t].yaninda]=1;G.yeniSor.push(t);delete bg.firin}
+function kalemAl(t){
+  const a=KALEM[t];if(acikMi(t)||!gunuGeldi(t)||!a.bedel||G.para<a.bedel)return;
+  G.para-=a.bedel;kalemAc(t);bildir('Tezgâhta hazır',a.baslik,t);Ses.cal('para');sakla();
+}
+// Ücretsiz malzeme günü gelince kendiliğinden gelir.
+function hediyeKalem(){const t=Object.keys(KALEM).find(t=>KALEM[t].bedel===0&&!acikMi(t)&&gunuGeldi(t));if(t)kalemAc(t);return t}
+function kalemCiz(t,x,y,o=1){
+  if(ORN[t]){urun(ORN[t],x,y,t==='somun'||t==='pide'?o:o*1.15);return}
+  g.save();g.translate(x,y);g.scale(o,o);if(t==='yumurta')firca(6,38,.5,.95);else if(t==='jilet')jilet(-44,16,-.4,1);
+  else{g.scale(1.5,1.5);kepce(-18,50,t==='corek')}g.restore();olc=1;
+}
 
 /* Başarımların üçer basamağı var. k: sayılan iş, b: basamaklar, is: açıklama */
 const ODUL=[20,60,150];
@@ -24,7 +41,7 @@ const GOREV=[
   {k:'musteri',n:8,o:25,ad:'8 müşteriye servis yap',ikon:'musteri'},
   {k:'gun',n:2,o:30,ad:'2 gün tamamla',ikon:'gunes'},
   {k:'nar',n:8,o:25,ad:'8 ürünü tam kıvamında sat',ikon:'alev'},
-  {k:'istek',n:3,o:20,ad:'3 özel siparişi tuttur',ikon:'balon'},
+  {k:'istek',n:3,o:20,ad:'3 özel siparişi tuttur',ikon:'balon',tip:'susam'},
   {k:'aski',n:3,o:20,ad:'Askıya 3 ekmek as',ikon:'poset'},
   {k:'odun',n:6,o:15,ad:'Fırına 6 odun at',ikon:'odun'},
   {k:'somun',n:6,o:20,ad:'6 ekmek sat',ikon:'somun',tip:'somun'},
@@ -44,9 +61,9 @@ function gorevTazele(){
 const kalanSure=()=>{const t=new Date(),s=86400-(t.getHours()*3600+t.getMinutes()*60+t.getSeconds());return [s/3600,s/60%60,s%60].map(v=>String(v|0).padStart(2,'0')).join(':')};
 const gorevler=()=>{gorevTazele();return G.gorev.l.map((i,j)=>{const q=GOREV[i],n=Math.min(q.n,G.gorev.say[q.k]||0);return {...q,j,var:n,bitti:n>=q.n,alindi:G.gorev.al.includes(j)}})};
 const basarim=b=>{const t=G.bas[b.id]||0,son=t>=b.b.length,hedef=b.b[Math.min(t,b.b.length-1)];return {t,son,hedef,var:Math.min(hedef,Math.floor(G.top[b.k]||0)),hazir:!son&&(G.top[b.k]||0)>=hedef}};
-const hazirSayi=()=>BASARIM.filter(b=>basarim(b).hazir).length+gorevler().filter(q=>q.bitti&&!q.alindi).length;
+const hazirSayi=()=>BASARIM.filter(b=>basarim(b).hazir).length+gorevler().filter(q=>q.bitti&&!q.alindi).length+alinabilir().filter(t=>G.para>=KALEM[t].bedel).length;
 const basamak=t=>['I','II','III'][Math.min(2,t)];
-const bildir=(ust,alt)=>G.bildirim.push({ust,alt,o:3.4});
+const bildir=(ust,alt,ikon='yildiz')=>G.bildirim.push({ust,alt,ikon,o:3.4});
 
 // Oyunda olan her iş buradan sayılır.
 function say(k,n=1){
@@ -71,21 +88,29 @@ function ac(q){
   return u;
 }
 const anlik=()=>({t:G.t,gel:G.gel,ozet:G.ozet,yakit:G.yakit,isi:G.isi,sonraki:G.sonraki,must:G.must,raf:G.raf.map(paket),goz:G.goz.map(z=>z.map(paket)),kurek:G.kurek.u.map(paket),tez:G.tez&&paket(G.tez)});
-const kayit=()=>({v:2,gun:G.gun,para:G.para,gonul:G.gonul,top:G.top,bas:G.bas,gorev:G.gorev,ses:G.ses,aski:G.aski.map(paket),an:G.ekran==='oyun'?anlik():G.an});
+const kayit=()=>({v:3,sahip:G.sahip,yeniSor:G.yeniSor,hediye:G.hediye,hediyeBekle:G.hediyeBekle,veresiye:G.veresiye,gun:G.gun,para:G.para,gonul:G.gonul,top:G.top,bas:G.bas,gorev:G.gorev,ses:G.ses,aski:G.aski.map(paket),an:G.ekran==='oyun'?anlik():G.an});
 function sakla(){try{localStorage.setItem(KAYIT,JSON.stringify(kayit(),(k,v)=>typeof v==='number'?Math.round(v*100)/100:v))}catch(e){}}
+// Eski kayıtta günle açılmış olanlar oyuncuda kalır.
+function eskiSahip(q){
+  const s={somun:1,jilet:1},eski={simit:2,pide:3,acma:5};
+  if(q.gun>1||q.an)Object.assign(s,{susam:1,corek:1,yumurta:1});
+  for(const t in eski)if(q.gun>=eski[t])s[t]=1;
+  return s;
+}
 function yukle(q){
   if(!q||!q.gun)return;
   Object.assign(G,{gun:q.gun,para:q.para??60,gonul:q.gonul??50,top:q.top||{gun:q.gun-1},bas:q.bas||{},gorev:q.gorev||null,ses:{...G.ses,...q.ses},an:q.an||null});
+  Object.assign(G,{sahip:q.sahip||eskiSahip(q),yeniSor:q.yeniSor||[],hediye:q.hediye||[],hediyeBekle:q.hediyeBekle||0,veresiye:q.veresiye||[]});
   try{G.aski=(q.aski||[]).map(ac)}catch(e){G.aski=[]}
 }
 // Yarıda kalan günü kaldığı saatten açar.
 function yaridanAc(a){
   const k=a.kurek.map(ac);
-  Object.assign(G,{t:a.t,gel:a.gel,ozet:a.ozet,yakit:a.yakit,isi:a.isi,sonraki:a.sonraki,must:a.must,raf:a.raf.map(ac),goz:a.goz.map(z=>z.map(ac)),tez:a.tez?ac(a.tez):null});
+  Object.assign(G,{t:a.t,gel:a.gel,ozet:{...G.ozet,...a.ozet},yakit:a.yakit,isi:a.isi,sonraki:a.sonraki,must:a.must,raf:a.raf.map(ac),goz:a.goz.map(z=>z.map(ac)),tez:a.tez?ac(a.tez):null});
   G.goz.forEach(dizili);G.kurek.u=k;dizili(k);
 }
 function sifirla(){
-  Object.assign(G,{ekran:'giris',gun:1,para:60,gonul:50,top:{},bas:{},gorev:null,an:null,raf:[],aski:[],must:[],goz:[[],[],[]],tez:null,par:[],yazi:[],dok:[],bildirim:[],panel:null,yigin:[]});
+  Object.assign(G,{ekran:'giris',gun:1,para:60,gonul:50,sahip:{somun:1,jilet:1},yeniSor:[],hediye:[],hediyeBekle:0,veresiye:[],ozetKart:null,top:{},bas:{},gorev:null,an:null,raf:[],aski:[],must:[],goz:[[],[],[]],tez:null,par:[],yazi:[],dok:[],bildirim:[],panel:null,yigin:[]});
   G.kurek={x:KX,t:0,u:[],kilit:false};
   try{localStorage.removeItem(KAYIT)}catch(e){}
   delete bg.firin;

@@ -40,13 +40,14 @@ const ISTEKLER=[
 ];
 function siparisSec(askida){
   if(askida)return {s:['somun']};
-  const acik=aciklar(),yeni=gunUrunu();
-  // Yeni açılan ürünü o günün ilk müşterisi ister.
-  if(G.gel===1)return {s:[yeni||'somun']};
-  const tip=yeni&&Math.random()<.35?yeni:pick(acik);
-  if(Math.random()<(tip==='somun'?.3:.62))
-    return {s:[tip],istek:pick({somun:[ISTEKLER[1],ISTEKLER[2]],simit:[ISTEKLER[1],ISTEKLER[2],ISTEKLER[4]],pide:ISTEKLER,acma:[ISTEKLER[0],ISTEKLER[2],ISTEKLER[4],ISTEKLER[5]]}[tip])};
-  const n=1+Number(Math.random()<.35+.08*G.gun)+Number(Math.random()<.1*(G.gun-1));
+  const acik=aciklar(),istekler=t=>({somun:[1,2],simit:[1,2,4],pide:[0,1,2,3,4,5],acma:[0,2,4,5]})[t].map(i=>ISTEKLER[i]).filter(q=>acikMi(q.tur==='sade'?'susam':q.tur));
+  // Yeni açılanı hemen bir müşteri ister.
+  const yeni=G.yeniSor.shift();
+  if(yeni)return AYAR.urun[yeni]?{s:[yeni],tanit:1}:{s:[pick(yeni==='corek'?acik.filter(t=>t==='pide'||t==='acma').concat('somun'):['somun'])],istek:ISTEKLER[yeni==='corek'?0:2],tanit:1};
+  if(G.gel===1)return {s:['somun'],tanit:1};
+  const tip=pick(acik),l=istekler(tip);
+  if(l.length&&Math.random()<(tip==='somun'?.3:.62))return {s:[tip],istek:pick(l)};
+  const n=1+Number(Math.random()<.3+.06*Math.min(G.gun,6))+Number(Math.random()<.07*Math.min(G.gun-1,6));
   return {s:[tip,...Array.from({length:Math.min(n,3)-1},()=>pick(acik))]};
 }
 function miktarPuani(istek,u){
