@@ -6,7 +6,7 @@ const ALETLER = [
   {tur:'susam',ad:'Susam'},{tur:'corek',ad:'Çörekotu'},
   {tur:'yumurta',ad:'Yumurta'},{tur:'jilet',ad:'Jilet'}
 ];
-const TH={x:492,y:369,o:3.06}, RAF={}, GERI=[], COP=[], KOVA=[];
+const TH={x:492,y:369,o:3.06}, RAF={}, GERI=[], BITTI=[], COP=[], KOVA=[];
 const UST=88, ARA=12, KX=1018, SAG=738; // üst şeridin altı, boşluk, küreğin yeri, tezgâhın sağ kenarı
 // Soldan sağa iş akışı: hamur kasaları, tezgâh, fırın. Pişenler sepeti tezgâhın altında, fırının yanında.
 function yerlesim(){
@@ -17,6 +17,7 @@ function yerlesim(){
   ALETLER.forEach((b,i)=>Object.assign(b,{x:x+i*(kap+ARA),y:UST,w:kap,h:sh}));
   const bh=74+DY*.06,ust=UST+sh+ARA,h=alt-bh-ARA-ust;
   Object.assign(TH,{sol:x,w,ust,h,x:x+w/2,y:ust+36+(h-44)/2,o:Math.min((h-50)/80,(w-50)/112,3.9)});
+  BITTI.splice(0,4,x+w-114,alt-bh-ARA-74,102,62);
   GERI.splice(0,4,x,alt-bh,112,bh);
   Object.assign(RAF,{x:x+112+ARA,w:w-112-ARA,y:alt-bh,h:bh});
   COP.splice(0,4,792,456+DY,112,128);
@@ -67,7 +68,7 @@ function goruntuKoy(u,s){
   G.dok=s.dok.slice();G.par=G.par.filter(p=>p.tur!=='susam');
 }
 const imza=u=>[u.ciz.length,u.iz.length,u.yum.reduce((n,y)=>n+y.length,0),u.adet.susam,u.adet.corek].join();
-function geriAl(u){const s=u.gecmis.pop();if(s)goruntuKoy(u,s)}
+function geriAl(u){u.bitti=false;const s=u.gecmis.pop();if(s)goruntuKoy(u,s)}
 
 /* ---- hamurun sınırları ---- */
 const olcu=u=>u.tip==='pide'?[55,38]:u.tip==='somun'?[lerp(40,58,u.p),lerp(36,27,u.p)]:[41,41];
@@ -129,11 +130,9 @@ function taneBirak(u,x,y,tur){
   if(u&&hamurda(u,lx,ly)){
     u.adet[tur]++;
     const tane={a:Math.atan2(ly,lx),r:Math.hypot(lx,ly),d:aci,c:pick(['#fff0cb','#f7d596','#ffe7b8']),siyah};
-    // Çizim bütçesi sınırlı, sayım ve serpmeye devam etmek serbest.
-    if(u.sus.length<240)u.sus.push(tane);
-    else u.sus[(u.adet.susam+u.adet.corek-1)%240]=tane;
+    u.sus.push(tane); // hiçbiri silinmez, birikenler tek resimde tutulur
   }else{
-    G.dok.push([x,y,aci,siyah]);if(G.dok.length>72)G.dok.shift();
+    if(G.dok.length<320)G.dok.push([x,y,aci,siyah]);
   }
 }
 function serp(u,x,y,tur){

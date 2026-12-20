@@ -108,6 +108,9 @@ cv.addEventListener('pointerdown',e=>{
  if(ic(p,...GERI)){d.ne='geri';return}
  const kap=ALETLER.find(b=>kutuda(p,b));
  if(kap){d.ne='alet';d.alet=kap.tur;d.kaptan=true;d.artik=0;hazirla(u);Ses.cal('tikla');return}
+ if(u&&u.p>=1&&ic(p,...BITTI)){d.ne='bitti';return}
+ // Bitti dendiyse tahtanın neresinden tutulursa tutulsun hamur kalkar.
+ if(u?.bitti&&tahtada(p)){d.ne='mal';d.u=u;d.kay='tez';Ses.cal('hamur');return}
  if(tahtada(p)){
   const q=hamurKoord(p),ustte=u&&hamuruTuttu(u,...q);hazirla(u);d.artik=0;
   if(u&&u.p<1){d.ne='sekil';d.a=Math.atan2(p.y-TH.y,p.x-TH.x);return}
@@ -144,6 +147,7 @@ function birak(e){if(!d||e.pointerId!==d.id)return;const k=d,p=yerel(e),tik=Math
  d=null;
  if(k.ne==='tirnak'&&t){iziBitir(t,k);hareketBitti(t,k);return}
  if(k.ne==='alet'){aletBitir(t,k,tik);return}
+ if(k.ne==='bitti'&&t&&ic(p,...BITTI)){t.bitti=!t.bitti;G.alet=null;Ses.cal(t.bitti?'hazir':'tikla');return}
  if(k.ne==='geri'&&G.tez&&ic(p,...GERI)){if(G.tez.gecmis.length){geriAl(G.tez);Ses.cal('tikla')}return}
  if(k.ne==='hamur'){if(tik||tahtada(p)){G.dok=[];G.alet=null;G.tez=yeniHamur(k.tip);
 {const a=KASALAR.find(q=>q.tip===k.tip);ode(AYAR.hamurBedeli,a.x+a.w/2,a.y+a.h*.7)};Ses.cal('hamur');toz(TH.x,TH.y+10,12,'#fff6e0')}}
@@ -152,6 +156,7 @@ function birak(e){if(!d||e.pointerId!==d.id)return;const k=d,p=yerel(e),tik=Math
  else if(k.ne==='mal')malBirak(k,p,tik)}
 // Kaba dokunmak aleti seçer, yeniden dokunmak bırakır. Kaptan sürükleyince parmak kalkınca yerine döner.
 function aletBitir(u,k,tik){
+ if(k.kaptan&&u)u.bitti=false;
  if(k.kaptan&&tik){G.alet=G.alet===k.alet?null:k.alet;return}
  aletBirak(u,k);hareketBitti(u,k);
  if(k.kaptan)G.alet=null;
@@ -165,7 +170,7 @@ function malBirak(k,p,tik){const u=k.u;
   if(k.kay==='aski')return;
   if(ic(p,...COP)&&!tik){if(k.kay==='kurek'){G.kurek.u.splice(G.kurek.u.indexOf(u),1);dizili(G.kurek.u)}else{G.tez=null;G.dok=[];G.alet=null}Ses.cal('tahta');return}
   if(k.kay==='tez'){
-   if(!tik&&p.x>KX-150&&tasi(u,'tez',kuregeKoy))return;
+   if(!tik&&p.x>(u.bitti?SAG+14:KX-150)&&tasi(u,'tez',kuregeKoy))return;
    // Küreğe varmadıysa hamur yerine döner, yarım kalan hareket de korunur.
    if(k.sonra&&p.x<=KX-150){goruntuKoy(u,k.sonra.hal);if(k.sonra.ne==='tirnak')iziBitir(u,k.sonra);hareketBitti(u,k)}
    return}
