@@ -186,13 +186,14 @@ function tezgahCiz(){
     for(const s of [-1,1])boya(kutu(X+s*(w/2-5)-3,y+h/2-16,6,32,3),'#9a6048',{g:0,w:1.5});
     if(!acikMi(tip)){kilitliKasa(x,y,w,h,kilitYazi(tip));continue}
     bez(x+10,y+10,w-20,h-20,9);
-    if(tip==='somun')for(const [i,j] of [[-1,-.5],[1,-.5],[-1,.5],[1,.5]])urun(HAMUR,X+i*w*.195,Y0+j*Math.min(h-58,o*118)*.5,o*.6,.92);
-    else if(tip==='simit')for(const i of [-1,0,1]){
-      const y1=Y0+i*Math.min(40,(h-58)*.31),l=w-46,k=Math.min(30,(h-58)*.245);
-      R(X-l/2+2,y1-k/2+4,l,k,k/2,'#4a1f352e');
-      boya(kutu(X-l/2,y1-k/2,l,k,k/2),'#faecd6',{d:4,k:'#ac7451',w:2.1});
-      for(let q=X-l/2+14;q<X+l/2-10;q+=18)cizgi('M'+q+','+(y1+k*.28)+'q5,-3 7,'+(-k*.6),1.2,'#bc9071');
-    }else if(tip==='acma')for(const i of [-1,1])urun({tip:'acma',p:.5,b:0,sus:[]},X,Y0+i*Math.min(26,(h-58)*.27),(w-44)/112,1);
+    // Her kasada tek örnek hamur durur.
+    if(tip==='somun')urun(HAMUR,X,Y0,o*1.16,.92);
+    else if(tip==='simit'){
+      const l=w-42,k=Math.min(36,(h-58)*.48),n=Math.round((l-26)/21),a=(l-26)/n;
+      R(X-l/2+2,Y0-k/2+5,l,k,k/2,'#4a1f352e');
+      boya(kutu(X-l/2,Y0-k/2,l,k,k/2),'#faecd6',{d:5,k:'#ac7451',w:2.3});
+      for(let q=0;q<n;q++)cizgi('M'+(X-l/2+13+a*(q+.5)-5)+','+(Y0+k*.26)+'q6,-3 9,'+(-k*.54),1.5,'#bc9071');
+    }else if(tip==='acma')urun({tip:'acma',p:.5,b:0,sus:[]},X,Y0,(w-46)/112,1);
     else urun(HAMPIDE,X,Y0,o*.98,1);
     etiket(AYAR.urun[tip].baslik,X,y+23);
   }
