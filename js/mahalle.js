@@ -1,5 +1,5 @@
 /* ============ MAHALLE: bahşiş, hediyeler, Evet/Hayır konuşmaları, veresiye ============ */
-const KISI_AD={teyze:'Teyze',amca:'Amca',ogrenci:'Öğrenci',kurye:'Kurye',esnaf:'Esnaf',hemsire:'Hemşire'};
+const KISI_AD={teyze:'Teyze',amca:'Amca',ogrenci:'Öğrenci',kurye:'Kurye',esnaf:'Esnaf',hemsire:'Hemşire',balikci:'Balıkçı',ogretmen:'Öğretmen',muzisyen:'Müzisyen',nine:'Nine'};
 
 /* ---- bahşiş: hızlı ve güzel iş kavanozu doldurur, gün sonunda kasaya eklenir ---- */
 const KAV=()=>[104,sepetY()+62];

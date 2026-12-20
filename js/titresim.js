@@ -7,8 +7,8 @@ const DESEN={
  susam:{v:[[0,.12,.2,.12]],ara:.27},                       // serptikçe seyrek, yumuşak dalga
  corek:{v:[[0,.12,.26,.08]],ara:.27},                      // susamdan biraz tok
  firca:{v:[[0,.12,.17,.03]],ara:.24},
- kesik:{v:[[0,.07,.24,.25]],ara:.13},                      // jilet hamurda ilerlerken
- cizik:{v:[[0,0,.5,.4]]},
+ kesik:{v:[[0,.05,.45,.9]],ara:.06},                        // jilet hamurda ilerlerken
+ cizik:{v:[[0,0,.75,.9]]},
  surme:{v:[[0,0,.3,.2]],ara:.04},                           // kürek kayarken küçük tıklar
  kurek:{v:[[0,0,.95,.3],[.05,.14,.5,.1]]},                  // göze bırakınca ya da alınca
  odun:{v:[[0,0,.9,.35],[.1,0,.6,.3],[.2,0,.4,.25]],uzak:1}, // dokunuştan biraz sonra ateşe düşer

@@ -14,7 +14,7 @@ const yaz=(s,x,y,r='#fff3d6')=>G.yazi.push({s,x,y,r,o:1.7});
 function ode(n,x,y){G.para=Math.max(0,G.para-n);G.ozet.gider+=n;yaz('-'+n+' ₺',x,y,'#ffd2bd')}
 
 /* ---- müşteri ---- */
-const TIP=['teyze','amca','ogrenci','kurye','esnaf','hemsire'];
+const TIP=['teyze','amca','ogrenci','kurye','esnaf','hemsire','balikci','ogretmen','muzisyen','nine'];
 const SOZ=['Günaydın usta! %s alayım.','Kolay gelsin. %s lütfen.','Kokusu sokağa taşmış. %s ver hele.','Acelem var usta, %s!','Bizim eve %s, sıcağından.'];
 function siparisYaz(s){const n={};s.forEach(k=>n[k]=(n[k]||0)+1);return Object.entries(n).map(([k,v])=>(v>1?v:'bir')+' '+AYAR.urun[k].ad).join(', ')}
 function gelsin(){const yer=[0,1].find(i=>!G.must.some(m=>m.yer===i));if(yer===undefined)return;
@@ -241,6 +241,7 @@ function guncel(dt){
  if(!kap&&G.sonraki<=0&&G.must.length<(G.gun===1&&G.t<24?1:AYAR.maxMusteri)){gelsin();G.sonraki=rnd(4,8)}
  for(const m of G.must){m.gir=Math.min(1,m.gir+dt*1.6);if(m.cik){m.cik+=dt*(m.yavas?.34:.62);continue}
   const ilk=G.gun===1&&G.gel<3?.45:1;m.kal-=dt*ilk*(1.3-G.gonul/170);
+  if(m.ruh<0&&!m.cik){m.kizSn=(m.kizSn||0)+dt;if(m.kizSn>4){m.ruh=0;m.kizSn=0}} // bekleyen müşteri biraz sonra yatışır
   if(m.kal<=0){m.cik=.01;m.ruh=-1;m.soz=m.fakir?'Olsun, sağlık olsun.':'Geç kaldım, başka fırına bakayım.';G.ozet.kayip++;siradaki();G.gonul=cl(G.gonul-5,0,100);Ses.cal('olmadi')}}
  G.must=G.must.filter(m=>m.cik<1.3);
  if(kap&&!G.must.length){d=null;gunuKapat()}
