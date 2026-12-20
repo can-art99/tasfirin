@@ -1,4 +1,5 @@
 Yenilikler
+• Giriş ekranı yenilendi: tabela yazısı küçüldü, cephe ayrıntıları ve uzak silüet eklendi, ekmek sepeti üst kattan sarkıyor.
 • Hikâye: Taş Fırın babadan kalan fırın. Yeni oyunda kısa bir açılış var, bakkal Hüsnü Abi seni karşılayıp oyunu anlatıyor. İlk günler çarşı esnafı destek için geliyor.
 • Ayarlar'da "Hikâyeyi izle" düğmesi var, ilerlemen silinmez.
 • Poğaça geldi: 11. gün, 550 ₺. Hamuru yukarıdan aşağı çekip peynirin üstüne katla.
