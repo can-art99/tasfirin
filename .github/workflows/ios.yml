@@ -1,0 +1,96 @@
+name: Taş Fırın iPhone
+# Her değişiklikte uygulama yalnızca derlenip denetlenir.
+# TestFlight'a yükleme elle başlatılır: Actions > Taş Fırın iPhone > Run workflow > yukle
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'js/**', 'font/**', 'ses/**', 'ios/**', '.github/workflows/ios.yml', '.github/scripts/**']
+  workflow_dispatch:
+    inputs:
+      yukle:
+        type: boolean
+        description: 'TestFlight’a imzalı sürüm yükle'
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+env:
+  BUNDLE_ID: com.canart99.tasfirin
+jobs:
+  derle:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Projeyi oluştur
+        run: |
+          xcodebuild -version
+          command -v xcodegen || brew install xcodegen
+          cd ios && xcodegen generate
+      - name: Derle ve içindeki oyunu denetle
+        run: |
+          set -euo pipefail
+          xcodebuild -quiet -project ios/TasFirin.xcodeproj -scheme TasFirin -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/check" CODE_SIGNING_ALLOWED=NO build
+          app="$RUNNER_TEMP/check/Build/Products/Release-iphoneos/TasFirin.app"
+          cmp index.html "$app/index.html"
+          diff -r js "$app/js"
+          diff -r font "$app/font"
+          diff -r ses "$app/ses"
+          test -s "$app/Assets.car"
+          plutil -p "$app/Info.plist"
+      - name: Simülatörde aç ve ekran görüntüsü al
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          xcodebuild -quiet -project ios/TasFirin.xcodeproj -scheme TasFirin -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/sim" CODE_SIGNING_ALLOWED=NO build
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k in sorted(d,reverse=True) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')))")
+          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b
+          xcrun simctl install "$id" "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/TasFirin.app"
+          xcrun simctl launch "$id" "$BUNDLE_ID"
+          mkdir -p ekran; for i in 1 2 3; do sleep 12; xcrun simctl io "$id" screenshot "ekran/$i.png"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ekran
+          path: ekran
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: İmzala ve TestFlight'a yükle
+        if: github.event_name == 'workflow_dispatch' && inputs.yukle && github.ref == 'refs/heads/main'
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          set -euo pipefail
+          : "${TEAM:?APPLE_TEAM_ID eksik}" "${KEY:?ASC_KEY_ID eksik}" "${ISSUER:?ASC_ISSUER_ID eksik}" "${P8:?ASC_KEY_P8 eksik}"
+          [[ "$KEY" =~ ^[A-Za-z0-9]+$ ]]
+          umask 077
+          file="$RUNNER_TEMP/AuthKey_$KEY.p8"
+          trap 'rm -f "$file"' EXIT
+          printf '%s\n' "$P8" > "$file"
+          unset P8
+          python3 -m venv "$RUNNER_TEMP/asc" && "$RUNNER_TEMP/asc/bin/pip" install -q "pyjwt[crypto]"
+          # Derleme numarası: App Store Connect'teki sonuncunun bir fazlası
+          BUILD_NO=$(P8_PATH="$file" "$RUNNER_TEMP/asc/bin/python" .github/scripts/asc_next_build.py)
+          [[ "$BUILD_NO" =~ ^[0-9]+\.[0-9]+$ ]]
+          echo "Derleme numarası: $BUILD_NO"
+          auth=(-allowProvisioningUpdates -authenticationKeyPath "$file" -authenticationKeyID "$KEY" -authenticationKeyIssuerID "$ISSUER")
+          archive="$RUNNER_TEMP/TasFirin.xcarchive"
+          xcodebuild -quiet -project ios/TasFirin.xcodeproj -scheme TasFirin -configuration Release -destination 'generic/platform=iOS' -archivePath "$archive" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION="$BUILD_NO" archive
+          opts="$RUNNER_TEMP/ExportOptions.plist"
+          plutil -create xml1 "$opts"
+          plutil -insert method -string app-store-connect "$opts"
+          plutil -insert destination -string upload "$opts"
+          plutil -insert signingStyle -string automatic "$opts"
+          plutil -insert teamID -string "$TEAM" "$opts"
+          plutil -insert manageAppVersionAndBuildNumber -bool NO "$opts"
+          xcodebuild -exportArchive -archivePath "$archive" -exportOptionsPlist "$opts" -exportPath "$RUNNER_TEMP/export" "${auth[@]}"
+          # Notları yazar ve dahili test grubuna ekler. Mağaza incelemesine göndermez.
+          P8_PATH="$file" BUILD_VERSION="$BUILD_NO" "$RUNNER_TEMP/asc/bin/python" .github/scripts/asc_testflight.py

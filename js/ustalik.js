@@ -13,7 +13,7 @@ const UST=88, ARA=12, KX=fx(1018), SAG=786; // üst şeridin altı, boşluk, kü
 const GX=i=>fx(AYAR.goz[i].x), yakinGoz=x=>[0,1,2].reduce((a,i)=>Math.abs(GX(i)-x)<Math.abs(GX(a)-x)?i:a,0);
 // Soldan sağa iş akışı: hamur kasaları, geniş tahta, fırın. Pişenler sepeti fırına en yakın köşede.
 function yerlesim(){
-  const alt=H-14,bos=Math.min(170,ex*.88),sol=14-bos,gen=138+bos*.36;
+  const alt=H-14,bos=Math.max(0,Math.min(170,(ex-gx)*.88)),sol=14-bos,gen=138+bos*.36;
   const kh=(alt-UST-3*ARA)/4;
   KASALAR.forEach((a,i)=>Object.assign(a,{x:sol,w:gen,y:UST+i*(kh+ARA),h:kh}));
   const x=sol+gen+ARA,w=SAG-x,sh=92+DY*.13,kap=Math.max(94,(w-4*ARA)*.163);

@@ -1,0 +1,4 @@
+ios/*.xcodeproj/
+ios/TasFirin/Info.plist
+.DS_Store
+__pycache__/
