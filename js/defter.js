@@ -38,8 +38,9 @@ function anahtar(s,k,x,y,w){
  boya(kutu(X,y,92,44,22),v?'#8fc9bd':'#ecdcc4',{d:4,w:2.2});boya(elips(X+(v?70:22),y+22,17,17),v?'#e98568':'#fffaf0',{d:4,w:2.4});
  alan(x-20,y-8,w+40,60,()=>{G.ses[k]=v?0:1;Titre.cal('tahta');sakla()})}
 function ayarCiz(){
- const mz=!!SES_DOSYA.muzik,ti=Titre.var(),h=404+(mz?96:0)+(ti?72:0),[x,y]=kart(560,h,'Ayarlar');let Y0=y+118;
+ const mz=!!SES_DOSYA.muzik,ti=Titre.var(),hk=G.ekran!=='oyun',h=404+(mz?96:0)+(ti?72:0)+(hk?76:0),[x,y]=kart(560,h,'Ayarlar');let Y0=y+118;
  surgu('Sesler','efekt',x+60,Y0,440);Y0+=96;if(mz){surgu('Müzik','muzik',x+60,Y0,440);Y0+=96}if(ti){anahtar('Titreşim','titre',x+60,Y0-10,440);Y0+=72}
+ if(hk){dgm(METIN.izle,x+60,Y0+10,440,62,()=>{panelKapat(true);hikayeBasla(G.ekran)},{b:26,...KREM});Y0+=76}
  if(silOnay){Y('Bütün ilerleme silinsin mi?',W/2,Y0-2,25,'#c9584a');dgm('Sil',x+60,Y0+18,212,58,()=>{sifirla();panelKapandi=performance.now();sakla()},{b:25});dgm('Vazgeç',x+288,Y0+18,212,58,()=>silOnay=false,{b:25,...KREM})}
  else dgm('İlerlemeyi sıfırla',x+60,Y0+10,440,62,()=>silOnay=true,{b:26,...KREM});
  dgm('Tamam',x+60,y+h-92,440,70,()=>panelKapat(),{b:30,...YESIL})}

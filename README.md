@@ -13,6 +13,7 @@ Adımların sırası yok, hepsi sürükleyerek yapılır.
 - **Küreğe koymak:** İşin bitince tahtadaki **Bitti** düğmesine bas, sonra tahtanın neresinden tutarsan tut hamuru küreğe sürükle. **Düzenle** ile işlemeye dönersin. Çiğ hamur kürekten tahtaya geri alınabilir.
 - **Fırın:** Küreği yukarı sür; dolu kürek hamuru göze bırakır, boş kürek pişeni alır. Her göze bir ürün sığar. Gözün altındaki gösterge altın rengindeyken çıkar. Ateş düşünce odunluktan odun at.
 - **Müşteriler:** Aynı anda en çok iki müşteri olur, biri gidince yenisi gelir.
+- **Hikâye:** İlk oyunda babadan kalan fırının dört karelik açılışı gelir, sonra bakkal Hüsnü Abi karşılar ve oyunu anlatır. İlk üç gün müşterilerin çoğu çarşı esnafıdır (bakkal, kasap, manav), bahşiş bırakırlar. Ayarlar'da "Hikâyeyi izle" var. Bütün isim ve metinler `hikaye.js` içindeki `METIN`'de, başka dile çevirmek için yalnız orası değişir.
 - **Açılışlar:** Susam 2. gün hediye gelir. Simit 3. gün (150 ₺), çörekotu 5. gün (100 ₺), pide ve yumurta 6. gün (300 ₺), açma 8. gün (400 ₺), poğaça 11. gün (550 ₺) alınabilir olur. Gün sonunda ya da **Defter > Ürünler** sayfasından açılır. Günler ve ücretler `ayarlar.js` içindeki `acilis` ve `bedel` değerleridir.
 - **Malzeme ücreti:** Hamur alınca 4 ₺, odun atınca 3 ₺ düşer. Susam, çörekotu ve yumurta döktükçe ve sürdükçe azar azar düşer, Geri al parasını da geri verir. Ücretler `ayarlar.js` içindeki `gider`, bir ürüne en çok yazılan tutar `enCok` değeridir.
 - **Fatura:** Hamur ücreti un ve mayadır. Su ve elektrik 7 günde bir gelir (35 + 55 ₺), gün sonu tahtasında görünür ve bir gün önceden haber verilir. Para yetmezse kalanı cezasız olarak sonraki haftaya geçer.
@@ -39,6 +40,7 @@ Adımların sırası yok, hepsi sürükleyerek yapılır.
 | `arkaplan.js` | Fırın ve dükkân arka planı |
 | `sahneler.js` | Ekranlar, göstergeler, ipuçları |
 | `mahalle.js` | Bahşiş kavanozu, hediyeler, konuşmalar ve veresiye |
+| `hikaye.js` | Açılış hikâyesi, bakkalın karşılaması, esnaf müşteriler |
 | `gunsonu.js` | Gün sonu kara tahtası |
 | `giris.js` | Yükleme ekranı ve dükkânın sokaktan görünüşü |
 | `defter.js` | Defter, mola ve ayarlar ekranları |
