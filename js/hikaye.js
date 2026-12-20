@@ -40,7 +40,7 @@ function bakkalGelsin(yer){
 }
 const konusan=()=>G.must.find(m=>m.konusma&&!m.cik&&m.gir>=.87);
 function konusmaIlerle(m){
- m.soz=m.konusma.shift();m.ruh=m.konusma.length?1:0;if(!m.konusma.length)m.konusma=null;Ses.cal('tikla');
+ m.soz=m.konusma.shift();m.ruh=m.konusma.length?1:0;if(!m.konusma.length)m.konusma=null;Ses.cal('konusma');
 }
 
 /* ---- açılış hikâyesi ---- */
@@ -51,7 +51,7 @@ function hikayeDokun(p){
  if(ic(p,...HKGEC)||k.i>=METIN.kare.length-1)return hikayeBitti();
  // Kepenk kalkarken dokunmak animasyonu bitirir.
  if(k.i===2&&G.sn-k.t0<2.6){k.t0=G.sn-2.6;return}
- k.i++;k.t0=G.sn;
+ k.i++;k.t0=G.sn;if(k.i===2)Ses.cal('kepenk');
 }
 function hikayeBitti(){
  const don=G.hk.don;G.hk=null;

@@ -4,8 +4,8 @@ const DESEN={
  tikla:{v:[[0,0,.45,.55]]},
  hamur:{v:[[0,.07,.42,.08]],ara:.15},                       // yumuşak, boğuk
  tahta:{v:[[0,0,.7,.25]]},
- susam:{v:[[0,.12,.2,.12]],ara:.27},                       // serptikçe seyrek, yumuşak dalga
- corek:{v:[[0,.12,.26,.08]],ara:.27},                      // susamdan biraz tok
+ susam:{v:[[0,.09,.42,.2]],ara:.17},                       // serptikçe kesik kesik, yumuşak
+ corek:{v:[[0,.09,.48,.15]],ara:.17},                      // susamdan biraz tok
  firca:{v:[[0,.12,.17,.03]],ara:.24},
  kesik:{v:[[0,.05,.45,.9]],ara:.06},                        // jilet hamurda ilerlerken
  cizik:{v:[[0,0,.75,.9]]},

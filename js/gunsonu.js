@@ -5,7 +5,7 @@ function gunuKapat(){
   faturaKes(o);say('gun');if(!o.kayip&&o.sat>2)say('kusursuz');
   G.gun++;G.ekran='ozet';G.ozetSn=G.sn;G.par=[];
   const h=hediyeKalem();G.ozetKart=h||alinabilir().sort((a,b)=>(KALEM[b].acilis===G.gun)-(KALEM[a].acilis===G.gun))[0]||null;
-  G.ozetHediye=!!h;sakla();Ses.cal('para');
+  G.ozetHediye=!!h;sakla();Ses.cal('gunsonu');
 }
 // Yedi günde bir su ve elektrik. Para yetmezse kalanı cezasız olarak sonraki haftaya geçer.
 const FT=AYAR.fatura,faturaTutar=()=>FT.su+FT.elektrik+G.borc;

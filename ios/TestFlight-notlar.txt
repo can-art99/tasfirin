@@ -1,4 +1,6 @@
 Yenilikler
+• Sesler geldi: müzik, fırın ateşi, sokak, dükkân zili, hamur, para ve diğerleri. Hepsi Erol Can'ın üretimi.
+• Susam ve çörekotu titreşimi geri geldi, daha yumuşak.
 • Giriş ekranı yenilendi: tabela yazısı küçüldü, cephe ayrıntıları ve uzak silüet eklendi, ekmek sepeti üst kattan sarkıyor.
 • Hikâye: Taş Fırın babadan kalan fırın. Yeni oyunda kısa bir açılış var, bakkal Hüsnü Abi seni karşılayıp oyunu anlatıyor. İlk günler çarşı esnafı destek için geliyor.
 • Ayarlar'da "Hikâyeyi izle" düğmesi var, ilerlemen silinmez.

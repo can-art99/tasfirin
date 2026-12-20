@@ -33,7 +33,7 @@ const HEDIYE=[
 function hediyeGetir(m){
   const l=HEDIYE.filter(h=>!G.hediye.includes(h.id)&&(!h.kim||h.kim===m.tip));G.hediyeBekle++;
   if(!l.length||Math.random()>.3&&G.hediyeBekle<3)return;
-  const h=pick(l);G.hediye.push(h.id);G.hediyeBekle=0;m.soz=h.soz;m.yavas=1;bildir('Hediye geldi',h.ad,h.id);Ses.cal('hazir');
+  const h=pick(l);G.hediye.push(h.id);G.hediyeBekle=0;m.soz=h.soz;m.yavas=1;bildir('Hediye geldi',h.ad,h.id);Ses.cal('hediye');
 }
 function hediyeCiz(id,x,y,o=1){
   g.save();g.translate(x,y);g.scale(o,o);const e=olc;olc=o;

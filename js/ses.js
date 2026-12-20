@@ -28,16 +28,17 @@ const Ses={ac:null,acik:true,buf:{},son:{},
   const nb=this.nb=a.createBuffer(1,a.sampleRate*2,a.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   const f=this.atesK=a.createBufferSource();f.buffer=nb;f.loop=true;const fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.value=210;
   this.ates=a.createGain();this.ates.gain.value=0;f.connect(fl);fl.connect(this.ates);this.ates.connect(this.m);f.start();
-  for(const k in SES_DOSYA)if(SES_DOSYA[k])fetch(SES_DOSYA[k]).then(r=>r.arrayBuffer()).then(b=>a.decodeAudioData(b)).then(b=>{this.buf[k]=b;if(k==='ates'||k==='muzik')this.dongu(k,b)}).catch(()=>console.warn('Ses yüklenemedi: '+k));
+  for(const k in SES_DOSYA)if(SES_DOSYA[k])fetch(SES_DOSYA[k]).then(r=>r.arrayBuffer()).then(b=>a.decodeAudioData(b)).then(b=>{this.buf[k]=b;if(k==='ates'||k==='muzik'||k==='sokak')this.dongu(k,b)}).catch(()=>console.warn('Ses yüklenemedi: '+k));
  },
- dongu(k,b){const s=this.ac.createBufferSource();s.buffer=b;s.loop=true;if(k==='ates'){this.atesK.stop();s.connect(this.ates)}else s.connect(this.mz);s.start()},
+ dongu(k,b){const s=this.ac.createBufferSource();s.buffer=b;s.loop=true;if(k==='ates'){try{this.atesK.stop()}catch(_){}this.atesCarp=SES_DUZEY.ates;s.connect(this.ates)}else if(k==='sokak'){this.sk=this.ac.createGain();this.sk.gain.value=0;s.connect(this.sk);this.sk.connect(this.m)}else s.connect(this.mz);s.start()},
+ sokakSesi(v){if(this.sk)try{this.sk.gain.setTargetAtTime(v*SES_DUZEY.sokak,this.ac.currentTime,.4)}catch(_){}},
  ton(f,dur,v,kay=1,gec=0){const a=this.ac,t=a.currentTime+gec,o=a.createOscillator(),q=a.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*kay,t+dur);
   q.gain.setValueAtTime(0,t);q.gain.linearRampToValueAtTime(v,t+.012);q.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(q);q.connect(this.m);q.connect(this.rv);o.start(t);o.stop(t+dur+.02)},
  gur(dur,frek,v,tip='lowpass',at=.03,gec=0){const a=this.ac,t=a.currentTime+gec,s=a.createBufferSource(),f=a.createBiquadFilter(),q=a.createGain();s.buffer=this.nb;f.type=tip;f.frequency.value=frek;f.Q.value=.6;
   q.gain.setValueAtTime(0,t);q.gain.linearRampToValueAtTime(v,t+at);q.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(q);q.connect(this.m);q.connect(this.rv);s.start(t,Math.random());s.stop(t+dur+.02)},
  atesSesi(v){
   if(!this.ac||!this.ates)return;
-  try{this.ates.gain.setTargetAtTime(v,this.ac.currentTime,.3)}catch(hata){this.devreDisi(hata)}
+  try{this.ates.gain.setTargetAtTime(v*(this.atesCarp||1),this.ac.currentTime,.3)}catch(hata){this.devreDisi(hata)}
  },
  cal(k,ara=0){
   if(k!=='susam')Titre.cal(k); // serpme kendi titreşimini çağırır
@@ -45,9 +46,8 @@ const Ses={ac:null,acik:true,buf:{},son:{},
   try{this.efekt(k,ara)}catch(hata){this.devreDisi(hata)}
  },
  efekt(k,ara){const t=this.ac.currentTime;if(ara&&t-(this.son[k]||-9)<ara)return;this.son[k]=t;
-  if(this.buf[k]){const s=this.ac.createBufferSource();s.buffer=this.buf[k];s.connect(this.m);s.start();return}
-  const r=rnd(.94,1.06);
-  ({tikla:()=>{this.ton(390*r,.11,.13,.72);this.gur(.06,700,.07,'lowpass',.006)},
+  if(this.buf[k]){const s=this.ac.createBufferSource(),q=this.ac.createGain();q.gain.value=SES_DUZEY[k]??1;s.buffer=this.buf[k];s.playbackRate.value=k==='susam'||k==='hamur'||k==='tahta'?rnd(.94,1.06):1;s.connect(q);q.connect(this.m);s.start();return}
+  const r=rnd(.94,1.06),yedek=({tikla:()=>{this.ton(390*r,.11,.13,.72);this.gur(.06,700,.07,'lowpass',.006)},
     hamur:()=>{this.gur(.24,330*r,.3,'lowpass',.07);this.ton(120*r,.16,.06,.8)},
     cizik:()=>{this.gur(.17,2100*r,.06,'bandpass',.04);this.gur(.13,500,.1)},
     susam:()=>this.gur(.08,3300*r,.028,'bandpass',.02),
@@ -58,7 +58,7 @@ const Ses={ac:null,acik:true,buf:{},son:{},
     hazir:()=>{this.ton(523,.7,.07);this.ton(784,.9,.05,1,.12)},
     para:()=>{[659,880,1046].forEach((f,i)=>{this.ton(f,.42,.075,1,i*.075);this.ton(f*2,.12,.014,1,i*.075)})},
     kapi:()=>{this.ton(698,.6,.045);this.ton(880,.8,.035,1,.14)},
-    olmadi:()=>{this.ton(262,.24,.09,.86);this.ton(208,.34,.09,.88,.14)}})[k]()},
+    olmadi:()=>{this.ton(262,.24,.09,.86);this.ton(208,.34,.09,.88,.14)}})[k];if(yedek)yedek()},
  // Ayarlardaki ses düzeyi
  duzey(){
   if(!this.m)return;const t=this.ac.currentTime;

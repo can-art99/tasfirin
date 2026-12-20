@@ -102,6 +102,7 @@ cv.addEventListener('lostpointercapture',e=>{if(d?.id===e.pointerId)d=null});
 addEventListener('blur',()=>{d=null});
 cv.addEventListener('pointerdown',e=>{
  const p=yerel(e);
+ Ses.basla(); // ilk dokunuşta müzik ve sokak sesi başlar
  if(G.panel){panelBas(p,e);return}
  if(G.ekran==='hikaye'){hikayeDokun(p);return}
  if(G.ekran!=='yukleme')for(const b of ['defter','dur'])if(ic(p,...BT[b])){Ses.basla();Ses.cal('tikla');panelAc(b==='defter'?'defter':G.ekran==='oyun'?'durdur':'ayar');return}
@@ -220,13 +221,14 @@ function toz(x,y,n,r){for(let i=0;i<(az?3:n);i++)G.par.push({tur:'toz',x:x+rnd(-
 
 /* ============ GÜNCELLE ============ */
 function guncel(dt){
+ Ses.sokakSesi(G.ekran==='giris'||G.ekran==='hikaye'&&G.hk?.i!==1?1:0);
  G.bildirim=G.bildirim.filter((b,i)=>i>0||(b.o-=dt)>0);
  if(G.panel){Ses.atesSesi(0);return}
  G.kayma=Math.max(0,G.kayma-dt*5);G.harcaSn=Math.max(0,(G.harcaSn||0)-dt);
  G.yazi=G.yazi.filter(y=>(y.o-=dt)>0);
  for(const p of G.par){if(p.tur==='toz'){p.x+=p.vx*dt;p.y+=p.vy*dt;p.o-=dt*1.7}else if(p.tur==='susam'){p.vy+=900*dt;p.y+=p.vy*dt;if(p.y>=p.hy)p.o=0}
   else if(p.tur==='duman'){p.x+=p.vx*dt;p.y-=34*dt;p.b+=14*dt;p.o-=dt*.75}
-  else if(p.tur==='bozuk'){p.t+=dt*1.7;const t=cl(p.t),[kx,ky]=KAV();p.x=lerp(p.x0,kx,t);p.y=lerp(p.y0,ky-96,t)-Math.sin(t*Math.PI)*120;if(p.t>=1){p.o=0;G.kavSalla=.5;Ses.cal('para',.12)}}
+  else if(p.tur==='bozuk'){p.t+=dt*1.7;const t=cl(p.t),[kx,ky]=KAV();p.x=lerp(p.x0,kx,t);p.y=lerp(p.y0,ky-96,t)-Math.sin(t*Math.PI)*120;if(p.t>=1){p.o=0;G.kavSalla=.5;Ses.cal('bahsis',.12)}}
   else if(p.tur==='odun'){p.t+=dt*1.9;const t=cl(p.t);p.x=lerp(p.x0,fx(842),t);p.y=lerp(p.y0,fy(306),t)-Math.sin(t*Math.PI)*110;if(p.t>=1){p.o=0;G.yakit=cl(G.yakit+20,0,112);Ses.cal('odun');for(let i=0;i<8;i++)G.par.push({tur:'kiv',x:fx(842),y:fy(290),vx:rnd(-40,90),vy:rnd(-150,-50),o:1})}}
   else if(p.tur==='kiv'){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=120*dt;p.o-=dt*1.5}}
  G.par=G.par.filter(p=>p.o>0);G.kavSalla=Math.max(0,G.kavSalla-dt);

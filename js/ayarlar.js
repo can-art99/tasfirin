@@ -19,9 +19,11 @@ const AYAR={gunSuresi:170,muzikSesi:.3,maxMusteri:2,gozYeri:1,hamurBedeli:4,odun
   goz:[{x:912,k:1.3},{x:1032,k:1},{x:1152,k:.76}]};
 
 /* ============ SES DOSYALARI ============
-   Kendi seslerin gelince yolunu buraya yaz (ör. tikla:'ses/tikla.mp3').
-   null olanlar kodla üretilen yumuşak sesle çalar. */
-const SES_DOSYA={tikla:null,hamur:null,cizik:null,susam:null,firca:null,tahta:null,kurek:null,odun:null,hazir:null,para:null,kapi:null,olmadi:null,
-  ates:null,   // fırın ateşi, döngüde çalar
-  muzik:null   // arka plan müziği, döngüde çalar
+   Dosyası olmayan (null) sesler kodla üretilen yumuşak sesle çalar. */
+const SES_DOSYA={tikla:'ses/tikla.m4a',hamur:'ses/hamur.m4a',cizik:'ses/cizik.m4a',susam:'ses/susam.m4a',firca:'ses/firca.m4a',tahta:'ses/tahta.m4a',kurek:'ses/kurek.m4a',odun:'ses/odun.m4a',hazir:'ses/hazir.m4a',para:'ses/para.m4a',kapi:'ses/kapi.m4a',olmadi:'ses/olmadi.m4a',bahsis:'ses/bahsis.m4a',gunsonu:'ses/gunsonu.m4a',hediye:'ses/hediye.m4a',konusma:'ses/konusma.m4a',kepenk:'ses/kepenk.m4a',
+  ates:'ses/ates.m4a',   // fırın ateşi, döngüde çalar
+  sokak:'ses/sokak.m4a', // giriş ekranında martı ve dalga, döngüde çalar
+  muzik:'ses/muzik.m4a'  // arka plan müziği, döngüde çalar
 };
+// Her sesin kendi düzeyi (1 tam ses). Sık çalanlar biraz kısık.
+const SES_DUZEY={susam:.5,firca:.6,konusma:.7,tikla:.8,ates:3.5,sokak:.9};
