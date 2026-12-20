@@ -62,5 +62,5 @@ Genişlik 1280 birimdir, yükseklik telefonun oranına göre 592 ile 790 arasın
 Uygulama, web sürümünün aynısını içinde taşır ve internetsiz çalışır. Ekran yatayda kilitlidir, kayıt telefonda durur.
 
 - `main` dalına her gönderimde uygulama GitHub Actions'ta derlenip denetlenir, TestFlight'a bir şey gitmez.
-- Yüklemek için: **Actions > Taş Fırın iPhone > Run workflow > yukle**. Notlar `ios/TestFlight-notlar.txt` dosyasından alınır, mağaza incelemesine gönderilmez.
-- Gereken repo sırları: `APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`. Paket kimliği: `com.canart99.tasfirin`.
+- Yükleme Rushpaca reposundan yapılır, çünkü Apple hesap anahtarları orada: **Actions > Taş Fırın TestFlight > Run workflow > yukle**. Notlar `ios/TestFlight-notlar.txt` dosyasından alınır, mağaza incelemesine gönderilmez.
+- Paket kimliği: `com.canart99.tasfirin`.
