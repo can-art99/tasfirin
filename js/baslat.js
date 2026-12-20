@@ -1,9 +1,10 @@
 /* ============ DÖNGÜ ============ */
-// iOS kenar payını bazen oyun açıldıktan sonra bildirir, telefon ters çevrilince de haber vermez. Bu yüzden arada bir bakılır.
+// iOS kenar payını bazen oyun açıldıktan sonra bildirir. Bu yüzden arada bir bakılır.
+// Adanın hangi yanda olduğunu uygulama adaYani ile söyler (ios/TasFirin/TasFirin.swift).
 let centikSon='';
 function centik(){
  const p=getComputedStyle(document.getElementById('guvenli')),k=innerHeight>innerWidth?0:Math.max(parseFloat(p.paddingLeft)||0,parseFloat(p.paddingRight)||0);
- return [k,k&&window.orientation===-90?'sag':'sol'];
+ return [k,k&&window.adaYani==='sag'?'sag':'sol'];
 }
 function boyut(){const iw=innerWidth,ih=innerHeight;rot=ih>iw&&matchMedia('(pointer:coarse)').matches;const vw=rot?ih:iw,vh=rot?iw:ih;H=cl(Math.round(W*vh/vw),592,790);DY=H-592;FY=Math.round(DY*.5);SY=Math.round(DY*.62);dpr=Math.min(3,devicePixelRatio||1);cv.width=iw*dpr;cv.height=ih*dpr;S=Math.min(vw/W,vh/H);ox=(vw-W*S)/2;oy=(vh-H*S)/2;ex=ox/S;ey=oy/S;const c=centik(),[k,yan]=c;centikSon=c+'';ADA={sol:0,sag:0,boy:(k>54?64:108)/S};if(k)ADA[yan]=(k-7)/S-ex;yerlesim();arkalar();sonDugme='';ciz()}
 function ciz(){g=g0;g.setTransform(dpr,0,0,dpr,0,0);if(rot){g.translate(innerWidth,0);g.rotate(Math.PI/2)}g.translate(ox,oy);g.scale(S,S);

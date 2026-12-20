@@ -68,16 +68,31 @@ struct OyunGorunumu: UIViewRepresentable {
 
     final class Koordinator: NSObject, WKNavigationDelegate {
         weak var web: WKWebView?
+        private var yonTakibi: NSKeyValueObservation?
 
         override init() {
             super.init()
             let merkez = NotificationCenter.default
-            merkez.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in self?.sesiUyandir() }
+            UIDevice.current.beginGeneratingDeviceOrientationNotifications()
+            merkez.addObserver(forName: UIDevice.orientationDidChangeNotification, object: nil, queue: .main) { [weak self] _ in
+                for sure in [0.1, 0.8] { DispatchQueue.main.asyncAfter(deadline: .now() + sure) { self?.adaYaniBildir() } }
+            }
+            merkez.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in self?.sesiUyandir(); self?.adaYaniBildir() }
             merkez.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] not in
                 guard let ham = not.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
                       AVAudioSession.InterruptionType(rawValue: ham) == .ended else { return }
                 self?.sesiUyandir()
             }
+        }
+
+        // Dinamik ada ya da çentik ekranın hangi yanında, oyuna söyler. Kasalar ona göre kayar.
+        private func adaYaniBildir() {
+            guard let sahne = web?.window?.windowScene else { return }
+            if yonTakibi == nil {
+                yonTakibi = sahne.observe(\.effectiveGeometry) { [weak self] _, _ in DispatchQueue.main.async { self?.adaYaniBildir() } }
+            }
+            let yan = sahne.interfaceOrientation == .landscapeLeft ? "sag" : "sol"
+            web?.evaluateJavaScript("window.adaYani='\(yan)';0", completionHandler: nil)
         }
 
         private func sesiUyandir() {
@@ -90,9 +105,25 @@ struct OyunGorunumu: UIViewRepresentable {
             web.load(URLRequest(url: url))
         }
 
-        #if DEBUG
-        // Simülatör denemesi: oyun açıldı mı, kayıt ve dosyalar çalışıyor mu, derleme kaydına yazar.
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            adaYaniBildir()
+            #if DEBUG
+            dene(webView)
+            #endif
+        }
+
+        #if DEBUG
+        // Simülatör denemesi: oyun açıldı mı, kayıt ve dosyalar çalışıyor mu, derleme kaydına yazar. Sonra ekranı ters çevirip adaya bakar.
+        private func dene(_ webView: WKWebView) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 6) {
+                webView.window?.windowScene?.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeLeft)) { print("TERS HATA", $0) }
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 9) {
+                webView.evaluateJavaScript("JSON.stringify({ADA,yan:window.adaYani,kasa:KASALAR.map(a=>Math.round(a.x)),aski:askiX()})") { v, _ in
+                    print("TERS", v ?? "yok", "arayuz", webView.window?.windowScene?.interfaceOrientation.rawValue ?? -1); fflush(stdout)
+                }
+                webView.window?.windowScene?.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight))
+            }
             DispatchQueue.main.asyncAfter(deadline: .now() + 14) {
                 let js = """
                 const once=localStorage.getItem('deneme');localStorage.setItem('deneme','1');
@@ -100,7 +131,7 @@ struct OyunGorunumu: UIViewRepresentable {
                 const yazi=await fetch('font/baloo-2-latin-wght-normal.woff2').then(async r=>r.status+'/'+(await r.arrayBuffer()).byteLength).catch(e=>String(e));
                 const giris=G.ekran;dukkanAc(false);G.gor='firin';for(let i=0;i<90;i++)oyun.adim(1/30);ciz();
                 const p=g0.getImageData(cv.width/2,cv.height/2,1,1).data;sakla();
-                return JSON.stringify({giris,ekran:G.ekran,en:innerWidth,boy:innerHeight,rot,H,ada:ADA,centik:centik(),yon:window.orientation,kasa:KASALAR.map(a=>Math.round(a.x)),pay:getComputedStyle(document.getElementById('guvenli')).padding,yaziTipi:document.fonts.check('800 30px "Baloo 2"'),ses,yazi,piksel:[...p],kayit:(localStorage.getItem(KAYIT)||'').length,oncekiAcilis:once});
+                return JSON.stringify({giris,ekran:G.ekran,en:innerWidth,boy:innerHeight,rot,H,ada:ADA,centik:centik(),yan:window.adaYani,aski:askiX(),kasa:KASALAR.map(a=>Math.round(a.x)),pay:getComputedStyle(document.getElementById('guvenli')).padding,yaziTipi:document.fonts.check('800 30px "Baloo 2"'),ses,yazi,piksel:[...p],kayit:(localStorage.getItem(KAYIT)||'').length,oncekiAcilis:once});
                 """
                 webView.callAsyncJavaScript(js, arguments: [:], in: nil, in: .page) { sonuc in
                     switch sonuc {
