@@ -102,6 +102,6 @@ function cuval(x,y,w,h){boya(P2(`M${x+16},${y}C${x-10},${y+h*.4} ${x-6},${y+h*.8
 function onTezgah(){const a=SY,b=sepetY()-500;tahtalar(-ex,426+a,W+2*ex,H+ey-426-a,4+Math.round((DY-SY)/45),'#dfa98e','#e8bb9e');boya(P2(`M${-ex-9},${412+a}L${W+ex+9},${412+a}L${W+ex+9},${436+a}L${-ex-9},${436+a}Z`),'#f0c99e',{d:5});
  g.save();g.translate(0,b);yerGolge(618,512,418,62);const p=kd(204,446,812,112,44,2);boya(p,'#dba673',{d:7});for(let i=0;i<32;i++){cizgi(`M${236+i*24.4},448q-6,6 1,12M${236+i*24.4},544q6,6 -1,12`,1.5,'#9a6048')}const q=kd(222,460,776,84,34,2);boya(q,'#fff7e8',{d:6,w:1.8});g.save();g.clip(q);for(const x of[246,258,956,968]){g.fillStyle='#a3cfca';g.fillRect(x,440,5,120)}g.restore();kontur(q,1.8);g.restore()}
 // Her arka plan ilk gerektiğinde çizilir. Yükleme ekranı hepsini sırayla hazırlar.
-const KATLAR={yukleme:()=>arkaYukleme(),sokak:()=>arkaSokak(),firin:arkaFirin,dukkan:arkaDukkan,tezgah:onTezgah};
+const KATLAR={yukleme:()=>arkaYukleme(),sokak:()=>arkaSokak(),firin:arkaFirin,dukkan:arkaDukkan,tezgah:onTezgah,defter:()=>arkaDefter()};
 function arkalar(){bg={};kisiBuf={};for(const k in DOKU)delete DOKU[k]}
 const serBg=n=>{if(!bg[n])kat(n,KATLAR[n]);g.drawImage(bg[n],-ex,-ey,W+2*ex,H+2*ey)};

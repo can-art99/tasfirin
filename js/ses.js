@@ -19,9 +19,9 @@ const Ses={ac:null,acik:true,buf:{},son:{},
  kur(){
   const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
   const a=this.ac=new A();this.devam();if(!this.ac)return;
-  this.m=a.createGain();this.m.gain.value=this.acik?.9:0;
+  this.m=a.createGain();this.m.gain.value=.9*G.ses.efekt;this.mz=a.createGain();this.mz.gain.value=AYAR.muzikSesi*G.ses.muzik;
   const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4600;lp.Q.value=.3;
-  const co=a.createDynamicsCompressor();this.m.connect(lp);lp.connect(co);co.connect(a.destination);
+  const co=a.createDynamicsCompressor();this.m.connect(lp);this.mz.connect(lp);lp.connect(co);co.connect(a.destination);
   const n=a.sampleRate*1.1|0,ir=a.createBuffer(2,n,a.sampleRate);
   for(let c=0;c<2;c++){const d=ir.getChannelData(c);let y=0;for(let i=0;i<n;i++){y+=.22*((Math.random()*2-1)-y);d[i]=y*Math.pow(1-i/n,3.2)}}
   const cvr=a.createConvolver();cvr.buffer=ir;this.rv=a.createGain();this.rv.gain.value=.35;this.rv.connect(cvr);cvr.connect(this.m);
@@ -30,7 +30,7 @@ const Ses={ac:null,acik:true,buf:{},son:{},
   this.ates=a.createGain();this.ates.gain.value=0;f.connect(fl);fl.connect(this.ates);this.ates.connect(this.m);f.start();
   for(const k in SES_DOSYA)if(SES_DOSYA[k])fetch(SES_DOSYA[k]).then(r=>r.arrayBuffer()).then(b=>a.decodeAudioData(b)).then(b=>{this.buf[k]=b;if(k==='ates'||k==='muzik')this.dongu(k,b)}).catch(()=>console.warn('Ses yüklenemedi: '+k));
  },
- dongu(k,b){const s=this.ac.createBufferSource();s.buffer=b;s.loop=true;if(k==='ates'){this.atesK.stop();s.connect(this.ates)}else{const q=this.ac.createGain();q.gain.value=AYAR.muzikSesi;s.connect(q);q.connect(this.m)}s.start()},
+ dongu(k,b){const s=this.ac.createBufferSource();s.buffer=b;s.loop=true;if(k==='ates'){this.atesK.stop();s.connect(this.ates)}else s.connect(this.mz);s.start()},
  ton(f,dur,v,kay=1,gec=0){const a=this.ac,t=a.currentTime+gec,o=a.createOscillator(),q=a.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*kay,t+dur);
   q.gain.setValueAtTime(0,t);q.gain.linearRampToValueAtTime(v,t+.012);q.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(q);q.connect(this.m);q.connect(this.rv);o.start(t);o.stop(t+dur+.02)},
  gur(dur,frek,v,tip='lowpass',at=.03,gec=0){const a=this.ac,t=a.currentTime+gec,s=a.createBufferSource(),f=a.createBiquadFilter(),q=a.createGain();s.buffer=this.nb;f.type=tip;f.frequency.value=frek;f.Q.value=.6;
@@ -40,7 +40,7 @@ const Ses={ac:null,acik:true,buf:{},son:{},
   try{this.ates.gain.setTargetAtTime(v,this.ac.currentTime,.3)}catch(hata){this.devreDisi(hata)}
  },
  cal(k,ara=0){
-  if(!this.ac||!this.acik)return;
+  if(!this.ac||!this.acik||!G.ses.efekt)return;
   try{this.efekt(k,ara)}catch(hata){this.devreDisi(hata)}
  },
  efekt(k,ara){const t=this.ac.currentTime;if(ara&&t-(this.son[k]||-9)<ara)return;this.son[k]=t;
@@ -58,9 +58,9 @@ const Ses={ac:null,acik:true,buf:{},son:{},
     para:()=>{[659,880,1046].forEach((f,i)=>{this.ton(f,.42,.075,1,i*.075);this.ton(f*2,.12,.014,1,i*.075)})},
     kapi:()=>{this.ton(698,.6,.045);this.ton(880,.8,.035,1,.14)},
     olmadi:()=>{this.ton(262,.24,.09,.86);this.ton(208,.34,.09,.88,.14)}})[k]()},
- sus(){
-  this.acik=!this.acik;
-  if(this.acik)this.basla();
-  if(this.m)try{this.m.gain.setTargetAtTime(this.acik?.9:0,this.ac.currentTime,.05)}catch(hata){this.devreDisi(hata)}
+ // Ayarlardaki ses düzeyi
+ duzey(){
+  if(!this.m)return;const t=this.ac.currentTime;
+  try{this.m.gain.setTargetAtTime(.9*G.ses.efekt,t,.05);this.mz.gain.setTargetAtTime(AYAR.muzikSesi*G.ses.muzik,t,.05)}catch(hata){this.devreDisi(hata)}
  }
 };

@@ -1,6 +1,6 @@
 /* Tarifler. Miktar bir kilit değil, yalnızca özel siparişlerde değerlendirilir. */
 // Çizimle dokunma alanları aynı ölçüleri kullanır.
-const KASALAR = ['somun','simit','pide'].map(tip=>({tip}));
+const KASALAR = ['somun','simit','pide','acma'].map(tip=>({tip}));
 // Aletler sabit bir sıraya bağlı değil: hangisi alınırsa hamura o uygulanır.
 const ALETLER = [
   {tur:'susam',ad:'Susam'},{tur:'corek',ad:'Çörekotu'},
@@ -14,7 +14,7 @@ const GX=i=>fx(AYAR.goz[i].x), yakinGoz=x=>[0,1,2].reduce((a,i)=>Math.abs(GX(i)-
 // Soldan sağa iş akışı: hamur kasaları, geniş tahta, fırın. Pişenler sepeti fırına en yakın köşede.
 function yerlesim(){
   const alt=H-14,bos=Math.min(170,ex*.88),sol=14-bos,gen=138+bos*.36;
-  const kh=(alt-UST-2*ARA)/3;
+  const kh=(alt-UST-3*ARA)/4;
   KASALAR.forEach((a,i)=>Object.assign(a,{x:sol,w:gen,y:UST+i*(kh+ARA),h:kh}));
   const x=sol+gen+ARA,w=SAG-x,sh=92+DY*.13,kap=Math.max(94,(w-4*ARA)*.163);
   ALETLER.forEach((b,i)=>Object.assign(b,{x:x+i*(kap+ARA),y:UST,w:kap,h:sh}));
@@ -40,15 +40,14 @@ const ISTEKLER=[
 ];
 function siparisSec(askida){
   if(askida)return {s:['somun']};
-  if(G.gel===1)return {s:['pide'],istek:ISTEKLER[0]};
-  if(G.gel===2)return {s:['simit'],istek:ISTEKLER[1]};
-  if(G.gel===3)return {s:['somun']};
-  if(G.gel===5)return {s:['pide'],istek:ISTEKLER[5]};
-  const tip=pick(['somun','simit','pide']);
-  if(tip!=='somun'&&Math.random()<.68)
-    return {s:[tip],istek:pick(tip==='simit'?[ISTEKLER[1],ISTEKLER[2],ISTEKLER[4]]:ISTEKLER)};
+  const acik=aciklar(),yeni=gunUrunu();
+  // Yeni açılan ürünü o günün ilk müşterisi ister.
+  if(G.gel===1)return {s:[yeni||'somun']};
+  const tip=yeni&&Math.random()<.35?yeni:pick(acik);
+  if(Math.random()<(tip==='somun'?.3:.62))
+    return {s:[tip],istek:pick({somun:[ISTEKLER[1],ISTEKLER[2]],simit:[ISTEKLER[1],ISTEKLER[2],ISTEKLER[4]],pide:ISTEKLER,acma:[ISTEKLER[0],ISTEKLER[2],ISTEKLER[4],ISTEKLER[5]]}[tip])};
   const n=1+Number(Math.random()<.35+.08*G.gun)+Number(Math.random()<.1*(G.gun-1));
-  return {s:[tip,...Array.from({length:n-1},()=>pick(['somun','simit','pide']))]};
+  return {s:[tip,...Array.from({length:Math.min(n,3)-1},()=>pick(acik))]};
 }
 function miktarPuani(istek,u){
   if(!istek)return 1;
@@ -74,9 +73,10 @@ const imza=u=>[u.ciz.length,u.iz.length,u.yum.reduce((n,y)=>n+y.length,0),u.adet
 function geriAl(u){u.bitti=false;const s=u.gecmis.pop();if(s)goruntuKoy(u,s)}
 
 /* ---- hamurun sınırları ---- */
+const halka=u=>u.tip==='simit'||u.tip==='acma';
 const olcu=u=>u.tip==='pide'?[55,38]:u.tip==='somun'?[lerp(40,58,u.p),lerp(36,27,u.p)]:[41,41];
 function hamurda(u,x,y){
-  if(u.tip==='simit'){const r=Math.hypot(x,y);return u.p>=1&&r>=19.5&&r<=40}
+  if(halka(u)){const r=Math.hypot(x,y);return u.p>=1&&r>=(u.tip==='acma'?11:19.5)&&r<=40}
   const [a,b]=olcu(u);return (x/a)**2+(y/b)**2<=1;
 }
 // Tutmak için simidin ortası da sayılır.
@@ -127,20 +127,33 @@ function ornekIzler(){
   return izler;
 }
 
+/* ---- serpme: taneler parmağın altına tek tek, dağınık düşer ---- */
+const TANE=6,PAY=.36; // her adımda düşen tane ve bir tanenin sipariş ölçüsündeki payı
 function taneBirak(u,x,y,tur){
-  const lx=(x-TH.x)/TH.o,ly=(y-TH.y)/TH.o,siyah=tur==='corek',aci=rnd(T);
-  if(!az&&G.par.length<86)G.par.push({tur:'susam',x,y:y-40,hy:y,vy:145,o:1,siyah});
+  const [lx,ly]=hamurKoord({x,y}),siyah=tur==='corek',d=rnd(T);
+  if(!az&&G.par.length<110&&Math.random()<.5)G.par.push({tur:'susam',x,y:y-40,hy:y,vy:145,o:1,siyah});
   if(u&&hamurda(u,lx,ly)){
-    u.adet[tur]++;
-    const tane={a:Math.atan2(ly,lx),r:Math.hypot(lx,ly),d:aci,c:pick(['#fff0cb','#f7d596','#ffe7b8']),siyah};
-    u.sus.push(tane); // hiçbiri silinmez, birikenler tek resimde tutulur
-  }else{
-    if(G.dok.length<320)G.dok.push([x,y,aci,siyah]);
-  }
+    u.adet[tur]+=PAY;
+    u.sus.push({x:lx,y:ly,d,c:pick(TANE_RENK),siyah}); // hiçbiri silinmez, birikenler tek resimde tutulur
+  }else if(G.dok.length<420&&Math.random()<.6)G.dok.push([x,y,d,siyah]);
+}
+// Aynı noktaya yığılmasın diye tane önce boş bir yer arar.
+function bosMu(u,x,y){
+  const [lx,ly]=hamurKoord({x,y});
+  if(!u||!hamurda(u,lx,ly))return true;
+  for(const z of u.sus){const X=z.x-lx,Y0=z.y-ly;if(X*X+Y0*Y0<3.6)return false}
+  return true;
 }
 function serp(u,x,y,tur){
   if(!ic({x,y},TH.sol+16,TH.ust+16,TH.w-32,TH.h-32))return;
-  taneBirak(u,x,y,tur);taneBirak(u,x+rnd(-14,14),y+rnd(-14,14),tur);
+  for(let i=0;i<TANE;i++){
+    let X,Y0,bos=false;
+    for(let k=0;k<4&&!bos;k++){
+      const a=rnd(T),r=TH.o*(Math.random()<.7?6.5:12)*Math.sqrt(-Math.log(1-Math.random()*.96));
+      X=x+Math.cos(a)*r;Y0=y+Math.sin(a)*r*.85;bos=bosMu(u,X,Y0);
+    }
+    if((bos||Math.random()<.25)&&ic({x:X,y:Y0},TH.sol+14,TH.ust+14,TH.w-28,TH.h-28))taneBirak(u,X,Y0,tur);
+  }
   Ses.cal('susam',.065);
 }
 
@@ -175,7 +188,7 @@ function hareketBitti(u,k){
 
 /* Küreğe giderken işçilik puanı. Eksik işlem yasak değil, yalnızca değeri düşürür. */
 function ustalikPuani(u){
-  if(u.tip==='simit')return u.p>=1?1:.45+.4*u.p;
+  if(halka(u))return u.p>=1?1:.45+.4*u.p;
   if(u.tip==='pide'){
     const yon=new Set(u.iz.map(z=>Math.sign((z.at(-1)[1]-z[0][1])*(z.at(-1)[0]-z[0][0])))).size;
     return u.iz.length?(yon>1?(u.iz.length>3?1:.92):.8):.65;

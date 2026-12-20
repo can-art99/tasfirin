@@ -168,6 +168,7 @@ function kedi(x,y){
   E(0,6,11,8,'#fff3df');cizgi('M-5,-21l1,8M0,-22l0,9M5,-21l-1,8',3,'#d98a45');const kp=t%3.7<.16;for(const s of[-1,1])kp?cizgi(`M${s*10-4},-4q4,3 8,0`,2.2):E(s*10,-4,2.8,3.9,INK);E(0,2,2.8,2,'#d9604e');cizgi('M0,4q-4,5 -7,1M0,4q4,5 7,1',1.7);cizgi('M-15,3l-15,-2M-15,7l-14,3M15,3l15,-2M15,7l14,3',1.2);g.restore();
 }
 function vapur(x,y){g.save();g.translate(x,y+Math.sin(G.sn*1.2)*1.5);const w=1.8;boya(kutu(-18,-52,12,22,1),'#f0bd55',{g:0,w});R(-18,-46,12,5,0,'#d9604e');boya(kutu(-40,-32,74,14,2),'#fffaf0',{d:3,w});boya(kutu(-54,-20,104,13,2),'#fffaf0',{d:3,w});for(let i=0;i<8;i++)R(-48+i*12,-16,7,5,1,'#7fa9b0');for(let i=0;i<5;i++)R(-34+i*13,-28,7,5,1,'#7fa9b0');boya(P2('M-66,-8L62,-8L50,6L-56,6Z'),'#5f7f9c',{d:3,w});cizgi('M-66,-8L62,-8',2.4,'#d9604e');cizgi('M-74,8q10,-4 20,0t20,0t20,0t20,0t20,0t20,0t20,0',1.8,'#fffaf0');g.restore();g.save();for(let i=0;i<4;i++){const a=(G.sn*.35+i/4)%1;g.globalAlpha=.6*(1-a);E(x-14-a*34,y-58-a*34,5+a*12,4+a*9,'#fffaf0')}g.restore()}
+const anaYazi=()=>G.an?'Devam et':'Dükkânı aç';
 function giris(){
   serBg('sokak');const y0=yerS(),n=G.sn,cy=y0-186,yol=W+ex-700;
   g.save();g.beginPath();g.rect(814,-ey,W+ex,H);g.clip();vapur(W+ex+70-(n*13+230)%(yol+90),y0-74);
@@ -175,8 +176,7 @@ function giris(){
   g.save();g.beginPath();g.ellipse(704,cy+144,46,66,0,Math.PI,T);g.clip();alevler(704,cy+143,66,48,3);g.restore();
   sepet(690,y0+44,124,56,()=>{for(let i=0;i<4;i++)urun(ORN.simit,668,y0-12-i*9,.7,.48);for(const[x,r]of[[704,-1.3],[724,-1.05]]){g.save();g.translate(x,y0-28);g.rotate(r);urun(ORN.somun,0,0,.66,1,false);g.restore()}});
   buhar(190,y0-40,.5);buhar(238,y0-38,.5);kedi(800,y0+36);
-  BT.ses[0]=1198;
-  const bx=872,bw=346,bh=92,by=y0-bh-14;BT.ana.splice(0,4,bx,by,bw,bh);
-  kagit(bx+26,by-46,bw-52,66,14,'#fff6e4');Y(G.gun>1?G.gun+'. gün  ·  '+Math.round(G.para)+' ₺':'İlk gün',bx+bw/2,by-25,27,INK);
-  dugme('Dükkânı aç');sesDugme();
+   const bx=872,bw=346,bh=92,by=y0-bh-14;BT.ana.splice(0,4,bx,by,bw,bh);
+  kagit(bx+26,by-46,bw-52,66,14,'#fff6e4');Y(G.an?G.gun+'. gün  ·  '+saatYaz(G.an.t)+'  ·  '+Math.round(G.para)+' ₺':G.gun>1?G.gun+'. gün  ·  '+Math.round(G.para)+' ₺':'İlk gün',bx+bw/2,by-25,27,INK);
+  dugme(anaYazi());ustDugmeler(1118,true);
 }
