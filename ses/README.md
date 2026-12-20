@@ -8,6 +8,7 @@ Kısa MP3, WAV veya M4A. Dosyayı buraya yükle, adını aşağıdaki gibi koy; 
 | `hamur` | Hamura şekil verirken |
 | `cizik` | Ekmeğe çizik atınca |
 | `susam` | Susam serperken |
+| `firca` | Yumurta sürerken |
 | `tahta` | Ürünü küreğe veya rafa koyunca |
 | `kurek` | Fırına sürüp çekerken |
 | `komur` | Ateşe kömür düşünce |

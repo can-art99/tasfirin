@@ -24,15 +24,14 @@ function ustSerit(){
 function alevcik(x,y,o=1,c='#ee7f52'){g.save();g.translate(x,y);g.scale(o,o);olc=o;boya(P2('M0,9C-8,8 -9,0 -4,-5C-3,-2 -1,-2 -1,-4C-1,-8 1,-10 3,-12C3,-6 9,-3 8,3C7,7 4,9 0,9Z'),c,{g:0,w:1.7});olc=1;g.restore()}
 function tugla(x0,y0,x1,y1){R(x0,y0,x1-x0,y1-y0+10,0,'#f0d3b8');for(let y=y1-31,r=0;y>y0-35;y-=31,r++)for(let x=x0+(r%2?-38:0);x<x1;x+=76){const p=kd(x+1.5,y+1.5,73,28,4,1.1);g.fillStyle=mix('#dc8979','#edaa94',sr());g.fill(p);if(sr()<.66){g.save();g.clip(p);leke(x+sr()*70,y+20,36,13,'#a8483f',.3);leke(x+sr()*60,y+7,26,8,'#fff0dc',.35);g.restore()}kontur(p,1.4,'#a3594c')}}
 function arkaFirin(){
- cini(-ey,115);
- tahtalar(-ex,84,777+ex,H+ey-84,8+Math.round(DY/70),'#dfaa90','#e9bca0');
+ tahtalar(-ex,74,750+ex,H+ey-74,8+Math.round(DY/70),'#dfaa90','#e9bca0');
  tezgahCiz();
  // zemin
- const z0=360+FY;g.save();g.beginPath();g.rect(782,z0,W+ex-780,H+ey);g.clip();R(780,z0,W+ex-780,H+ey-z0,0,'#8aa6aa');for(let y=z0+16,r=0;y<H+ey;y+=72,r++)for(let x=720+(r%2?-62:0);x<W+ex;x+=124){const p=kd(x+1,y+1,122,70,5,1);g.fillStyle=mix('#8fadb0','#9ab7b8',sr());g.fill(p);g.save();g.clip(p);leke(x+80,y+52,60,24,'#5f7f88',.25);leke(x+34,y+16,46,16,'#f0f6ee',.25);g.restore();kontur(p,1.5,'#66848b')}g.restore();
+ const z0=360+FY;g.save();g.beginPath();g.rect(752,z0,W+ex-750,H+ey);g.clip();R(752,z0,W+ex-752,H+ey-z0,0,'#8aa6aa');for(let y=z0+16,r=0;y<H+ey;y+=72,r++)for(let x=720+(r%2?-62:0);x<W+ex;x+=124){const p=kd(x+1,y+1,122,70,5,1);g.fillStyle=mix('#8fadb0','#9ab7b8',sr());g.fill(p);g.save();g.clip(p);leke(x+80,y+52,60,24,'#5f7f88',.25);leke(x+34,y+16,46,16,'#f0f6ee',.25);g.restore();kontur(p,1.5,'#66848b')}g.restore();
  // tuğla gövde
- g.save();g.beginPath();g.rect(780,-ey-5,W+ex-780,365+ey+FY);g.clip();tugla(780,-ey,W+ex,352+FY);
+ g.save();g.beginPath();g.rect(752,-ey-5,W+ex-752,365+ey+FY);g.clip();tugla(742,-ey,W+ex,352+FY);
  leke(1018,150+FY,200,74,'#5d3540',.3);leke(1018,128+FY,130,44,'#4a2a38',.35);g.restore();
- boya(kd(771,-ey-5,14,H+2*ey+10,3),'#b27350',{d:4});
+ boya(kd(744,-ey-5,13,H+2*ey+10,3),'#b27350',{d:4});
  g.save();g.translate(0,FY);
  firinKemeri();
  // fırın içi
@@ -41,7 +40,7 @@ function arkaFirin(){
  // üç pişirme gözü
  for(const q of AYAR.goz){const p=P2(`M${q.x-44},246L${q.x+44},246Q${q.x+50},246 ${q.x+51},252L${q.x+55},330Q${q.x+55},338 ${q.x+47},338L${q.x-47},338Q${q.x-55},338 ${q.x-55},330L${q.x-51},252Q${q.x-50},246 ${q.x-44},246Z`);g.globalAlpha=.16;g.fillStyle='#fff0d0';g.fill(p);g.globalAlpha=.5;g.setLineDash([8,7]);kontur(p,1.6,'#ffe3b8');g.setLineDash([]);g.globalAlpha=1}
  g.restore();kontur(AGIZ);
- R(780,372,W+ex-780,15,0,'rgba(50,40,70,.2)');boya(P2(`M776,344L${W+ex+9},344L${W+ex+9},372L776,372Z`),'#f3e6cf',{d:6});
+ R(758,372,W+ex-758,15,0,'rgba(50,40,70,.2)');boya(P2(`M758,344L${W+ex+9},344L${W+ex+9},372L758,372Z`),'#f3e6cf',{d:6});
  // gözlerin sıcaklığı: üç alev hızlı, tek alev yavaş pişirir
  AYAR.goz.forEach((q,i)=>{for(let j=0;j<3;j++)alevcik(q.x+(j-1)*21,360,.8,j<3-i?'#ee7f52':'#e6d8c2')});
  // ısı göstergesi yatağı

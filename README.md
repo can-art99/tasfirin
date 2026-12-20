@@ -4,7 +4,14 @@ Mahalle fırınında ekmek, simit ve pide yap. Küreği fırına sür, pişen ü
 
 [Oyunu aç](https://can-art99.github.io/tasfirin/) · [Doğrudan dükkâna gir](https://can-art99.github.io/tasfirin/?oyna=1)
 
-Pideye tırnak atmak için parmağını hamurda çapraz kaydır. Ters yönde de çizgiler çekerek baklava deseni oluştur. Simit ve pideyi sade bırakabilir, susam veya çörekotu serpebilir ya da ikisini karıştırabilirsin. Miktarı sen belirlersin. Özel siparişlerde müşterinin isteğine dikkat et.
+## Nasıl oynanır
+
+Adımların sırası yok, hepsi sürükleyerek yapılır.
+
+- **Hamur:** Soldaki kasadan tahtaya al. Ekmeği sağa sola yuvarla, simidi daire çizerek birleştir, pideye parmağını çapraz kaydırıp tırnak at.
+- **Aletler:** Susam, çörekotu, yumurta fırçası ve jileti kabından hamura sürükle. Kaba dokunursan alet seçili kalır; yeniden dokununca ya da boş tahtaya dokununca bırakılır.
+- **Küreğe koymak:** Hamuru tutup sağa, küreğin üstüne sürükle. Alet seçiliyken de olur. Çiğ hamur kürekten tahtaya geri alınabilir.
+- **Eksik işlem serbest:** Çiziksiz ekmek ya da tırnaksız pide de pişer, yalnızca daha az kazandırır. İyi yumurtalanmış pide biraz fazla kazandırır.
 
 ## Dosyalar (`js/`)
 
@@ -13,7 +20,7 @@ Pideye tırnak atmak için parmağını hamurda çapraz kaydır. Ters yönde de 
 | `ayarlar.js` | Süreler, fiyatlar, pişme hızları, ses dosyası listesi |
 | `temel.js` | Tuval, ölçek, yardımcılar |
 | `ses.js` | Ses motoru |
-| `ustalik.js` | Pideye tırnak atma, serpme ve özel siparişler |
+| `ustalik.js` | Aletler, tırnak, yumurta, serpme, yerleşim ve özel siparişler |
 | `oynanis.js` | Kurallar, dokunma, müşteriler |
 | `cizim.js` | Ekmek, simit, kürek, kişiler |
 | `pastel.js` | Tezgâh ve ürün çizimleri |
@@ -39,4 +46,3 @@ Genişlik 1280 birimdir, yükseklik telefonun oranına göre 592 ile 790 arasın
 | Tahinli çörek | Tahin sürüp spiral sarma |
 | Çatal | Hamuru üç parçalı şekillendirme |
 | Kaşarlı pide | Kaşarı rendeleyip dağıtma |
-| Ramazan pidesi | Parmakla desen yapıp yumurta sarısı sürme |

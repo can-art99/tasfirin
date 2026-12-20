@@ -37,12 +37,15 @@ const KS=[[0,'#fbefd9'],[.45,'#f9e3b8'],[.75,'#f4c883'],[1,'#e9a354'],[1.3,'#c97
 const KK=[[0,'#c99a78'],[.75,'#c0733a'],[1,'#a9542b'],[1.3,'#7e3826'],[1.6,'#4c2420'],[1.9,'#241517']];
 const SS=[[0,'#f8e8cb'],[.45,'#f4d5a2'],[.75,'#e5a765'],[1,'#cd7c43'],[1.3,'#a55a32'],[1.6,'#6b3a2b'],[1.9,'#40292a']];
 function somunYol(p){const a=lerp(40,58,p),b=lerp(36,27,p),e=lerp(.56,.96,p),f=lerp(.56,.5,p),y=new Path2D();y.moveTo(-a,1);y.bezierCurveTo(-a-1,-b*e,-a*f,-b*1.04,-2,-b*1.02);y.bezierCurveTo(a*f,-b,a+1,-b*e*.95,a,0);y.bezierCurveTo(a,b*e,a*f,b*1.03,2,b*1.03);y.bezierCurveTo(-a*f,b*1.02,-a,b*e,-a,1);y.closePath();return y}
+function cizikler(u,k){
+ for(const z of u.ciz||[]){const L=Math.hypot(z[2]-z[0],z[3]-z[1])/2+1,w=lerp(1.5,5.4,cl(u.b/.8));g.save();g.translate((z[0]+z[2])/2,(z[1]+z[3])/2);g.rotate(Math.atan2(z[3]-z[1],z[2]-z[0]));
+  const q=P2(`M${-L},0Q0,${-w*1.5} ${L},0Q0,${w*1.5} ${-L},0Z`);g.fillStyle=ramp([[0,'#e3c39a'],[.5,'#fdeec9'],[1,'#f9d795'],[1.4,'#cf9152'],[1.8,'#4a3230']],u.b);g.fill(q);cizgi(`M${-L},0Q0,${-w*1.5} ${L},0`,1.8,mix(INK,k,.35));cizgi(`M${-L*.7},${w*.55}Q0,${w*1.25} ${L*.75},${w*.5}`,1,k);g.restore()}}
 function somun(u){const c=ramp(KS,u.b),k=ramp(KK,u.b),s=(u.salla||0)*.035*Math.sin(G.sn*28);g.save();g.scale(1+s,1-s);
  const y=somunYol(u.p);boya(y,c,{d:5.5,k,a:lerp(.2,.42,cl(u.b)),i:.55});
  g.save();g.clip(y);g.fillStyle=tonlama(0,-28,0,56,['#fff9de9f','#fffbed08','#aa42212a']);g.fill(y);
  for(let i=0;i<15;i++)E(Math.sin(i*43)*42,Math.cos(i*39)*16,.5+i%3*.4,.6,'#fff1cf72');g.restore();
- for(const z of u.ciz){const L=Math.hypot(z[2]-z[0],z[3]-z[1])/2+1,w=lerp(1.5,5.4,cl(u.b/.8));g.save();g.translate((z[0]+z[2])/2,(z[1]+z[3])/2);g.rotate(Math.atan2(z[3]-z[1],z[2]-z[0]));
-  const q=P2(`M${-L},0Q0,${-w*1.5} ${L},0Q0,${w*1.5} ${-L},0Z`);g.fillStyle=ramp([[0,'#e3c39a'],[.5,'#fdeec9'],[1,'#f9d795'],[1.4,'#cf9152'],[1.8,'#4a3230']],u.b);g.fill(q);cizgi(`M${-L},0Q0,${-w*1.5} ${L},0`,1.8,mix(INK,k,.35));cizgi(`M${-L*.7},${w*.55}Q0,${w*1.25} ${L*.75},${w*.5}`,1,k);g.restore()}
+ cizikler(u,k);
+ yumurtaCiz(u,y);if(u.sus?.length)tohumlar(u);
  if(u.b<.6){g.globalAlpha*=1-u.b/.6;for(let i=0;i<8;i++)E(Math.sin(i*2.4+u.f)*lerp(24,42,u.p),Math.cos(i*3.1+u.f)*17,1.5,1,'#d9b995');}
  g.restore()}
 function simit(u){const c=ramp(SS,u.b),k=ramp(KK,u.b),R0=29.5,n=48,L=T*R0*lerp(.6,1,u.p),th=Math.max(.02,T*u.p),r=L/th,P=[];
@@ -51,6 +54,7 @@ function simit(u){const c=ramp(SS,u.b),k=ramp(KK,u.b),R0=29.5,n=48,L=T*R0*lerp(.
  const w=lerp(17,19.5,cl(u.b*1.3))*lerp(1.12,1,u.p),yol=(dy,cc,kal,al=1)=>{g.beginPath();P.forEach((q,i)=>i?g.lineTo(q[0],q[1]+dy):g.moveTo(q[0],q[1]+dy));if(u.p>=1)g.closePath();g.strokeStyle=cc;g.lineWidth=kal;const A=g.globalAlpha;g.globalAlpha=A*al;g.stroke();g.globalAlpha=A};
  g.lineCap=g.lineJoin='round';yol(0,INK,w+LW*2/olc);yol(0,mix(c,k,.42),w);yol(-1.7,c,w-3.6);yol(0,doku(k),w,.3);yol(-3.2,doku('#fffaf0'),w*.4,.5);
  g.strokeStyle=mix(INK,k,.35);g.lineWidth=1.5/olc;for(let i=1;i<n;i+=3){const q=P[i],z=P[i+1],a=Math.atan2(z[1]-q[1],z[0]-q[0])+.8;g.beginPath();g.moveTo(q[0]-Math.cos(a)*w*.4,q[1]-Math.sin(a)*w*.4);g.quadraticCurveTo(q[0]+2,q[1]-1.4,q[0]+Math.cos(a)*w*.36,q[1]+Math.sin(a)*w*.36);g.stroke()}
+ const hk=new Path2D();hk.arc(0,0,39.4,0,T);hk.moveTo(19.6,0);hk.arc(0,0,19.6,0,T);if(u.p>=1)yumurtaCiz(u,hk,'evenodd');
  tohumlar(u)}
 function urun(u,x,y,o=1,b=1,gl=true){const e=olc;g.save();g.translate(x,y);g.scale(o,o*b);olc=o;if(gl){const A=g.globalAlpha;g.globalAlpha=A*.2;if(u.tip==='somun')E(3,8,lerp(40,57,u.p),lerp(36,25,u.p),'#4a1f35');else if(u.tip==='pide')E(3,7,55,37,'#4a1f35');else if(u.p>=1){g.beginPath();g.arc(3,6,29.5,0,T);g.strokeStyle='#4a1f35';g.lineWidth=20;g.stroke()}g.globalAlpha=A}
  u.tip==='somun'?somun(u):u.tip==='pide'?pide(u):simit(u);g.restore();olc=e}
