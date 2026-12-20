@@ -90,6 +90,28 @@ struct OyunGorunumu: UIViewRepresentable {
             web.load(URLRequest(url: url))
         }
 
+        #if DEBUG
+        // Simülatör denemesi: oyun açıldı mı, kayıt ve dosyalar çalışıyor mu, derleme kaydına yazar.
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 14) {
+                let js = """
+                const once=localStorage.getItem('deneme');localStorage.setItem('deneme','1');
+                const ses=await fetch('ses/README.md').then(r=>r.status).catch(e=>String(e));
+                const yazi=await fetch('font/baloo-2-latin-wght-normal.woff2').then(async r=>r.status+'/'+(await r.arrayBuffer()).byteLength).catch(e=>String(e));
+                const giris=G.ekran;dukkanAc(false);G.gor='firin';for(let i=0;i<90;i++)oyun.adim(1/30);ciz();
+                const p=g0.getImageData(cv.width/2,cv.height/2,1,1).data;sakla();
+                return JSON.stringify({giris,ekran:G.ekran,en:innerWidth,boy:innerHeight,rot,H,gx:Math.round(gx),pay:getComputedStyle(document.getElementById('guvenli')).padding,yaziTipi:document.fonts.check('800 30px "Baloo 2"'),ses,yazi,piksel:[...p],kayit:(localStorage.getItem(KAYIT)||'').length,oncekiAcilis:once});
+                """
+                webView.callAsyncJavaScript(js, arguments: [:], in: nil, in: .page) { sonuc in
+                    switch sonuc {
+                    case .success(let v): print("DENEME", v); case .failure(let e): print("DENEME HATA", e)
+                    }
+                    fflush(stdout)
+                }
+            }
+        }
+        #endif
+
         // iOS belleği boşaltırsa oyun yeniden açılır, kayıt yerinde durur.
         func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { ac(webView) }
 

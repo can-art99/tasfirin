@@ -51,8 +51,16 @@ jobs:
           id=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k in sorted(d,reverse=True) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')))")
           xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b
           xcrun simctl install "$id" "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/TasFirin.app"
-          xcrun simctl launch "$id" "$BUNDLE_ID"
-          mkdir -p ekran; for i in 1 2 3; do sleep 12; xcrun simctl io "$id" screenshot "ekran/$i.png"; done
+          mkdir -p ekran
+          # İki kez açılır: ikincisi kaydın durduğunu gösterir
+          for i in 1 2; do
+            xcrun simctl launch --terminate-running-process --stdout="$RUNNER_TEMP/cikti$i.txt" "$id" "$BUNDLE_ID"
+            sleep 10; xcrun simctl io "$id" screenshot "ekran/$i-giris.png"
+            for _ in $(seq 1 12); do grep -q DENEME "$RUNNER_TEMP/cikti$i.txt" && break; sleep 5; done
+            xcrun simctl io "$id" screenshot "ekran/$i-oyun.png"
+            cat "$RUNNER_TEMP/cikti$i.txt"
+          done
+          grep -q '"ekran":"oyun"' "$RUNNER_TEMP/cikti2.txt"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
