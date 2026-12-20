@@ -1,6 +1,6 @@
 /* ============ DURUM ============ */
 const G=window.oyun={ekran:'yukleme',gor:'firin',gun:1,para:60,gonul:50,t:0,raf:[],aski:[],must:[],goz:[[],[],[]],tez:null,kurek:{x:KX,t:0,u:[],kilit:false},yakit:62,isi:62,par:[],yazi:[],dok:[],ozet:null,alet:null,sonraki:2,kayma:0,ders:0};
-Object.assign(G,{top:{},bas:{},gorev:null,an:null,ses:{efekt:1,muzik:1,titre:1},bildirim:[],panel:null,yigin:[],sakSure:0,sahip:{somun:1,jilet:1},yeniSor:[],hediye:[],hediyeBekle:0,veresiye:[],ozetKart:null,kavSalla:0});
+Object.assign(G,{top:{},bas:{},gorev:null,an:null,ses:{efekt:1,muzik:1,titre:1},bildirim:[],panel:null,yigin:[],sakSure:0,sahip:{somun:1,jilet:1},yeniSor:[],hediye:[],hediyeBekle:0,veresiye:[],borc:0,ozetKart:null,kavSalla:0});
 try{yukle(JSON.parse(localStorage.getItem(KAYIT)))}catch(e){}
 window.claude?.hot?.snapshot?.(kayit);window.claude?.hot?.ready?.(yukle);
 function gunBasla(){Object.assign(G,{ekran:'oyun',gor:'dukkan',t:0,raf:[],must:[],goz:[[],[],[]],tez:null,yakit:66,isi:62,par:[],yazi:[],dok:[],alet:null,sonraki:.6,ozet:{sat:0,aski:0,kayip:0,yanik:0,kazanc:0,gider:0,bahsis:0,az:0,fazla:0,yanlis:0,soru:0}});
@@ -52,7 +52,7 @@ function yerel(e){
  if(rot)[x,y]=[y,innerWidth-x];return{x:(x-ox)/S,y:(y-oy)/S}}
 const ic=(p,x,y,w,h)=>p.x>x&&p.x<x+w&&p.y>y&&p.y<y+h;
 const BT={gec:[1056,7,210,68],defter:[900,8,66,66],dur:[978,8,66,66],ana:[70,392,300,92]};
-const rafSira=()=>G.raf.length>4?5:4,rafX=i=>{const n=G.raf.length,s=rafSira();return RAF.x+RAF.w/2+(i%s-(Math.min(n,s)-1)/2)*(RAF.w-76)/(s-1)},sepetX=i=>292+i*80,sepetY=()=>500+SY+(DY-SY)*.45,askiY=()=>SY*.6,askiX=()=>ADA.sag?-28:0;
+const rafSira=()=>G.raf.length>4?5:4,rafX=i=>{const n=G.raf.length,s=rafSira();return RAF.x+RAF.w/2+(i%s-(Math.min(n,s)-1)/2)*(RAF.w-76)/(s-1)},sepetX=i=>272+i*85,sepetY=()=>500+SY+(DY-SY)*.45,askiY=()=>SY*.6,askiX=()=>ADA.sag?-28:0;
 // Ada sağdaysa askı panosu küçülüp pencereyle adanın arasına girer.
 function askiYerine(){g.translate(0,askiY());if(ADA.sag){g.translate(1046,96);g.scale(.79,.79);g.translate(-1070,-96)}}
 
@@ -150,7 +150,7 @@ cv.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;const p=y
  if(u&&p.x>SAG+14&&(d.ne==='sekil'||!d.bosta&&(d.ne==='tirnak'||d.ne==='alet'&&!d.kaptan)))tasimayaGec(u);
  if(d.ne==='belki'){const X=p.x-d.bx,Y=p.y-d.by;if(Math.hypot(X,Y)>14){if(Y<0&&-Y>Math.abs(X)*.7){d.ne='kurek';d.kx=G.kurek.x;d.kt=0}else{d.ne='mal';d.kay='kurek'}}}
  if(d.ne==='kurek'){const k=G.kurek;k.t=cl(d.kt+(d.by-p.y)/170);k.x=cl(d.kx+(p.x-d.bx),GX(0)-30,GX(2)+30);const a=Math.floor(k.t*9);if(a!==d.adim){if(d.adim!==undefined)Titre.cal('surme');d.adim=a}surus()}
- if(d.ne==='sekil'&&u){if(u.tip==='somun')u.p+=m/1150;else if(u.tip==='acma')u.p=u.p<BURMA?Math.min(BURMA,u.p+(Math.abs(dy)+Math.abs(dx)*.3)/950):u.p+m/800;else{const a=Math.atan2(p.y-TH.y,p.x-TH.x);let f=a-d.a;f=Math.atan2(Math.sin(f),Math.cos(f));if(Math.hypot(p.x-TH.x,p.y-TH.y)>25)u.p+=Math.min(.12,Math.abs(f)/(T*1.35));d.a=a}
+ if(d.ne==='sekil'&&u){if(u.tip==='somun')u.p+=m/1150;else if(u.tip==='pogaca')u.p+=(Math.max(0,dy)+Math.abs(dx)*.12)/270;else if(u.tip==='acma')u.p=u.p<BURMA?Math.min(BURMA,u.p+(Math.abs(dy)+Math.abs(dx)*.3)/950):u.p+m/800;else{const a=Math.atan2(p.y-TH.y,p.x-TH.x);let f=a-d.a;f=Math.atan2(Math.sin(f),Math.cos(f));if(Math.hypot(p.x-TH.x,p.y-TH.y)>25)u.p+=Math.min(.12,Math.abs(f)/(T*1.35));d.a=a}
   if(m>2)Ses.cal('hamur',.2);u.salla=cl((u.salla||0)+m/300);
   if(u.p>=1){u.p=1;d.ne=null;Ses.cal('tahta');toz(TH.x,TH.y+20,14,'#fff6e0')}}
  if(d.ne==='tirnak'&&u)parmakSur(u,p);
@@ -200,7 +200,7 @@ function malBirak(k,p,tik){const u=k.u;
  let m=tik?aday.filter(m=>k.kay==='aski'?m.fakir:m.s.includes(u.tip)&&!m.fakir).sort((a,b)=>miktarPuani(b.istek,u)-miktarPuani(a.istek,u))[0]:aday.find(m=>Math.abs(p.x-XM(m))<135&&p.y<440+SY);
  if(!m)return;if(k.kay==='aski'&&!m.fakir){m.soz='Yok, o ihtiyacı olana kalsın.';return}
  if(ver(m,u))al()}
-function cizikAt(x1,y1,x2,y2){const u=G.tez;if(halka(u)||u.ciz.length>=9)return;
+function cizikAt(x1,y1,x2,y2){const u=G.tez;if(!cizilir(u)||u.ciz.length>=9)return;
  let a=[(x1-TH.x)/TH.o,(y1-TH.y)/TH.o],b=[(x2-TH.x)/TH.o,(y2-TH.y)/TH.o];const N=40,iç=[],[A,B]=u.tip==='pide'?[46,30]:olcu(u).map((v,i)=>v*(i?.82:.88));
  for(let i=0;i<=N;i++){const x=lerp(a[0],b[0],i/N),y=lerp(a[1],b[1],i/N);if((x/A)**2+(y/B)**2<1)iç.push([x,y])}
  if(iç.length<2)return;a=iç[0];b=iç[iç.length-1];if(Math.hypot(a[0]-b[0],a[1]-b[1])<13)return;

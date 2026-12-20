@@ -147,7 +147,7 @@ function pide(u){
   oluklar(u,icYol,renk,kenar);
   g.lineWidth=olc>1?1.36:2;g.strokeStyle=mix(renk,kenar,.68);g.stroke(icYol);
   g.lineWidth=.85;g.strokeStyle='#fff9e3bb';g.stroke(elips(0,-1,46.6,31));
-  cizikler(u,kenar);yumurtaCiz(u,dis);
+  cizikler(u,kenar);if(u.yum?.length){yumurtaCiz(u,dis);kontur(dis)}
   tohumlar(u);g.restore();
 }
 // Tezgâh bir kez boyanır. Yalnızca seçim, ürün ve el hareketi her karede güncellenir.
@@ -180,22 +180,23 @@ function tezgahCiz(){
   // hamur kasaları
   KASALAR.imza=tezgahImza();
   for(const a of KASALAR){
-    const {x,y,w,h,tip}=a,X=x+w/2,Y0=y+43+(h-55)/2,o=Math.min((h-58)/100,(w-38)/112);
+    const {x,y,w,h,tip}=a,X=x+w/2,ic=h-44,Y0=y+35+ic/2,o=Math.min(ic/84,(w-38)/112);
     R(x+4,y+6,w,h,15,'#643e3530');
     boya(kutu(x,y,w,h,15),'#cf9a73',{d:6});
     for(const s of [-1,1])boya(kutu(X+s*(w/2-5)-3,y+h/2-16,6,32,3),'#9a6048',{g:0,w:1.5});
     if(!acikMi(tip)){kilitliKasa(x,y,w,h,kilitYazi(tip));continue}
     bez(x+10,y+10,w-20,h-20,9);
     // Her kasada tek örnek hamur durur.
-    if(tip==='somun')urun(HAMUR,X,Y0,o*1.16,.92);
+    if(tip==='somun')urun(HAMUR,X,Y0,o*1.05,.92);
     else if(tip==='simit'){
-      const l=w-42,k=Math.min(36,(h-58)*.48),n=Math.round((l-26)/21),a=(l-26)/n;
+      const l=Math.min(150,w-42),k=Math.min(32,ic*.56),n=Math.round((l-26)/21),a=(l-26)/n;
       R(X-l/2+2,Y0-k/2+5,l,k,k/2,'#4a1f352e');
       boya(kutu(X-l/2,Y0-k/2,l,k,k/2),'#faecd6',{d:5,k:'#ac7451',w:2.3});
       for(let q=0;q<n;q++)cizgi('M'+(X-l/2+13+a*(q+.5)-5)+','+(Y0+k*.26)+'q6,-3 9,'+(-k*.54),1.5,'#bc9071');
-    }else if(tip==='acma')urun({tip:'acma',p:.5,b:0,sus:[]},X,Y0,(w-46)/112,1);
+    }else if(tip==='acma')urun({tip:'acma',p:.5,b:0,sus:[]},X,Y0,Math.min((w-46)/112,ic/34),1);
+    else if(tip==='pogaca')urun({tip:'pogaca',p:1,b:0,sus:[]},X,Y0,o*1.15,1);
     else urun(HAMPIDE,X,Y0,o*.98,1);
-    etiket(AYAR.urun[tip].baslik,X,y+23);
+    etiket(AYAR.urun[tip].baslik,X,y+19);
   }
   // malzeme kapları
   for(const b of ALETLER){
@@ -271,7 +272,7 @@ function yumurtaTuval(u){
   });
   return t.c;
 }
-const PARLAK={acma:'M-29,-18q3,-6 8,-9M-9,-31q5,-2 9,-1',pide:'M-40,-19Q-24,-32 -2,-34.5M8,-34.5L15,-33.6',somun:'M-42,-11Q-30,-20 -10,-21.5M0,-21.6L8,-21.4',simit:'M-28,-18Q-20,-29 -6,-32.5'};
+const PARLAK={pogaca:'M-41,-16Q-28,-29 -5,-30.5M5,-30.6L12,-30',acma:'M-29,-18q3,-6 8,-9M-9,-31q5,-2 9,-1',pide:'M-40,-19Q-24,-32 -2,-34.5M8,-34.5L15,-33.6',somun:'M-42,-11Q-30,-20 -10,-21.5M0,-21.6L8,-21.4',simit:'M-28,-18Q-20,-29 -6,-32.5'};
 function yumurtaCiz(u,yol,kural='nonzero'){
   if(!u.yum?.length)return;
   const c=yumurtaTuval(u),b=cl((u.b-.35)/.5),A=g.globalAlpha;
@@ -306,16 +307,16 @@ function malzeme(){
 /* Tahtanın üstündeki yazı yalnızca öneridir; hiçbir adım zorunlu değil. */
 function yonerge(u){
   if(!u)return 'Soldan hamur al';
-  if(u.p<1)return u.tip==='somun'?'Parmağınla sağa sola yuvarla':u.tip==='acma'?(u.p<BURMA?'Ucundan tut, yukarı aşağı burarak çevir':'Uçları çekip birleştir'):'Parmağını daire çizerek gezdir';
+  if(u.p<1)return u.tip==='somun'?'Parmağınla sağa sola yuvarla':u.tip==='pogaca'?'Yukarıdan aşağı çek, peynirin üstüne katla':u.tip==='acma'?(u.p<BURMA?'Ucundan tut, yukarı aşağı burarak çevir':'Uçları çekip birleştir'):'Parmağını daire çizerek gezdir';
   if(u.bitti)return 'Hamuru tut, küreğe sürükle';
   const al=d?.ne==='alet'?d.alet:G.alet;
   if(al==='susam'||al==='corek')return 'Hamurun üstünde gezdir, serp';
   if(al==='yumurta')return 'Fırçayı hamurun üstünde gezdir';
-  if(al==='jilet')return halka(u)?'Buna çizik atılmaz':'Hamurun üstünden kaydır, çizik at';
+  if(al==='jilet')return !cizilir(u)?'Buna çizik atılmaz':'Hamurun üstünden kaydır, çizik at';
   if(u.tip==='pide'&&!u.iz.length)return 'Parmağını çapraz kaydır, tırnak at';
   if(u.tip==='somun'&&!u.ciz.length)return 'Jileti hamura sürükle, çizik at';
   if(u.tip==='simit'&&!u.sus.length&&acikMi('susam'))return 'Susamı hamura sürükle';
-  if(u.tip==='acma'&&!u.yum.length&&acikMi('yumurta'))return 'Fırçayla yumurta sür';
+  if((u.tip==='acma'||u.tip==='pogaca')&&!u.yum.length&&acikMi('yumurta'))return 'Fırçayla yumurta sür';
   return 'İşin bitince Bitti\'ye bas';
 }
 function islemPaneli(u){

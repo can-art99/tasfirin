@@ -47,7 +47,7 @@ function somun(u){const c=ramp(KS,u.b),k=ramp(KK,u.b),s=(u.salla||0)*.035*Math.s
  g.save();g.clip(y);g.fillStyle=tonlama(0,-28,0,56,['#fff9de9f','#fffbed08','#aa42212a']);g.fill(y);
  for(let i=0;i<15;i++)E(Math.sin(i*43)*42,Math.cos(i*39)*16,.5+i%3*.4,.6,'#fff1cf72');g.restore();
  cizikler(u,k);
- yumurtaCiz(u,y);if(u.sus?.length)tohumlar(u);
+ if(u.yum?.length){yumurtaCiz(u,y);kontur(y)}if(u.sus?.length)tohumlar(u);
  if(u.b<.6){g.globalAlpha*=1-u.b/.6;for(let i=0;i<8;i++)E(Math.sin(i*2.4+u.f)*lerp(24,42,u.p),Math.cos(i*3.1+u.f)*17,1.5,1,'#d9b995');}
  g.restore()}
 function simit(u){const c=ramp(SS,u.b),k=ramp(KK,u.b),R0=29.5,n=48,L=T*R0*lerp(.6,1,u.p),th=Math.max(.02,T*u.p),r=L/th,P=[];
@@ -56,7 +56,7 @@ function simit(u){const c=ramp(SS,u.b),k=ramp(KK,u.b),R0=29.5,n=48,L=T*R0*lerp(.
  const w=lerp(17,19.5,cl(u.b*1.3))*lerp(1.12,1,u.p),yol=(dy,cc,kal,al=1)=>{g.beginPath();P.forEach((q,i)=>i?g.lineTo(q[0],q[1]+dy):g.moveTo(q[0],q[1]+dy));if(u.p>=1)g.closePath();g.strokeStyle=cc;g.lineWidth=kal;const A=g.globalAlpha;g.globalAlpha=A*al;g.stroke();g.globalAlpha=A};
  g.lineCap=g.lineJoin='round';yol(0,INK,w+LW*2/olc);yol(0,mix(c,k,.42),w);yol(-1.7,c,w-3.6);yol(0,doku(k),w,.3);yol(-3.2,doku('#fffaf0'),w*.4,.5);
  g.strokeStyle=mix(INK,k,.35);g.lineWidth=1.5/olc;for(let i=1;i<n;i+=3){const q=P[i],z=P[i+1],a=Math.atan2(z[1]-q[1],z[0]-q[0])+.8;g.beginPath();g.moveTo(q[0]-Math.cos(a)*w*.4,q[1]-Math.sin(a)*w*.4);g.quadraticCurveTo(q[0]+2,q[1]-1.4,q[0]+Math.cos(a)*w*.36,q[1]+Math.sin(a)*w*.36);g.stroke()}
- const hk=new Path2D();hk.arc(0,0,39.4,0,T);hk.moveTo(19.6,0);hk.arc(0,0,19.6,0,T);if(u.p>=1)yumurtaCiz(u,hk,'evenodd');
+ const hk=new Path2D();hk.arc(0,0,R0+w/2,0,T);hk.moveTo(R0-w/2,0);hk.arc(0,0,R0-w/2,0,T);if(u.p>=1)yumurtaCiz(u,hk,'evenodd');
  tohumlar(u)}
 /* Açma: önce düz fitil burulur (p<BURMA), sonra uçları kıvrılıp birleşir. Boğumlar hamurla birlikte döner. */
 const BURMA=.55;
@@ -76,15 +76,33 @@ function acma(u){
   g.fillStyle=b1;g.fill(p);g.save();g.clip(p);g.fillStyle=c;g.fill(elips(x-1.1,y-1.9,kal,w*.9,q));
   g.globalAlpha*=.6;g.fillStyle=doku(mix(c,'#fff6dc',.6));g.fill(elips(x-1.4,y-2.8,kal*.72,w*.42,q));g.restore();
   g.strokeStyle=ci;g.lineWidth=1.5/olc;g.stroke(p)});g.globalAlpha=A}
- if(u.p>=1){const h=new Path2D();h.arc(0,0,41.5,0,T);h.moveTo(10,0);h.arc(0,0,10,0,T);yumurtaCiz(u,h,'evenodd')}
+ // Yumurta boğumların gerçek biçimine kırpılır, dışarı ve ortadaki deliğe taşmaz.
+ if(u.p>=1&&u.yum?.length){const h=new Path2D();h.arc(0,0,R0+en/2,0,T);h.closePath();h.moveTo(R0-en/2,0);h.arc(0,0,R0-en/2,T,0,true);h.closePath();uz.forEach(p=>h.addPath(p));yumurtaCiz(u,h)}
  tohumlar(u);
 }
-const CIZ={somun,simit,acma,pide:u=>pide(u)};
-function urun(u,x,y,o=1,b=1,gl=true){const e=olc;g.save();g.translate(x,y);g.scale(o,o*b);olc=o;if(gl){const A=g.globalAlpha;g.globalAlpha=A*.2;if(u.tip==='somun')E(3,8,lerp(40,57,u.p),lerp(36,25,u.p),'#4a1f35');else if(u.tip==='pide')E(3,7,55,37,'#4a1f35');else if(u.p>=1){g.beginPath();g.arc(3,6,u.tip==='acma'?25:29.5,0,T);g.strokeStyle='#4a1f35';g.lineWidth=u.tip==='acma'?30:20;g.stroke()}g.globalAlpha=A}
+/* Poğaça: peynirli hamur yukarıdan aşağı katlanır, yarım ay olur. Alt kenarı çatalla bastırılmış gibi kıvrımlı. */
+const HILAL=P2('M-51,-12C-51,-27 -27,-36 0,-36C27,-36 51,-27 51,-12C53,10 28,30 0,30C-28,30 -53,10 -51,-12Z');
+function pogaca(u){
+ const c=ramp(AS,u.b),k=ramp(KK,u.b),o={d:5,k,a:lerp(.2,.4,cl(u.b)),i:.55};
+ if(u.p<1){
+  const y0=lerp(0,-14,u.p),f=Math.cos(Math.PI*u.p),B=lerp(36,43,u.p),yay=s=>`C50,${y0+s*28} 28,${y0+s*B} 0,${y0+s*B}C-28,${y0+s*B} -50,${y0+s*28} -50,${y0}`;
+  const peynir=()=>{E(1,y0+17,27,13,'#d9b98a66');boya(P2(`M-27,${y0+15}C-24,${y0+3} -8,${y0+5} 0,${y0+2}C12,${y0+4} 26,${y0+6} 26,${y0+17}C22,${y0+28} -20,${y0+30} -27,${y0+15}Z`),'#fffdf4',{d:3,w:1.8});for(let i=0;i<9;i++)E(Math.sin(i*2.6)*19,y0+16+Math.cos(i*3.7)*7,2.2,1.6,i%3?'#efe3c4':'#8fb37c')};
+  if(f>0){boya(P2(`M50,${y0}${yay(1)}C-50,${y0-f*28} -28,${y0-f*B} 0,${y0-f*B}C28,${y0-f*B} 50,${y0-f*28} 50,${y0}Z`),c,o);cizgi(`M-44,${y0}Q0,${y0+3} 44,${y0}`,1.1,mix(c,k,.45));peynir()}
+  else{boya(P2(`M50,${y0}${yay(1)}Z`),c,o);peynir();boya(P2(`M50,${y0}${yay(-f)}Q0,${y0+44*f} 50,${y0}Z`),c,o)}
+  return;
+ }
+ boya(HILAL,c,o);
+ g.save();g.clip(HILAL);g.fillStyle=tonlama(0,-36,0,66,['#fff9de90','#fffbed08','#aa42212a']);g.fill(HILAL);
+ for(let i=0;i<=14;i++){const a=Math.PI*(.04+.92*i/14),C=Math.cos(a),Q=Math.sin(a);cizgi(`M${C*50},${-13+Q*43}L${C*42},${-13+Q*34.5}`,1.7,mix(c,k,.6))}
+ cizgi('M-41,-10C-36,9 -20,20 0,20C20,20 36,9 41,-10',1.2,mix(c,k,.4));g.restore();
+ yumurtaCiz(u,HILAL);kontur(HILAL);tohumlar(u);
+}
+const CIZ={somun,simit,acma,pogaca,pide:u=>pide(u)};
+function urun(u,x,y,o=1,b=1,gl=true){const e=olc;g.save();g.translate(x,y);g.scale(o,o*b);olc=o;if(gl){const A=g.globalAlpha;g.globalAlpha=A*.2;if(u.tip==='somun')E(3,8,lerp(40,57,u.p),lerp(36,25,u.p),'#4a1f35');else if(u.tip==='pide')E(3,7,55,37,'#4a1f35');else if(u.tip==='pogaca')E(3,lerp(7,u.p<1?13:5,u.p),lerp(48,51,u.p),lerp(37,u.p<1?25:32,u.p),'#4a1f35');else if(u.p>=1){g.beginPath();g.arc(3,6,u.tip==='acma'?25:29.5,0,T);g.strokeStyle='#4a1f35';g.lineWidth=u.tip==='acma'?30:20;g.stroke()}g.globalAlpha=A}
  CIZ[u.tip](u);g.restore();olc=e}
 // Örnek ürünlerdeki taneler: halkaya ya da pidenin içine, birbirine değmeden dağıtılır.
 function ornekTane(n,ic,renk){const l=[];for(let i=0;i<n*9&&l.length<n;i++){const x=sr()*84-42,y=sr()*84-42;if(ic(x,y)&&!l.some(z=>(z.x-x)**2+(z.y-y)**2<3.2))l.push({x,y,d:sr()*T,siyah:renk(i),c:TANE_RENK[sr()*4|0]})}return l}
-const ORN={pide:{tip:'pide',b:1,p:1,iz:ornekIzler(),sus:ornekTane(70,(x,y)=>(x/38)**2+(y/24)**2<1,i=>i%3>0)},somun:{tip:'somun',p:1,b:1.02,f:1,ciz:[[-30,12,-18,-13],[-5,14,7,-14],[20,12,32,-12]]},simit:{tip:'simit',p:1,b:1,kap:[],sus:ornekTane(210,(x,y)=>{const r=Math.hypot(x,y);return r>21.5&&r<38},()=>false)},acma:{tip:'acma',p:1,b:.98,yum:[],sus:ornekTane(34,(x,y)=>{const r=Math.hypot(x,y);return r>17&&r<35},()=>true)}};
+const ORN={pide:{tip:'pide',b:1,p:1,iz:ornekIzler(),sus:ornekTane(70,(x,y)=>(x/38)**2+(y/24)**2<1,i=>i%3>0)},somun:{tip:'somun',p:1,b:1.02,f:1,ciz:[[-30,12,-18,-13],[-5,14,7,-14],[20,12,32,-12]]},simit:{tip:'simit',p:1,b:1,kap:[],sus:ornekTane(210,(x,y)=>{const r=Math.hypot(x,y);return r>21.5&&r<38},()=>false)},acma:{tip:'acma',p:1,b:.98,yum:[],sus:ornekTane(34,(x,y)=>{const r=Math.hypot(x,y);return r>17&&r<35},()=>true)},pogaca:{tip:'pogaca',p:1,b:1,yum:[],sus:ornekTane(46,(x,y)=>(x/30)**2+((y+8)/17)**2<1,()=>true)}};
 const KY=P2('M-64,-90Q0,-97 65,-90Q75,-88 75,-74L73,56Q69,88 17,99L-17,99Q-69,88 -73,56L-75,-74Q-75,-88 -64,-90Z');
 function kurekCiz(k){const p=kurekP(k),o=p.o,b=p.b;g.save();g.translate(p.x,p.y);olc=o;
  g.globalAlpha=.2;R(-68*o+7,-86*o*b+12,140*o,176*o*b,30,'#1e2a3a');g.globalAlpha=1;
@@ -126,8 +144,8 @@ function kisiGovde(tip){if(kisiBuf[tip])return kisiBuf[tip];const k=KISI[tip],c=
  if(tip==='dede'){b('M-46,-176C-52,-232 52,-232 46,-176Z','#a3606a',{d:6});boya(kutu(-50,-190,100,20,9),'#b9747c',{d:4});for(let i=0;i<8;i++)cizgi(`M${-40+i*11.5},-186l0,12`,1.3,'#8a4a56');b('M-43,-150C-36,-134 -24,-128 -14,-130C-6,-134 6,-134 14,-130C24,-128 36,-134 43,-150C50,-104 30,-70 0,-66C-30,-70 -50,-104 -43,-150Z','#f4eee2',{d:6});cizgi('M-18,-92q2,9 8,14M18,-92q-2,9 -8,14M0,-96l0,14',1.3,'#b9ab9c')}
  if(tip==='cocuk'){b('M-49,-150C-64,-206 -40,-226 -18,-218C-10,-232 8,-230 12,-220C34,-230 62,-208 49,-152C44,-166 38,-172 32,-180C26,-170 18,-168 10,-180C4,-168 -8,-166 -14,-180C-20,-168 -32,-168 -36,-176C-42,-168 -46,-162 -49,-150Z','#8a5b43',{d:5,i:.25})}
  g=o;olc=oo;return kisiBuf[tip]=c}
-function kisi(m){const k=KISI[m.tip],cz=m.tip==='cocuk',x=XM(m)+(1-m.gir)*-160+(m.cik>.8?(m.cik-.8)*45:0),n=G.sn+m.f,y=443+SY+(cz?40:0)+Math.sin(n*1.7)*2+(m.cik>.45||m.gir<1?Math.abs(Math.sin(n*9))*-7:0);
- g.save();g.globalAlpha=cl(m.gir*2)*cl((1.3-m.cik)*3);g.translate(x,y);const o=cz?.86:.98;g.scale(o,o);g.drawImage(kisiGovde(m.tip),-130,-262,260,310);olc=1;
+function kisi(m){const k=KISI[m.tip],cz=m.tip==='cocuk',x=XM(m)+(1-m.gir)*-160+(m.cik>.8?(m.cik-.8)*45:0),n=G.sn+m.f,y=417+SY+(cz?36:0)+Math.sin(n*1.7)*2+(m.cik>.45||m.gir<1?Math.abs(Math.sin(n*9))*-7:0);
+ g.save();g.globalAlpha=cl(m.gir*2)*cl((1.3-m.cik)*3);g.translate(x,y);const o=cz?.78:.88;g.scale(o,o);g.drawImage(kisiGovde(m.tip),-130,-262,260,310);olc=1;
  const kp=(n%4.2)<.13,uz=m.kal/m.sab<.35&&m.ruh<1||m.ruh<0,eb=k.w*.4,ks={amca:'#8c857c',dede:'#d8d0c2',teyze:'#7a5244',cocuk:'#6f4534'}[m.tip]||'#4d2f2c';
  for(const s of[-1,1]){if(m.ruh>0||kp)cizgi(`M${s*eb-6},-148q6,-8 12,0`,2.9);else{E(s*eb,-151,3.9,5.2,INK);E(s*eb+1.3,-153,1.3,1.6,'#fff')}
   cizgi(`M${s*(eb+10)},${uz?-166:-165}Q${s*eb},${uz?-167:-172} ${s*(eb-8)},${uz?-160:-167}`,m.tip==='esnaf'||m.tip==='amca'||m.tip==='dede'?4.6:3.4,ks)}

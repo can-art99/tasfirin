@@ -2,13 +2,21 @@
 const BAL=[0,0,0,0];
 function gunuKapat(){
   const o=G.ozet;G.para+=o.bahsis;if(o.bahsis)say('kazanc',o.bahsis);
-  say('gun');if(!o.kayip&&o.sat>2)say('kusursuz');
+  faturaKes(o);say('gun');if(!o.kayip&&o.sat>2)say('kusursuz');
   G.gun++;G.ekran='ozet';G.ozetSn=G.sn;G.par=[];
   const h=hediyeKalem();G.ozetKart=h||alinabilir().sort((a,b)=>(KALEM[b].acilis===G.gun)-(KALEM[a].acilis===G.gun))[0]||null;
   G.ozetHediye=!!h;sakla();Ses.cal('para');
 }
+// Yedi günde bir su ve elektrik. Para yetmezse kalanı cezasız olarak sonraki haftaya geçer.
+const FT=AYAR.fatura,faturaTutar=()=>FT.su+FT.elektrik+G.borc;
+function faturaKes(o){
+  if(G.gun%FT.gun)return;
+  const t=faturaTutar(),n=Math.min(t,Math.floor(G.para));G.para-=n;G.borc=t-n;o.fatura=n;
+}
 // Günden tek bir öneri
 function gunIpucu(o){
+  if(o.fatura!==undefined)return G.borc?'Faturanın '+G.borc+' ₺ kadarı gelecek haftaya kaldı.':'Su ve elektrik ödendi. Sıradaki '+(G.gun-1+FT.gun)+'. gün.';
+  if(G.gun%FT.gun===0)return 'Yarın akşam su ve elektrik faturası var: '+faturaTutar()+' ₺';
   if(o.yanik)return 'Yanan oldu. Gösterge kırmızıya varmadan çıkar.';
   if(o.kayip)return 'Kaçan müşteri var. Biri pişerken sıradakini hazırla.';
   if(o.az>1)return 'Bazıları az pişti. Gösterge altın rengine gelsin.';
@@ -39,9 +47,10 @@ function ozet(){
     const x=M+(i-1)*188;g.save();g.translate(x-34,160);boya(elips(0,0,35,35),'#fbe3bd',{g:0,w:2.2});g.clip(elips(0,0,34,34));ikon(ad,0,0,.82);g.restore();
     Y(n+'',x+32,161,46,ad==='musteri'&&n?'#f6a48c':TB);Y(s,x,213,22,soluk,'center',600)}));
   const sat=(i,y,s,v,c,b=27)=>gel(i,()=>{Y(s,X+62,y,b,b>30?TB:soluk,'left',b>30?800:600);Y(v,X+w-62,y,b+2,c,'right');if(b>30)return;g.setLineDash([2,9]);cizgi(`M${X+250},${y+6}L${X+w-190},${y+6}`,2,'#7f9f99');g.setLineDash([])});
-  sat(3,250,'Kazanç','+'+o.kazanc+' ₺',TB);sat(4,286,'Bahşiş','+'+o.bahsis+' ₺','#b9ecd2');sat(5,322,'Gider','-'+gider+' ₺','#f6a48c');
-  gel(6,()=>cizgi(`M${X+54},${346}q130,4 260,0t258,1`,2.6,TB));
-  const kal=o.kazanc+o.bahsis-gider;sat(7,373,'Bugünden kalan',(kal<0?'-':'')+Math.abs(kal)+' ₺','#ffe08a',34);
+  const fv=o.fatura!==undefined,ad=fv?29:36,y3=fv?246:250;
+  sat(3,y3,'Kazanç','+'+o.kazanc+' ₺',TB);sat(4,y3+ad,'Bahşiş','+'+o.bahsis+' ₺','#b9ecd2');sat(5,y3+ad*2,'Gider','-'+gider+' ₺','#f6a48c');if(fv)sat(6,y3+ad*3,'Su, elektrik','-'+o.fatura+' ₺','#f6a48c');
+  gel(6,()=>cizgi(`M${X+54},${fv?353:346}q130,4 260,0t258,1`,2.6,TB));
+  const kal=o.kazanc+o.bahsis-gider-(o.fatura||0);sat(7,fv?378:373,'Bugünden kalan',(kal<0?'-':'')+Math.abs(kal)+' ₺','#ffe08a',34);
   gel(8,()=>sigdir(gunIpucu(o),M,411,22,w-80,soluk,'center',600));
   g.restore();
   BT.ana.splice(0,4,M-150,480+q,300,92);dugme('Yeni gün');

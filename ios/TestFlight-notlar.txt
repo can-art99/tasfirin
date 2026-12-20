@@ -1,18 +1,12 @@
 Yenilikler
-• Dokunuşlarda titreşim var: hamur açarken, susam ve çörekotu serperken, yumurta sürerken, keserken, kürekte ve odun atarken. Ayarlar'dan kapatılır.
-• Ürünlerin sırası değişti: önce ekmek, sonra susam, simit, çörekotu, pide ve açma.
-• Yeni ürünler günü gelince parayla açılıyor. Gün sonunda ya da Defter > Ürünler sayfasından alabilirsin.
-• Susam, çörekotu ve yumurta artık döktükçe azar azar para düşürüyor. Boşa dökmemeye bak.
-• Bahşiş kavanozu: hızlı ve güzel verince müşteri fazladan bırakıyor.
-• Askıdan ekmek alanlar bazen hediye getiriyor, dükkânda duruyor.
-• Arada bir müşteri indirim ya da veresiye istiyor: Evet veya Hayır.
-• Gün sonu ekranı yenilendi.
-• Dinamik ada artık hamurların üstüne gelmiyor: Simit ve Pide kasası yanına kaydı.
-• Hamur kasalarında tek örnek hamur var.
+• Poğaça geldi: 11. gün, 550 ₺. Hamuru yukarıdan aşağı çekip peynirin üstüne katla.
+• Solda artık 5 hamur kasası var.
+• Yumurta hamurun dışına taşmıyor.
+• Dükkânda tezgâh ve sepet genişledi, un çuvalları kalktı.
+• Kazanç dengelendi: susam, çörekotu ve yumurta ucuzladı, bir ürüne en çok 3 ₺ yazılıyor. Simit, pide ve açmanın fiyatı arttı.
+• Haftada bir su ve elektrik faturası geliyor, bir gün önceden haber veriliyor.
 
 Lütfen dene
-• Titreşimler güçlü mü, hafif mi? Hangisi rahatsız ediyor?
-• Telefonu ters çevirince de kasalar ve askı panosu rahat görünüyor mu?
-• Ürünlerin ücreti az mı, çok mu? Günde ne kadar kazanıyorsun?
-• Konuşmalar yeterince nadir mi?
-• Yeni sırayı görmek için Ayarlar'dan ilerlemeyi sıfırlayabilirsin.
+• Günde ne kadar kalıyor? Fatura ağır mı?
+• Poğaçayı katlamak kolay mı?
+• Titreşimler güçlü mü, hafif mi?

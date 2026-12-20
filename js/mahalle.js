@@ -2,7 +2,7 @@
 const KISI_AD={teyze:'Teyze',amca:'Amca',ogrenci:'Öğrenci',kurye:'Kurye',esnaf:'Esnaf',hemsire:'Hemşire'};
 
 /* ---- bahşiş: hızlı ve güzel iş kavanozu doldurur, gün sonunda kasaya eklenir ---- */
-const KAV=()=>[112,sepetY()+62];
+const KAV=()=>[104,sepetY()+62];
 function bahsisBirak(m){
   const hiz=m.kal/m.sab;if(m.fakir||m.veresiye||m.kalite<.8||hiz<.45)return;
   const n=Math.max(1,Math.round(m.ucret*(.08+.22*(hiz-.45)/.55)*(.6+G.gonul/100)));
@@ -43,8 +43,8 @@ function hediyeCiz(id,x,y,o=1){
   else if(id==='cezve'){yerGolge(0,2,26,6);cizgi('M18,-30L52,-44',10);cizgi('M18,-30L52,-44',5.6,'#8d5a40');boya(P2('M-19,-38C-13,-28 -24,-18 -24,-8Q-24,0 -14,0L14,0Q24,0 24,-8C24,-18 13,-28 19,-38Z'),'#d1764a',{d:5,w:2.2});boya(elips(0,-38,19,5.5),'#5b3527',{g:0,w:2});cizgi('M-17,-13q17,6 34,0',1.6,'#8f4a2c');E(-11,-22,3,7,'#ffffff70',.2)}
   g.restore();olc=e;
 }
-const HEDIYE_YER={boncuk:()=>[46,150+askiY()],foto:()=>[132,146+askiY()],resim:()=>[ADA.sol?130:88,236+askiY()],saksi:()=>[1078,sepetY()+50],degirmen:()=>[1160,sepetY()+54],cezve:()=>[1218,sepetY()+50]};
-function hediyeler(tezgah){for(const id of G.hediye){if((HEDIYE_YER[id]()[1]>400+SY)!==tezgah)continue;hediyeCiz(id,...HEDIYE_YER[id](),id==='boncuk'?.95:1)}}
+const HEDIYE_YER={boncuk:()=>[46,150+askiY()],foto:()=>[132,146+askiY()],resim:()=>[ADA.sol?132:88,240+askiY()],saksi:()=>[1084,sepetY()+50],degirmen:()=>[1160,sepetY()+54],cezve:()=>[1218,sepetY()+50]};
+function hediyeler(tezgah){for(const id of G.hediye){if((HEDIYE_YER[id]()[1]>390+SY)!==tezgah)continue;hediyeCiz(id,...HEDIYE_YER[id](),id==='boncuk'?.95:1)}}
 
 /* ---- nadir konuşmalar: günde en çok bir kez, her gün değil ---- */
 const SORU_OLASILIK=.05;

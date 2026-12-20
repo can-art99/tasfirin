@@ -13,8 +13,9 @@ Adımların sırası yok, hepsi sürükleyerek yapılır.
 - **Küreğe koymak:** İşin bitince tahtadaki **Bitti** düğmesine bas, sonra tahtanın neresinden tutarsan tut hamuru küreğe sürükle. **Düzenle** ile işlemeye dönersin. Çiğ hamur kürekten tahtaya geri alınabilir.
 - **Fırın:** Küreği yukarı sür; dolu kürek hamuru göze bırakır, boş kürek pişeni alır. Her göze bir ürün sığar. Gözün altındaki gösterge altın rengindeyken çıkar. Ateş düşünce odunluktan odun at.
 - **Müşteriler:** Aynı anda en çok iki müşteri olur, biri gidince yenisi gelir.
-- **Açılışlar:** Susam 2. gün hediye gelir. Simit 3. gün (150 ₺), çörekotu 5. gün (100 ₺), pide ve yumurta 6. gün (300 ₺), açma 8. gün (400 ₺) alınabilir olur. Gün sonunda ya da **Defter > Ürünler** sayfasından açılır. Günler ve ücretler `ayarlar.js` içindeki `acilis` ve `bedel` değerleridir.
-- **Malzeme ücreti:** Hamur alınca 4 ₺, odun atınca 3 ₺ düşer. Susam, çörekotu ve yumurta döktükçe ve sürdükçe azar azar düşer, Geri al parasını da geri verir. Ücretler `ayarlar.js` içindeki `gider` değerleridir.
+- **Açılışlar:** Susam 2. gün hediye gelir. Simit 3. gün (150 ₺), çörekotu 5. gün (100 ₺), pide ve yumurta 6. gün (300 ₺), açma 8. gün (400 ₺), poğaça 11. gün (550 ₺) alınabilir olur. Gün sonunda ya da **Defter > Ürünler** sayfasından açılır. Günler ve ücretler `ayarlar.js` içindeki `acilis` ve `bedel` değerleridir.
+- **Malzeme ücreti:** Hamur alınca 4 ₺, odun atınca 3 ₺ düşer. Susam, çörekotu ve yumurta döktükçe ve sürdükçe azar azar düşer, Geri al parasını da geri verir. Ücretler `ayarlar.js` içindeki `gider`, bir ürüne en çok yazılan tutar `enCok` değeridir.
+- **Fatura:** Hamur ücreti un ve mayadır. Su ve elektrik 7 günde bir gelir (35 + 55 ₺), gün sonu tahtasında görünür ve bir gün önceden haber verilir. Para yetmezse kalanı cezasız olarak sonraki haftaya geçer.
 - **Bahşiş:** Hızlı ve iyi pişmiş teslimat tezgâhtaki kavanozu doldurur, gün sonunda kasaya eklenir.
 - **Hediyeler:** Askıdan ekmek alanlar bazen bir hediye bırakır. Altı hediye dükkânda durur.
 - **Konuşmalar:** Arada bir müşteri indirim ya da veresiye ister, Evet veya Hayır denir. Veresiye ertesi sabah ödenir. Sıklığı `mahalle.js` içindeki `SORU_OLASILIK` değeridir.
@@ -62,7 +63,7 @@ Genişlik 1280 birimdir, yükseklik telefonun oranına göre 592 ile 790 arasın
 
 ## İleride
 
-- **Günün menüsü:** Ürün sayısı dördü geçince, sabah o gün satılacak dört ürünü seçmek. Soldaki dört kasa böylece yeter.
+- **Günün menüsü:** Altıncı ürün gelince, sabah o gün satılacak beş ürünü seçmek. Soldaki beş kasa böylece yeter.
 - **Mağaza:** Yükseltmeler için ayarların içinde bir bölüm.
 - **İkili fırın gözü:** Göze ve küreğe iki ürün sığması. `ayarlar.js` içindeki `gozYeri` değeri 2 yapılınca çalışır, şimdilik 1.
 
