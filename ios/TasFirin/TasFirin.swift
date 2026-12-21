@@ -83,6 +83,9 @@ struct OyunGorunumu: UIViewRepresentable {
         ayar.allowsInlineMediaPlayback = true
         ayar.mediaTypesRequiringUserActionForPlayback = []
         ayar.websiteDataStore = .default()
+        // Oyunun sesi dokunuş beklemeden açılabilsin.
+        ayar.mediaTypesRequiringUserActionForPlayback = []
+        ayar.allowsInlineMediaPlayback = true
         ayar.userContentController.add(context.coordinator.titresim, name: "titre")
         let web = WKWebView(frame: .zero, configuration: ayar)
         web.navigationDelegate = context.coordinator
@@ -164,8 +167,8 @@ struct OyunGorunumu: UIViewRepresentable {
                 const ses=await fetch('ses/README.md').then(r=>r.status).catch(e=>String(e));
                 const yazi=await fetch('font/baloo-2-latin-wght-normal.woff2').then(async r=>r.status+'/'+(await r.arrayBuffer()).byteLength).catch(e=>String(e));
                 const giris=G.ekran;dukkanAc(false);G.gor='firin';for(let i=0;i<90;i++)oyun.adim(1/30);ciz();
-                const p=g0.getImageData(cv.width/2,cv.height/2,1,1).data;Titre.el=performance.now()/1000;Titre.cal('kurek');sakla();
-                return JSON.stringify({giris,ekran:G.ekran,en:innerWidth,boy:innerHeight,rot,H,ada:ADA,centik:centik(),yan:window.adaYani,aski:askiX(),kasa:KASALAR.map(a=>Math.round(a.x)),pay:getComputedStyle(document.getElementById('guvenli')).padding,yaziTipi:document.fonts.check('800 30px "Baloo 2"'),ses,yazi,piksel:[...p],kayit:(localStorage.getItem(KAYIT)||'').length,oncekiAcilis:once});
+                const p=g0.getImageData(cv.width/2,cv.height/2,1,1).data;Ses.basla();await new Promise(r=>setTimeout(r,4000));const sesDurum={ac:Ses.ac?.state||'yok',yuklenen:Object.keys(Ses.buf).length,acik:Ses.acik};Titre.el=performance.now()/1000;Titre.cal('kurek');sakla();
+                return JSON.stringify({giris,ekran:G.ekran,en:innerWidth,boy:innerHeight,rot,H,ada:ADA,centik:centik(),yan:window.adaYani,aski:askiX(),kasa:KASALAR.map(a=>Math.round(a.x)),pay:getComputedStyle(document.getElementById('guvenli')).padding,yaziTipi:document.fonts.check('800 30px "Baloo 2"'),ses,sesDurum,yazi,piksel:[...p],kayit:(localStorage.getItem(KAYIT)||'').length,oncekiAcilis:once});
                 """
                 webView.callAsyncJavaScript(js, arguments: [:], in: nil, in: .page) { sonuc in
                     switch sonuc {

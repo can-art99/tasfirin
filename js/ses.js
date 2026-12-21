@@ -9,7 +9,9 @@ const Ses={ac:null,acik:true,buf:{},son:{},
  devam(){
   const a=this.ac;
   if(!a||a.state==='running')return;
-  try{a.resume()?.catch(()=>{})}catch(hata){this.devreDisi(hata)}
+  try{a.resume()?.catch(()=>{});
+   // iOS sesi ancak bir ses çalınınca açar: duyulmayan kısa bir ses çalınır.
+   const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(hata){this.devreDisi(hata)}
  },
  basla(){
   if(!this.acik)return;
@@ -65,3 +67,7 @@ const Ses={ac:null,acik:true,buf:{},son:{},
   try{this.m.gain.setTargetAtTime(.9*G.ses.efekt,t,.05);this.mz.gain.setTargetAtTime(AYAR.muzikSesi*G.ses.muzik,t,.05)}catch(hata){this.devreDisi(hata)}
  }
 };
+
+// iPhone ses kilidini parmak kalkınca açar, basınca değil. İkisinde de denenir.
+for(const o of['touchend','click','keydown'])addEventListener(o,()=>Ses.basla(),{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)Ses.devam()});
