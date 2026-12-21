@@ -2,7 +2,7 @@
 const BAL=[0,0,0,0];
 function gunuKapat(){
   const o=G.ozet;G.para+=o.bahsis;if(o.bahsis)say('kazanc',o.bahsis);
-  faturaKes(o);say('gun');if(!o.kayip&&o.sat>2)say('kusursuz');
+  olayKapat();faturaKes(o);say('gun');if(!o.kayip&&o.sat>2)say('kusursuz');
   G.gun++;G.ekran='ozet';G.ozetSn=G.sn;G.par=[];
   const h=hediyeKalem();G.ozetKart=h||alinabilir().sort((a,b)=>(KALEM[b].acilis===G.gun)-(KALEM[a].acilis===G.gun))[0]||null;
   G.ozetHediye=!!h;sakla();Ses.cal('gunsonu');
@@ -17,6 +17,7 @@ function faturaKes(o){
 function gunIpucu(o){
   if(o.fatura!==undefined)return G.borc?'Faturanın '+G.borc+' ₺ kadarı gelecek haftaya kaldı.':'Su ve elektrik ödendi. Sıradaki '+(G.gun-1+FT.gun)+'. gün.';
   if(G.gun%FT.gun===0)return 'Yarın akşam su ve elektrik faturası var: '+faturaTutar()+' ₺';
+  if(o.not)return o.not;
   if(o.yanik)return 'Yanan oldu. Gösterge kırmızıya varmadan çıkar.';
   if(o.kayip)return 'Kaçan müşteri var. Biri pişerken sıradakini hazırla.';
   if(o.az>1)return 'Bazıları az pişti. Gösterge altın rengine gelsin.';

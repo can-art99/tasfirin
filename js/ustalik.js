@@ -51,7 +51,7 @@ function siparisSec(askida){
   const yeni=G.yeniSor.shift();
   if(yeni)return AYAR.urun[yeni]?{s:[yeni],tanit:1}:{s:[pick(yeni==='corek'?acik.filter(t=>t==='pide'||t==='acma'||t==='pogaca').concat('somun'):['somun'])],istek:ISTEKLER[yeni==='corek'?0:2],tanit:1};
   if(G.gel===1)return {s:['somun'],tanit:1};
-  const tip=pick(acik),l=istekler(tip);
+  const tip=olayUrun(acik),l=istekler(tip);
   if(l.length&&Math.random()<(tip==='somun'?.3:.62))return {s:[tip],istek:pick(l)};
   const n=1+Number(Math.random()<.3+.06*Math.min(G.gun,6))+Number(Math.random()<.07*Math.min(G.gun-1,6));
   return {s:[tip,...Array.from({length:Math.min(n,3)-1},()=>pick(acik))]};

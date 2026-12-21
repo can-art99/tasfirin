@@ -1,15 +1,16 @@
 /* ---- sahneler ---- */
 function cam(){const[x,y,w,h]=CAM(),f=cl(G.t/AYAR.gunSuresi);g.save();g.beginPath();g.rect(x,y,w,h);g.clip();
  const a=ramp([[0,'#7f8fbd'],[.22,'#b9a9c9'],[.4,'#f8cdb0'],[.7,'#c4e4e4'],[1,'#cdeaea']],f),b=ramp([[0,'#b3b6d6'],[.22,'#f3c3b4'],[.4,'#fdeac6'],[.7,'#eef6e6'],[1,'#f4f7e6']],f);const q=g.createLinearGradient(0,y,0,y+h);q.addColorStop(0,a);q.addColorStop(1,b);g.fillStyle=q;g.fillRect(x,y,w,h);
- const kr=1-cl(f/.45),gc=c=>mix(c,'#7d82b0',kr*.5),sl='#93707c',T0=372+SY;
+ const kr=1-cl(f/.45),gc=c=>mix(c,'#7d82b0',kr*.5),sl='#93707c',T0=372+SY,kesik=havaTur()==='elektrik';
  g.fillStyle='#fffdf5';g.globalAlpha=.6;for(let i=0;i<3;i++){const X=x+((G.sn*4+i*310)%(w+200))-100,Y0=y+40+i*24;g.beginPath();g.ellipse(X,Y0,46,11,0,0,T);g.ellipse(X-14,Y0-9,22,12,0,0,T);g.ellipse(X+14,Y0-7,18,10,0,0,T);g.fill()}g.globalAlpha=1;
  const ev=(X,w2,h2,r,c=0)=>{const t=T0-h2;let p=kutu(X,t,w2,h2,0);g.fillStyle=gc(r);g.fill(p);kontur(p,1.7,sl);p=P2(`M${X-9},${t}L${X+w2*.2},${t-28}L${X+w2*.8},${t-28}L${X+w2+9},${t}Z`);g.fillStyle=gc('#e39a80');g.fill(p);kontur(p,1.7,sl);for(let i=0;i<6;i++)cizgi(`M${X+w2*(.14+i*.145)},${t-3}l${(i<3?1:-1)*3},-20`,.9,'#b9766c');
-  const n=Math.max(1,w2/52|0),b2=w2/n;for(let i=0;i<n;i++)for(let j=0;j<(h2-64)/62;j++){const wx=X+b2*i+b2/2-12,wy=t+18+j*62,yn=(i*3+j*5+X)%4<2&&f<.4;p=kutu(wx,wy,24,34,c?12:2);g.fillStyle=yn?'#ffe29a':gc('#cfe3e2');g.fill(p);kontur(p,1.4,sl);cizgi(`M${wx+12},${wy}l0,34M${wx},${wy+17}l24,0`,1,sl);cizgi(`M${wx-4},${wy+36}l32,0`,2,sl)}
+  const n=Math.max(1,w2/52|0),b2=w2/n;for(let i=0;i<n;i++)for(let j=0;j<(h2-64)/62;j++){const wx=X+b2*i+b2/2-12,wy=t+18+j*62,yn=(i*3+j*5+X)%4<2&&f<.4&&!kesik;p=kutu(wx,wy,24,34,c?12:2);g.fillStyle=yn?'#ffe29a':gc(kesik?'#8f97ad':'#cfe3e2');g.fill(p);kontur(p,1.4,sl);cizgi(`M${wx+12},${wy}l0,34M${wx},${wy+17}l24,0`,1,sl);cizgi(`M${wx-4},${wy+36}l32,0`,2,sl)}
   const ay=T0-44;p=P2(`M${X+8},${ay}L${X+w2-8},${ay}L${X+w2-2},${ay+16}L${X+2},${ay+16}Z`);g.fillStyle=gc(c?'#8fc0bb':'#f0bd6a');g.fill(p);g.save();g.clip(p);g.fillStyle='rgba(255,250,240,.75)';for(let i=0;i<w2/18;i+=2)g.fillRect(X+i*18,ay,9,16);g.restore();kontur(p,1.4,sl);p=kutu(X+w2*.36,ay+18,w2*.28,28,0);g.fillStyle=gc('#b98a78');g.fill(p);kontur(p,1.4,sl)};
  ev(150,60,140,'#cfdcc0');ev(216,118,170,'#f6dcc0',1);ev(340,150,236,'#f2bfa6');ev(500,112,150,'#f8ebc8',1);ev(620,160,214,'#cfdcc0');ev(788,118,246,'#f5cdb8',1);ev(914,124,180,'#f3e2c6');
  R(x,T0,w,40,0,gc('#e6d9c8'));cizgi(`M${x},${T0}L${x+w},${T0}`,1.7,sl);
  for(let i=0;i<3;i++){const X=x+((G.sn*(14+i*5)+i*330)%(w+80))-40,Y0=y+60+SY*.3+i*16,k=Math.sin(G.sn*5+i)*5;cizgi(`M${X-12},${Y0-k}Q${X-5},${Y0-5} ${X},${Y0}Q${X+5},${Y0-5} ${X+12},${Y0-k}`,2,'#7a6a78')}
- g.fillStyle='rgba(255,250,247,.32)';g.fillRect(x,y,w,h);g.globalAlpha=.22;g.fillStyle='#fff';for(const[q,e]of[[110,70],[210,24],[640,90]])g.fill(P2(`M${x+q},${y}L${x+q+e},${y}L${x+q+e-130},${y+h}L${x+q-130},${y+h}Z`));g.globalAlpha=1;g.restore();
+ if(havaTur()==='yagmur')yagmurCiz(x,y,w,h);
+ g.fillStyle='rgba(255,250,247,.32)';if(havaTur()!=='yagmur')g.fillRect(x,y,w,h);g.globalAlpha=.22;g.fillStyle='#fff';for(const[q,e]of[[110,70],[210,24],[640,90]])g.fill(P2(`M${x+q},${y}L${x+q+e},${y}L${x+q+e-130},${y+h}L${x+q-130},${y+h}Z`));g.globalAlpha=1;g.restore();
  kontur(kutu(x,y,w,h,0),2);for(const i of[1,2])boya(kutu(x+w*i/3-7,y-1,14,h+2,0),'#d29a6c',{d:4})}
 function poset(x,y){cizgi(`M${x-12},${y+22}Q${x},${y-24} ${x+12},${y+22}`,2.4,'#9a6048');urun(ORN.somun,x,y+15,.33,1,false);boya(P2(`M${x-20},${y+20}L${x-22},${y+62}Q${x},${y+68} ${x+22},${y+62}L${x+20},${y+20}L${x+12},${y+24}L${x+4},${y+20}L${x-4},${y+24}L${x-12},${y+20}Z`),'#f8e6c2',{d:4,w:2})}
 function sahneDukkan(){serBg('dukkan');cam();hediyeler(false);G.must.forEach(kisi);serBg('tezgah');bahsisKavanozu(...KAV(),G.ozet.bahsis);hediyeler(true);const A=askiY(),B=sepetY();
@@ -18,7 +19,8 @@ function sahneDukkan(){serBg('dukkan');cam();hediyeler(false);G.must.forEach(kis
  for(const p of G.par)if(p.tur==='bozuk'&&p.t>0)boya(elips(p.x,p.y,10,10),'#f9d36b',{g:0,w:2});
  G.raf.forEach((u,i)=>{if(!(d&&d.u===u))urun(u,sepetX(i),B,{somun:.74,pide:.74,simit:.96,acma:.96,pogaca:.78}[u.tip])});
  if(!G.raf.length)Y('Sepet boş. Fırına geçip siparişi hazırla.',610,B+3,26,'#9a6048','center',600);
- else if(G.gun===1&&G.ozet.sat<2)ipucu('Ürünü müşteriye sürükle veya dokun.',610,B+68)}
+ else if(G.gun===1&&G.ozet.sat<2)ipucu('Ürünü müşteriye sürükle veya dokun.',610,B+68);
+ martiCiz()}
 function ates(){const h=cl(G.isi/95,.1,1.1),n=G.sn;g.save();agiz();
  g.globalAlpha=h*.85;const q=g.createRadialGradient(830,290,10,850,290,400);q.addColorStop(0,'rgba(255,190,110,.75)');q.addColorStop(.45,'rgba(246,140,90,.32)');q.addColorStop(1,'rgba(246,140,90,0)');g.fillStyle=q;g.fillRect(770,90,500,270);g.globalAlpha=1;
  for(const[o,c]of[[1,'#ee7f52'],[.66,'#f9b04f'],[.36,'#ffe59a']]){const p=new Path2D();p.moveTo(800,312);for(let i=0;i<4;i++){const x=808+i*19,s=(64+22*Math.sin(n*5.3+i*2)+9*Math.sin(n*11+i))*h*o*(i===1||i===2?1.3:.85),e=Math.sin(n*4+i*1.7)*8*o;p.bezierCurveTo(x-10,312-s*.4,x-4+e,312-s*.7,x+e+2,312-s);p.bezierCurveTo(x+e+4,312-s*.62,x+12,312-s*.5,x+14,312-s*.22*(i<3?1:0))}p.quadraticCurveTo(840,322,800,312);p.closePath();g.fillStyle=c;g.fill(p);if(o===1)kontur(p,2,'#a8453f');else kontur(p,1,'#e8904a')}
@@ -78,7 +80,7 @@ function ust(){const dk=360+cl(G.t/AYAR.gunSuresi)*360|0,o=39;
  boya(elips(306,o,15,15),'#f9d36b',{d:3,w:2.2});Y('₺',306,o,18,'#9a5a30');sigdir(G.para<1000?tl(G.para):Math.floor(G.para)+'',366,o,28,72,G.harcaSn?'#c9584a':INK,'center');
  const pi=G.goz.flat(),mx=Math.max(0,...pi.map(u=>u.b));
  if(G.gor==='firin')biletler();
- else{const t=G.t>AYAR.gunSuresi?'Son müşteriler':G.gun+'. gün';Y(t,438,o,30,'#fff6e4','left');
+ else{sigdir(gunYazi(),438,o,30,mx>=.9?228:440,'#fff6e4','left');
   if(mx>=.9){const s=1+.05*Math.sin(G.sn*7);g.save();g.translate(776,o);g.scale(s,s);kagit(-100,-22,200,44,14,mx>1.32?'#d9604e':'#ffe08a');Y(mx>1.32?'Yanıyor!':'Pişti, çıkar',0,0,27,mx>1.32?'#fff':INK);g.restore()}}
  ustDugmeler(900,false);
  const[x,y,w,h]=BT.gec;dugmeCiz(x,y+2,w,h-9);Y(G.gor==='firin'?'Dükkân':'Fırın',x+w/2+18,y+32,31,'#fffaf0');

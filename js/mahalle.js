@@ -7,7 +7,7 @@ function bahsisBirak(m){
   const hiz=m.kal/m.sab;
   if(m.esnaf&&!m.veresiye&&m.kalite>=.6){const n=Math.max(3,Math.round(m.ucret*.2));G.ozet.bahsis+=n;yaz('+'+n+' ₺ bahşiş',XM(m)+40,300+SY,'#c9f0dc');for(let i=0;i<3;i++)G.par.push({tur:'bozuk',x0:XM(m),y0:330+SY,x:XM(m),y:330+SY,t:-i*.16,o:1});return}
   if(m.fakir||m.veresiye||m.kalite<.8||hiz<.45)return;
-  const n=Math.max(1,Math.round(m.ucret*(.08+.22*(hiz-.45)/.55)*(.6+G.gonul/100)));
+  const n=Math.max(1,Math.round(m.ucret*(.08+.22*(hiz-.45)/.55)*(.6+G.gonul/100)*havaBahsis()));
   G.ozet.bahsis+=n;yaz('+'+n+' ₺ bahşiş',XM(m)+40,300+SY,'#c9f0dc');
   for(let i=0;i<Math.min(4,n);i++)G.par.push({tur:'bozuk',x0:XM(m),y0:330+SY,x:XM(m),y:330+SY,t:-i*.16,o:1});
 }

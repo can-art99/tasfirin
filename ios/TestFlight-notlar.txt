@@ -1,20 +1,12 @@
 Yenilikler
-• Yeni fırça ve kürek sesleri: kürek kayarken ve göze bırakırken ayrı sesler var.
-• Sesler geldi: müzik, fırın ateşi, sokak, dükkân zili, hamur, para ve diğerleri. Hepsi Erol Can'ın üretimi.
-• Susam ve çörekotu titreşimi geri geldi, daha yumuşak.
-• Giriş ekranı yenilendi: tabela yazısı küçüldü, cephe ayrıntıları ve uzak silüet eklendi, ekmek sepeti üst kattan sarkıyor.
-• Hikâye: Taş Fırın babadan kalan fırın. Yeni oyunda kısa bir açılış var, bakkal Hüsnü Abi seni karşılayıp oyunu anlatıyor. İlk günler çarşı esnafı destek için geliyor.
-• Ayarlar'da "Hikâyeyi izle" düğmesi var, ilerlemen silinmez.
-• Poğaça geldi: 11. gün, 550 ₺. Hamuru yukarıdan aşağı çekip peynirin üstüne katla.
-• Solda artık 5 hamur kasası var.
-• Yumurta hamurun dışına taşmıyor.
-• Dükkânda tezgâh ve sepet genişledi, un çuvalları kalktı.
-• Kazanç dengelendi: susam, çörekotu ve yumurta ucuzladı, bir ürüne en çok 3 ₺ yazılıyor. Simit, pide ve açmanın fiyatı arttı.
-• Haftada bir su ve elektrik faturası geliyor, bir gün önceden haber veriliyor.
-• Serpme ve fırça titreşimleri yumuşadı ve seyrekleşti.
-• 4 yeni müşteri: balıkçı, öğretmen, müzisyen ve nine. Yüzlerinden sevindiklerini, sabırsızlandıklarını ve kızdıklarını anlarsın.
+• Artık her gün aynı geçmiyor. 4. günden sonra bazı günler bir olay oluyor:
+  – Yağmurlu gün: müşteri az, bahşiş bol
+  – Elektrik kesintisi: bir tek odun fırını yanıyor, müşteri çok, odun çabuk bitiyor
+  – Cuma: pide isteyen artıyor
+  – Muhtar: küçük bir hedef veriyor, tutturursan ödül var
+  – Yemek yazarı: siparişini nasıl yaptığın ertesi günü etkiliyor
+  – Martı: sepetteki simide göz dikiyor
 
 Lütfen dene
-• Günde ne kadar kalıyor? Fatura ağır mı?
-• Poğaçayı katlamak kolay mı?
-• Susam ve çörekotu titreşimi şimdi rahat mı?
+• Olaylar sık mı, seyrek mi geliyor?
+• Muhtarın hedefi zor mu?
