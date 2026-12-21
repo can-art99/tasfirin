@@ -14,6 +14,7 @@ Adımların sırası yok, hepsi sürükleyerek yapılır.
 - **Fırın:** Küreği yukarı sür; dolu kürek hamuru göze bırakır, boş kürek pişeni alır. Her göze bir ürün sığar. Gözün altındaki gösterge altın rengindeyken çıkar. Ateş düşünce odunluktan odun at.
 - **Müşteriler:** Aynı anda en çok iki müşteri olur, biri gidince yenisi gelir.
 - **Hikâye:** İlk oyunda babadan kalan fırının dört karelik açılışı gelir, sonra bakkal Hüsnü Abi karşılar ve oyunu anlatır. İlk üç gün müşterilerin çoğu çarşı esnafıdır (bakkal, kasap, manav), bahşiş bırakırlar. Ayarlar'da "Hikâyeyi izle" var. Bütün isim ve metinler `hikaye.js` içindeki `METIN`'de, başka dile çevirmek için yalnız orası değişir.
+- **Kıraathane:** 2. günden sonra iki günde bir, dükkân açılmadan önce kısa bir sohbet geçer. Bazen günün olayını fısıldar ya da dünkü işi konuşur. Konuşmalar `sohbet.js` içindeki `SOHBET` listesinde. Denemek için `?oyna=1&olay=sohbet`.
 - **Günün olayları:** 4. günden sonra bazı günler yağmur, elektrik kesintisi ya da Cuma olur. Muhtar küçük bir hedef verir, yemek yazarının yazısı ertesi günü etkiler, martı sepetten simit kapabilir. Metinler `olay.js` içindeki `METIN_OLAY`'da. Denemek için adrese `?oyna=1&olay=yagmur,muhtar,marti` eklenir.
 - **Açılışlar:** Susam 2. gün hediye gelir. Simit 3. gün (150 ₺), çörekotu 5. gün (100 ₺), pide ve yumurta 6. gün (300 ₺), açma 8. gün (400 ₺), poğaça 11. gün (550 ₺) alınabilir olur. Gün sonunda ya da **Defter > Ürünler** sayfasından açılır. Günler ve ücretler `ayarlar.js` içindeki `acilis` ve `bedel` değerleridir.
 - **Malzeme ücreti:** Hamur alınca 4 ₺, odun atınca 3 ₺ düşer. Susam, çörekotu ve yumurta döktükçe ve sürdükçe azar azar düşer, Geri al parasını da geri verir. Ücretler `ayarlar.js` içindeki `gider`, bir ürüne en çok yazılan tutar `enCok` değeridir.
@@ -42,6 +43,7 @@ Adımların sırası yok, hepsi sürükleyerek yapılır.
 | `sahneler.js` | Ekranlar, göstergeler, ipuçları |
 | `mahalle.js` | Bahşiş kavanozu, hediyeler, konuşmalar ve veresiye |
 | `hikaye.js` | Açılış hikâyesi, bakkalın karşılaması, esnaf müşteriler |
+| `sohbet.js` | Kıraathane sohbetleri |
 | `olay.js` | Günün olayları: hava, konuklar, martı |
 | `gunsonu.js` | Gün sonu kara tahtası |
 | `giris.js` | Yükleme ekranı ve dükkânın sokaktan görünüşü |

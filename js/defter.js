@@ -142,6 +142,6 @@ function ilerlemeSayfa(){
 
 /* ---- üstten inen bildirim ---- */
 function bildirimCiz(){
- const b=G.bildirim[0];if(!b||G.ekran==='yukleme')return;
+ const b=G.bildirim[0];if(!b||G.ekran==='yukleme'||G.ekran==='sohbet')return;
  const a=cl((3.4-b.o)*4)*cl(b.o*4);g.font='800 28px "Baloo 2",sans-serif';const w=Math.max(250,g.measureText(b.alt).width+122),duk=G.ekran==='oyun'&&G.gor==='dukkan',x=G.ekran==='ozet'?14:(duk?658:640)-w/2,y=lerp(-90,G.ekran==='ozet'?12:duk?2:86,a*(2-a));
  kagit(x,y,w,74,18,'#fff3cf');ikon(b.ikon,x+44,y+36,.86);Y(b.ust,x+82,y+23,20,'#9a6048','left',600);Y(b.alt,x+82,y+50,28,INK,'left')}

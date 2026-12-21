@@ -40,7 +40,7 @@ function olayKur(){
 function olayKapat(){
  const o=G.ozet;
  if(o.hedef&&(o.servis||0)<o.hedef)o.not=METIN_OLAY.not.yarim.replace('%s',o.servis||0).replace('%n',o.hedef);
- G.dun={hava:o.hava||'',konuk:o.konukGeldi?o.konuk:'',servis:o.servis||0};
+ G.dun={hava:o.hava||'',konuk:o.konukGeldi?o.konuk:'',servis:o.servis||0,sat:o.sat,yanik:o.yanik,kayip:o.kayip,aski:o.aski};
 }
 
 /* ---- konuklar: Hüsnü Abi gibi konuşarak gelir ---- */

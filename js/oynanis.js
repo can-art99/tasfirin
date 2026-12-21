@@ -1,6 +1,6 @@
 /* ============ DURUM ============ */
 const G=window.oyun={ekran:'yukleme',gor:'firin',gun:1,para:60,gonul:50,t:0,raf:[],aski:[],must:[],goz:[[],[],[]],tez:null,kurek:{x:KX,t:0,u:[],kilit:false},yakit:62,isi:62,par:[],yazi:[],dok:[],ozet:null,alet:null,sonraki:2,kayma:0,ders:0};
-Object.assign(G,{top:{},bas:{},gorev:null,an:null,ses:{efekt:1,muzik:1,titre:1},bildirim:[],panel:null,yigin:[],sakSure:0,sahip:{somun:1,jilet:1},yeniSor:[],hediye:[],hediyeBekle:0,veresiye:[],borc:0,hikaye:0,bakkal:0,tanis:[],yarin:'',dun:{},marti:null,ozetKart:null,kavSalla:0});
+Object.assign(G,{top:{},bas:{},gorev:null,an:null,ses:{efekt:1,muzik:1,titre:1},bildirim:[],panel:null,yigin:[],sakSure:0,sahip:{somun:1,jilet:1},yeniSor:[],hediye:[],hediyeBekle:0,veresiye:[],borc:0,hikaye:0,bakkal:0,tanis:[],yarin:'',dun:{},marti:null,sohbet:[],sb:null,ozetKart:null,kavSalla:0});
 try{yukle(JSON.parse(localStorage.getItem(KAYIT)))}catch(e){}
 window.claude?.hot?.snapshot?.(kayit);window.claude?.hot?.ready?.(yukle);
 function gunBasla(){Object.assign(G,{ekran:'oyun',gor:'dukkan',t:0,raf:[],must:[],goz:[[],[],[]],tez:null,yakit:66,isi:62,par:[],yazi:[],dok:[],alet:null,sonraki:.6,ozet:{sat:0,aski:0,kayip:0,yanik:0,kazanc:0,gider:0,bahsis:0,az:0,fazla:0,yanlis:0,soru:0},marti:null});
@@ -89,7 +89,9 @@ function dukkanAc(sesli=true){
  // İlk oyunda dükkân açılmadan önce hikâye gösterilir.
  if(G.ekran==='giris'&&!G.hikaye&&!G.an){if(sesli){Ses.basla();Ses.cal('tikla')}hikayeBasla('yeni');return}
  d=null;
+ const yeniGun=!G.an;
  gunBasla();
+ if(yeniGun&&sohbetGunu())sohbetBasla();
  dugmeYerlestir();
  // Tarayıcı ses izni istemeden önce ilk oyun karesini hazırla.
  ciz();
@@ -106,6 +108,7 @@ cv.addEventListener('pointerdown',e=>{
  Ses.basla(); // ilk dokunuşta müzik ve sokak sesi başlar
  if(G.panel){panelBas(p,e);return}
  if(G.ekran==='hikaye'){hikayeDokun(p);return}
+ if(G.ekran==='sohbet'){sohbetDokun(p);return}
  if(G.ekran!=='yukleme')for(const b of ['defter','dur'])if(ic(p,...BT[b])){Ses.basla();Ses.cal('tikla');panelAc(b==='defter'?'defter':G.ekran==='oyun'?'durdur':'ayar');return}
  if(G.ekran==='ozet'&&G.ozetKart&&!acikMi(G.ozetKart)&&ic(p,...BAL)){Ses.basla();kalemAl(G.ozetKart);return}
  if(G.ekran!=='oyun'){if(menude()&&ic(p,...BT.ana))dukkanAc();return}
@@ -223,7 +226,7 @@ function toz(x,y,n,r){for(let i=0;i<(az?3:n);i++)G.par.push({tur:'toz',x:x+rnd(-
 /* ============ GÜNCELLE ============ */
 function guncel(dt){
  Ses.sokakSesi(G.ekran==='giris'||G.ekran==='hikaye'&&G.hk?.i!==1?1:0);
- G.bildirim=G.bildirim.filter((b,i)=>i>0||(b.o-=dt)>0);
+ if(G.ekran!=='sohbet')G.bildirim=G.bildirim.filter((b,i)=>i>0||(b.o-=dt)>0);
  if(G.panel){Ses.atesSesi(0);return}
  G.kayma=Math.max(0,G.kayma-dt*5);G.harcaSn=Math.max(0,(G.harcaSn||0)-dt);
  G.yazi=G.yazi.filter(y=>(y.o-=dt)>0);

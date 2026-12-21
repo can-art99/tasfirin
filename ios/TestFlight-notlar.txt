@@ -1,4 +1,5 @@
 Yenilikler
+• Kıraathane: iki günde bir, dükkân açılmadan önce mahallenin derin ekmek sohbetleri. Bazen o gün ne olacağını da ağızlarından kaçırıyorlar.
 • Artık her gün aynı geçmiyor. 4. günden sonra bazı günler bir olay oluyor:
   – Yağmurlu gün: müşteri az, bahşiş bol
   – Elektrik kesintisi: bir tek odun fırını yanıyor, müşteri çok, odun çabuk bitiyor
@@ -8,5 +9,6 @@ Yenilikler
   – Martı: sepetteki simide göz dikiyor
 
 Lütfen dene
+• Sohbetler güldürüyor mu? İki günde bir sık mı geliyor?
 • Olaylar sık mı, seyrek mi geliyor?
 • Muhtarın hedefi zor mu?
