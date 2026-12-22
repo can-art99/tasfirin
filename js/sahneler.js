@@ -28,6 +28,21 @@ function urunSepeti(u,x,y,o,golge=true){
  g.save();g.clip(p);for(let j=0;j<4;j++)for(let i=0;i<11;i++)cizgi(`M${-68+i*13+(j%2)*6.5},${10+j*12+Math.sin((i+.5)/11*Math.PI)*17}q6.5,5 11,0`,1.5,'#a86f48');g.restore();
  cizgi('M-66,2Q0,44 66,2',8.5);cizgi('M-66,2Q0,44 66,2',4.6,'#e9bd8c');g.restore();olc=e;
 }
+// Sepetin etiketi ürünün üstündekini müşterinin söylediği gibi yazar: Az susamlı, Bol çörekotlu, Sade...
+// Ölçü miktarPuani ile aynıdır. Azı da bolu da kabul edilecek kadarı yalnız "Susamlı" yazar.
+const ETIKET=new WeakMap();
+function sepetYazi(u){
+ let l=ETIKET.get(u);if(l)return l;l=[];
+ for(const[t,ad]of[['susam','susamlı'],['corek','çörekotlu']]){const n=u.adet?.[t]||0;if(n<1.5)continue;const k=gecis(u,n);l.push(k<.82?'Az '+ad:k>1.9?'Bol '+ad:ad[0].toLocaleUpperCase('tr')+ad.slice(1))}
+ const y=yumurtaOrani(u);if(y>.02)l.push(y<.37?'Az yumurtalı':'Bol yumurtalı');
+ if(!l.length&&u.tip!=='somun'&&acikMi('susam'))l.push('Sade');
+ ETIKET.set(u,l);return l;
+}
+function sepetEtiket(u,w,o){
+ const l=sepetYazi(u);if(!l.length)return;const p=o>.8?17.5:15.5,h=l.length*(p+1)+7,y=Math.min(41*o,58*o-h/2+6);
+ g.font=`700 ${p}px "Baloo 2",sans-serif`;const e=Math.min(w-4,Math.max(...l.map(s=>g.measureText(s).width))+18);
+ boya(kutu(-e/2,y-h/2,e,h,7),'#fffaf0',{g:0,w:1.8});l.forEach((s,i)=>sigdir(s,0,y+(i-(l.length-1)/2)*(p+1)+1,p,e-9,INK,'center'));
+}
 function sepetler(){
  const B=sepetY(),n=G.sn;
  G.raf.forEach((u,i)=>{
@@ -39,7 +54,7 @@ function sepetler(){
   const t=az?1:cl((n-q.t0)/.26);if(!t&&n<q.t0)return;
   if(t>=1&&!q.indi){q.indi=1;if(!az)Ses.cal('tahta',.08)}
   const s=t<1?0:Math.max(0,1-(n-q.t0-.26)/.16)*(az?0:1);
-  g.save();g.translate(q.x,B+52);g.scale(1+s*.05,1-s*.07);urunSepeti(u,0,-52*w/136-(1-t*t)*150,w/136,t>=1);g.restore();
+  g.save();g.translate(q.x,B+52);g.scale(1+s*.05,1-s*.07);g.translate(0,-52*w/136-(1-t*t)*150);urunSepeti(u,0,0,w/136,t>=1);sepetEtiket(u,w,w/136);g.restore();
  });
 }
 // Verilen sepet müşteriye doğru gider.
