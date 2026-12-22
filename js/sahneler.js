@@ -134,4 +134,4 @@ function seritDugme(){
 function defterIkon(){boya(kutu(-17,-18,34,37,5),'#e98568',{d:3,w:2.2});R(-11,-12,22,11,2,'#fff6e4');kontur(kutu(-11,-12,22,11,2),1.5);cizgi('M-17,9L17,9',1.6);cizgi('M-21,-9l8,0M-21,2l8,0M-21,13l8,0',2.6)}
 function disliIkon(o=1){const p=new Path2D(),n=8;for(let i=0;i<n*4;i++){const a=(i-.5)/(n*4)*T,r=(i%4<2?17:12.5)*o,f=i?'lineTo':'moveTo';p[f](Math.cos(a)*r,Math.sin(a)*r)}p.closePath();boya(p,'#8fc0bb',{g:0,w:2.1});boya(elips(0,0,5.4*o,5.4*o),'#fffaf0',{g:0,w:2})}
 function dugmeCiz(x,y,w,h){g.globalAlpha=.16;R(x+3,y+9,w,h,18,'#4a1f35');g.globalAlpha=1;const a=kutu(x,y+6,w,h,18),b=kutu(x,y,w,h,18);g.fillStyle='#b9574a';g.fill(a);kontur(a);boya(b,'#e98568',{d:5,i:.5})}
-function dugme(s){const[x,y,w,h]=BT.ana;dugmeCiz(x,y,w,h-6);Y(s,x+w/2,y+h/2-2,40,'#fffaf0')}
+function dugme(s,b=40){const[x,y,w,h]=BT.ana;dugmeCiz(x,y,w,h-6);Y(s,x+w/2,y+h/2-2,b,'#fffaf0')}

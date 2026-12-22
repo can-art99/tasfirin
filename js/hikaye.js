@@ -71,7 +71,7 @@ function kepenk(x0,x1,y0,y1,a){
 }
 function hkToz(x0,x1,y,n,t,o){g.save();for(let i=0;i<n;i++){const s=i*97.3,x=x0+((s*7.1+t*(8+i%5*3))%(x1-x0)),yy=y+((s*3.7+t*(14+i%7*4))%220);g.globalAlpha=o*(.25+.35*Math.sin(s+t*2)**2);E(x,yy,1.6+i%3,1.6+i%3,'#fff3d6')}g.restore()}
 function hikayeCiz(){
- const k=G.hk,t=G.sn-k.t0,y0=yerS(),cy=y0-186,by=y0-372,son=k.i===METIN.kare.length-1;
+ const k=G.hk,t=G.sn-k.t0,son=k.i===METIN.kare.length-1;
  if(k.i===1){
   tahtalar(-ex,-ey,W+2*ex,H+2*ey,9,'#a8664a','#b9745a');g.fillStyle='rgba(40,20,20,.25)';g.fillRect(-ex,-ey,W+2*ex,H+2*ey);
   const a=cl(t*2.5);g.save();g.globalAlpha=a;g.translate(560,H/2-46+(1-a)*14);g.rotate(-.035);
@@ -82,7 +82,7 @@ function hikayeCiz(){
   // anahtar
   g.save();g.globalAlpha=a;g.translate(1060,H/2+90);g.rotate(-.5);boya(elips(0,0,34,34),'#e0b552',{d:5,w:2.2});E(0,0,13,13,'#a8664a');kontur(elips(0,0,13,13),2);boya(kutu(28,-9,120,18,4),'#e0b552',{d:4,w:2.2});boya(kutu(116,9,12,22,2),'#e0b552',{g:0,w:2});boya(kutu(96,9,10,16,2),'#e0b552',{g:0,w:2});cizgi('M-30,-30C-60,-70 -40,-110 -10,-120',3,'#c9584a');g.restore();
  }else{
-  serBg('sokak');masaDis();
+  serBg('sokak');genis(()=>{const y0=yerS(),cy=y0-186,by=y0-372;masaDis();
   const ac=k.i===3?1:k.i===2?(az?1:cl(t/2.6)*cl(t/2.6)*(3-2*cl(t/2.6))):0;
   if(ac>.7){g.save();g.globalAlpha=cl((ac-.7)/.3);g.beginPath();g.ellipse(704,cy+144,46,66,0,Math.PI,T);g.clip();alevler(704,cy+143,66,48,3);g.restore()}
   kepenk(140,782,cy+2,y0,ac);
@@ -90,7 +90,7 @@ function hikayeCiz(){
   // tabelanın tozu kepenkle kalkar
   if(ac<1){g.save();g.globalAlpha=.5*(1-ac);g.fillStyle=doku('#c9b8a8');g.fillRect(150,by-66,610,192);g.globalAlpha=.6*(1-ac);cizgi('M150,'+(by+4)+'q30,10 46,-30M150,'+(by+24)+'q40,4 60,-38M200,'+(by-10)+'l-6,40',1,'#e8e0d8');g.restore()}
   if(k.i===2)hkToz(140,782,cy-40+ac*60,26,G.sn,1-ac*.6);
-  if(k.i===3){kedi(800,y0+36);g.save();g.globalAlpha=.35+.15*Math.sin(G.sn*3);E(454,by+60,330,110,'#ffe3a0');g.restore()}
+  if(k.i===3){kedi(800,y0+36);g.save();g.globalAlpha=.35+.15*Math.sin(G.sn*3);E(454,by+60,330,110,'#ffe3a0');g.restore()}});
  }
  // yazı kartı
  const a=cl(t*2.2),w=860,x=W/2-w/2,y=H-140;g.save();g.globalAlpha=a;kagit(x,y,w,104,18,'#fff6e4');
