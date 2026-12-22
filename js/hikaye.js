@@ -90,7 +90,7 @@ function hikayeCiz(){
   // tabelanın tozu kepenkle kalkar
   if(ac<1){g.save();g.globalAlpha=.5*(1-ac);g.fillStyle=doku('#c9b8a8');g.fillRect(150,by-66,610,192);g.globalAlpha=.6*(1-ac);cizgi('M150,'+(by+4)+'q30,10 46,-30M150,'+(by+24)+'q40,4 60,-38M200,'+(by-10)+'l-6,40',1,'#e8e0d8');g.restore()}
   if(k.i===2)hkToz(140,782,cy-40+ac*60,26,G.sn,1-ac*.6);
-  if(k.i===3){kedi(800,y0+36);g.save();g.globalAlpha=.35+.15*Math.sin(G.sn*3);E(454,by+60,330,110,'#ffe3a0');g.restore()}});
+  if(k.i===3){kedi(800,y0+34,.62);g.save();g.globalAlpha=.35+.15*Math.sin(G.sn*3);E(454,by+60,330,110,'#ffe3a0');g.restore()}});
  }
  // yazı kartı
  const a=cl(t*2.2),w=860,x=W/2-w/2,y=H-140;g.save();g.globalAlpha=a;kagit(x,y,w,104,18,'#fff6e4');

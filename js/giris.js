@@ -191,13 +191,13 @@ function masaDis(){
   yerGolge(212,y0+64,78,10);cizgi(`M180,${y0+60}L206,${y0+12}M240,${y0+60}L214,${y0+12}`,6);cizgi(`M180,${y0+60}L206,${y0+12}M240,${y0+60}L214,${y0+12}`,2.6,'#c98d5c');boya(elips(210,y0+10,62,13),'#e98568',{d:4});boya(elips(210,y0+7,62,13),'#f3a489',{g:0});cay(190,y0+6,.42);cay(238,y0+8,.42);
   for(const x of[112,312]){yerGolge(x,y0+68,32,7);cizgi(`M${x-17},${y0+64}L${x-13},${y0+34}M${x+17},${y0+64}L${x+13},${y0+34}`,6.4);cizgi(`M${x-17},${y0+64}L${x-13},${y0+34}M${x+17},${y0+64}L${x+13},${y0+34}`,3,'#dda878');boya(kutu(x-25,y0+24,50,13,6),'#f0bd55',{d:3})}
 }
-function kedi(x,y){
-  const t=G.sn;g.save();g.translate(x,y);yerGolge(4,2,36,7);
+function kedi(x,y,o=1){
+  const t=G.sn,e=olc;g.save();g.translate(x,y);g.scale(o,o);if(o!==1)olc=o;yerGolge(4,2,36,7);
   const k=Math.sin(t*1.8)*9,q=`M24,-8C50,-6 56,${-28+k} 46,${-40+k}`;cizgi(q,13,INK);cizgi(q,8.6,'#f3b36a');
   boya(P2('M-20,0C-28,-30 -18,-54 0,-56C20,-54 32,-28 28,0Z'),'#f3b36a',{d:6});boya(P2('M-11,0C-14,-20 -8,-34 0,-35C8,-33 13,-18 11,0Z'),'#fff3df',{g:0,c:0});
   for(const s of[-1,1])boya(elips(s*9,-2,8,5),'#fff3df',{g:0,w:2});cizgi('M24,-34l-11,3M27,-24l-11,2',3,'#d98a45');
   g.translate(0,-62);g.rotate(Math.sin(t*.7)*.06);boya(P2('M-24,-4C-26,-14 -25,-28 -21,-32L-10,-21C-4,-23 4,-23 10,-21L21,-32C25,-28 26,-14 24,-4C23,12 12,17 0,17C-12,17 -23,12 -24,-4Z'),'#f3b36a',{d:5});
-  E(0,6,11,8,'#fff3df');cizgi('M-5,-21l1,8M0,-22l0,9M5,-21l-1,8',3,'#d98a45');const kp=t%3.7<.16;for(const s of[-1,1])kp?cizgi(`M${s*10-4},-4q4,3 8,0`,2.2):E(s*10,-4,2.8,3.9,INK);E(0,2,2.8,2,'#d9604e');cizgi('M0,4q-4,5 -7,1M0,4q4,5 7,1',1.7);cizgi('M-15,3l-15,-2M-15,7l-14,3M15,3l15,-2M15,7l14,3',1.2);g.restore();
+  E(0,6,11,8,'#fff3df');cizgi('M-5,-21l1,8M0,-22l0,9M5,-21l-1,8',3,'#d98a45');const kp=t%3.7<.16;for(const s of[-1,1])kp?cizgi(`M${s*10-4},-4q4,3 8,0`,2.2):E(s*10,-4,2.8,3.9,INK);E(0,2,2.8,2,'#d9604e');cizgi('M0,4q-4,5 -7,1M0,4q4,5 7,1',1.7);cizgi('M-15,3l-15,-2M-15,7l-14,3M15,3l15,-2M15,7l14,3',1.2);g.restore();olc=e;
 }
 function vapur(x,y){g.save();g.translate(x,y+Math.sin(G.sn*1.2)*1.5);const w=1.8;boya(kutu(-18,-52,12,22,1),'#f0bd55',{g:0,w});R(-18,-46,12,5,0,'#d9604e');boya(kutu(-40,-32,74,14,2),'#fffaf0',{d:3,w});boya(kutu(-54,-20,104,13,2),'#fffaf0',{d:3,w});for(let i=0;i<8;i++)R(-48+i*12,-16,7,5,1,'#7fa9b0');for(let i=0;i<5;i++)R(-34+i*13,-28,7,5,1,'#7fa9b0');boya(P2('M-66,-8L62,-8L50,6L-56,6Z'),'#5f7f9c',{d:3,w});cizgi('M-66,-8L62,-8',2.4,'#d9604e');cizgi('M-74,8q10,-4 20,0t20,0t20,0t20,0t20,0t20,0t20,0',1.8,'#fffaf0');g.restore();g.save();for(let i=0;i<4;i++){const a=(G.sn*.35+i/4)%1;g.globalAlpha=.6*(1-a);E(x-14-a*34,y-58-a*34,5+a*12,4+a*9,'#fffaf0')}g.restore()}
 const anaYazi=()=>G.an?'Devam et':'Dükkânı aç';
@@ -222,7 +222,7 @@ function sokakCanli(){
    g.restore();olc=1}
   // Üst katta sepeti sarkıtan nine
   {const wy=y0-372-148;g.save();g.beginPath();g.rect(702,wy,66,84);g.clip();kisi({tip:'nine',px:737,py:wy+96,po:.37,sab:1,kal:1,gir:1,cik:0,ruh:0,f:1});g.restore()}
-  gecenler(false);masaDis();buhar(190,y0-40,.5);buhar(238,y0-38,.5);kedi(800,y0+36);gecenler(true);
+  gecenler(false);masaDis();buhar(190,y0-40,.5);buhar(238,y0-38,.5);kedi(800,y0+34,.62);gecenler(true);
 }
 
 /* ---- sokaktan geçenler: yalnız görüntü. Herkes kendi hızında gelir, çoğu zaman bir iki kişi görünür. ---- */
