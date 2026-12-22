@@ -58,6 +58,18 @@ function siparisSec(askida){
   const n=1+Number(Math.random()<.3+.06*Math.min(G.gun,6))+Number(Math.random()<.07*Math.min(G.gun-1,6));
   return {s:[tip,...Array.from({length:Math.min(n,3)-1},()=>pick(acik))]};
 }
+// Hamurun bir ucundan öbürüne bir kez geçince düşen miktar. Ürünün biçimine göre değişir.
+const GECIS={simit:20,acma:32,pide:58,somun:62,pogaca:52},gecis=(u,n)=>n/(GECIS[u.tip]*TH.o/3.7);
+// Beğenmeyen müşteri neyin eksik ya da fazla olduğunu söyler.
+function sikayet(istek,u){
+  if(istek.tur==='sade')return 'Sade istemiştim usta.';
+  if(istek.tur==='yumurta')return yumurtaOrani(u)?'Bol demiştim, az sürmüşsün.':'Hiç yumurta sürmemişsin.';
+  const n=u.adet?.[istek.tur]||0,k=gecis(u,n),ad=istek.tur==='corek'?'çörekotu':'susam';
+  if(n<1.5)return 'Hiç '+ad+' koymamışsın.';
+  if(istek.bol&&k<1)return 'Bol demiştim, az koymuşsun.';
+  if(!istek.bol&&k>1.5)return 'Az demiştim, çok koymuşsun.';
+  return istek.ad+' istemiştim.';
+}
 function miktarPuani(istek,u){
   if(!istek)return 1;
   if(istek.tur==='yumurta')return cl(yumurtaOrani(u)/.7);
@@ -65,8 +77,8 @@ function miktarPuani(istek,u){
   if(istek.tur==='sade')return Math.exp(-(corek+susam)/8);
   const n=istek.tur==='corek'?corek:susam;
   const diger=corek+susam-n;
-  // Az için küçük bir tutam, bol için gittikçe azalan ek fayda.
-  const q=istek.bol?1-Math.exp(-n/30):(1-Math.exp(-n/2))*Math.exp(-Math.max(0,n-14)/30);
+  // k: hamurun üstünden kaç kez geçilmiş. Az için iki geçişe kadar, bol için bir geçişten fazlası iyidir.
+  const k=gecis(u,n),q=istek.bol?cl((k-.25)/1.1):(1-Math.exp(-n/2))*Math.exp(-Math.max(0,k-1.25));
   return q*(1-.42*diger/(diger+n+1));
 }
 function yeniHamur(tip){
