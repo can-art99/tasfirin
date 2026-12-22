@@ -1,5 +1,5 @@
 Yenilikler
-• Kıraathane baştan çizildi: herkes masasında oturuyor, tavla yenilendi, ocakta çelik çaydanlık var.
+• Kıraathane baştan çizildi: herkes masasında oturuyor, tavla yenilendi, ocakta çelik çaydanlık, önünde de odun sobası var.
 • Giriş ekranı biraz daha uzaktan görünüyor. Düğme küçüldü ve yukarı çıktı, geçenlerin önü açıldı. Dolmuş da gerçek boyunda.
 • Kıraathane, dükkân ve dış cephenin tasarımı yenilendi. Pişen her ürün tezgâha kendi sepetinde düşüyor, müşteriye de sepetiyle veriyorsun. Kapının önünden de arada birileri geçiyor.
 • Peynir kutusu geldi: poğaçayı katlamadan önce peyniri kutudan hamura sen koyuyorsun.

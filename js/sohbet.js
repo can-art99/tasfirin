@@ -72,7 +72,7 @@ const SBGEC=[1108,14,150,58];
 
 /* ---- sahne ---- */
 // Kenarlar ekranın altına göre: masanın arka kenarı, duvarın bittiği yer, ocağın üstü. SBX: iki oyuncu ve çaycı.
-const SBX=[470,830,140],masaY=()=>H-212,zeminY=()=>H-128,ocakY=()=>H-262;
+const SBX=[470,830,136],masaY=()=>H-212,zeminY=()=>H-128,ocakY=()=>H-262;
 KATLAR.kahve=()=>{
  const F=zeminY(),lam=H-300,C=ocakY(),B=H-592;
  // sıva duvar, tavan kirişi ve askılık çıtası
@@ -91,10 +91,10 @@ KATLAR.kahve=()=>{
  for(const x of[-46,64,174])boya(kd(x,C+38,98,F-C-34,5,.8),'#b87248',{d:5,w:1.9});cizgi(`M${-ex},${C+30}L296,${C+30}`,3.4,'#e0ad55');
  boya(kd(-ex-8,C-4,ex+322,22,4,.8),'#f0e3cd',{d:4,w:2.3});
  // raf: çay kutuları, tabaklar, ince belliler
- const ry=130+B;boya(kd(20,ry,252,12,3,.8),'#a8653f',{d:4,w:2});for(const x of[48,244])boya(P2(`M${x-3},${ry+12}L${x+3},${ry+12}L${x+3},${ry+26}Z`),'#8a5a3c',{g:0,w:1.7});
+ const ry=82+B;boya(kd(20,ry,228,12,3,.8),'#a8653f',{d:4,w:2});for(const x of[48,220])boya(P2(`M${x-3},${ry+12}L${x+3},${ry+12}L${x+3},${ry+26}Z`),'#8a5a3c',{g:0,w:1.7});
  for(const[x,c,h]of[[30,'#c9584a',46],[68,'#3f7f7c',38]]){boya(kutu(x,ry-h,32,h,4),c,{d:4,w:2});R(x+1.5,ry-h*.66,29,h*.34,0,'#f6e3bd');Y('Çay',x+16,ry-h*.49,11.5,INK);boya(kutu(x+4,ry-6-h,24,7,2),'#dcaa4c',{g:0,w:1.7})}
  for(let i=0;i<5;i++)boya(elips(132,ry-3-i*5,20,5),i%2?'#fffaf0':'#e9f0ea',{g:0,w:1.6});
- for(let i=0;i<4;i++){const x=172+i*27;boya(P2(`M${x-10},${ry-32}C${x-9},${ry-22} ${x-5},${ry-20} ${x-6},${ry-14}C${x-10},${ry-9} ${x-10},${ry-3} ${x-7},${ry-1}L${x+7},${ry-1}C${x+10},${ry-3} ${x+10},${ry-9} ${x+6},${ry-14}C${x+5},${ry-20} ${x+9},${ry-22} ${x+10},${ry-32}Z`),'#e3efec',{g:0,w:1.8});cizgi(`M${x-5},${ry-28}l1,7`,1.6,'#fff')}
+ for(let i=0;i<3;i++){const x=174+i*27;boya(P2(`M${x-10},${ry-32}C${x-9},${ry-22} ${x-5},${ry-20} ${x-6},${ry-14}C${x-10},${ry-9} ${x-10},${ry-3} ${x-7},${ry-1}L${x+7},${ry-1}C${x+10},${ry-3} ${x+10},${ry-9} ${x+6},${ry-14}C${x+5},${ry-20} ${x+9},${ry-22} ${x+10},${ry-32}Z`),'#e3efec',{g:0,w:1.8});cizgi(`M${x-5},${ry-28}l1,7`,1.6,'#fff')}
  // sarkan lamba
  {const x=302,y=86+B*.7;cizgi(`M${x},${-ey}L${x},${y-30}`,2.8);boya(kutu(x-7,y-40,14,12,3),'#c9983f',{g:0,w:1.9});boya(P2(`M${x-42},${y}Q${x-34},${y-30} ${x},${y-31}Q${x+34},${y-30} ${x+42},${y}Z`),'#c9584a',{d:6,w:2.3});boya(elips(x,y+2,12,8),'#ffeeb8',{g:0,w:1.9});boya(kutu(x-43,y-3,86,6,3),'#a8453f',{g:0,w:1.8})}
  // saat, gemi resmi, takvim, radyo
@@ -114,11 +114,33 @@ function sandalye(x,y,o,yer){
  boya(P2(`M${x-a-8*o},${y-96*o}Q${x},${y-126*o} ${x+a+8*o},${y-96*o}L${x+a+5*o},${y-68*o}Q${x},${y-96*o} ${x-a-5*o},${y-68*o}Z`),'#b0693f',{d:4,w:2.2});
  cizgi(`M${x-a+2},${y-28*o}L${x+a-2},${y-28*o}`,k+3.6);cizgi(`M${x-a+2},${y-28*o}L${x+a-2},${y-28*o}`,k-.6,'#a05c3a');
 }
-// Masanın altından görünen oturak, bacaklar ve ayakkabılar
-function otur(x,o,ust,yer,pant){
- boya(kutu(x-84*o,ust,168*o,20*o,6*o),'#dcb173',{d:3,w:2.1});for(let i=-4;i<5;i++)cizgi(`M${x+i*17*o-5*o},${ust+4*o}l${9*o},${11*o}`,1.3,'#a87a45');
- for(const s of[-1,1])cizgi(`M${x+s*74*o},${ust+20*o}L${x+s*80*o},${yer-4}`,9*o+4),cizgi(`M${x+s*74*o},${ust+20*o}L${x+s*80*o},${yer-4}`,9*o,'#8a4f35');
- for(const s of[-1,1]){boya(P2(`M${x+s*30*o-19*o},${ust-16}L${x+s*30*o+19*o},${ust-16}L${x+s*36*o+13*o},${yer-9*o}L${x+s*36*o-13*o},${yer-9*o}Z`),pant,{d:5,w:2.2});boya(P2(`M${x+s*36*o-17*o},${yer+3}Q${x+s*36*o-19*o},${yer-15*o} ${x+s*36*o},${yer-15*o}Q${x+s*36*o+19*o},${yer-15*o} ${x+s*36*o+17*o},${yer+3}Z`),'#4b343a',{d:3,w:2.1})}
+// Oturak: sandalyenin hasır yüzü ve ön ayakları
+function oturak(x,o,y,yer){
+ for(const s of[-1,1]){const p=`M${x+s*84*o},${y+8*o}L${x+s*88*o},${yer}`;cizgi(p,9*o+4.4);cizgi(p,9*o,'#8a4f35')}
+ boya(kutu(x-96*o,y-6*o,192*o,22*o,7*o),'#dcb173',{d:3,w:2.1});
+}
+// Oturan kişinin bacakları. Kucak gövdenin eteğiyle aynı genişlikte başlar, dizden aşağı baldır iner.
+function bacaklar(x,o,y,diz,yer,pant){
+ const koyu=mix(pant,'#2c1f28',.16);
+ for(const s of[-1,1]){const b=x+s*47*o;
+  boya(P2(`M${b-29*o},${diz-14*o}L${b+29*o},${diz-14*o}C${b+29*o},${diz+30*o} ${b+22*o},${yer-34*o} ${b+21*o},${yer-9*o}L${b-21*o},${yer-9*o}C${b-22*o},${yer-34*o} ${b-29*o},${diz+30*o} ${b-29*o},${diz-14*o}Z`),koyu,{d:5,w:2.2});
+  boya(P2(`M${b-25*o},${yer+3}Q${b-28*o},${yer-17*o} ${b},${yer-17*o}Q${b+28*o},${yer-17*o} ${b+25*o},${yer+3}Z`),'#4b343a',{d:3,w:2.1});cizgi(`M${b-24*o},${yer-2}l${48*o},0`,1.4,'#7a5a5e');
+ }
+ for(const s of[-1,1]){const u=q=>x+s*q*o;
+  boya(P2(`M${x},${y}L${u(94)},${y}C${u(99)},${y+20*o} ${u(92)},${diz-8*o} ${u(84)},${diz+4*o}C${u(76)},${diz+17*o} ${u(22)},${diz+17*o} ${u(12)},${diz+4*o}C${u(6)},${diz-8*o} ${x},${y+36*o} ${x},${y+22*o}Z`),pant,{d:6,w:2.3});
+  cizgi(`M${u(24)},${diz-2*o}Q${u(48)},${diz+7*o} ${u(72)},${diz-2*o}`,1.4,koyu);cizgi(`M${u(4)},${y+20*o}Q${u(16)},${y+16*o} ${u(24)},${y+7*o}`,1.5,koyu);
+ }
+}
+// Tezgâhın önündeki küçük odun sobası. Borusu dirsekle soldan dışarı çıkar.
+function soba(x,yer){
+ const y=yer-22;E(x+4,yer+1,62,10,'rgba(80,35,40,.28)');
+ const boru=`M${x},${y-104}L${x},${y-142}Q${x},${y-158} ${x-16},${y-158}L${-ex-20},${y-158}`;cizgi(boru,24);cizgi(boru,19,'#5d5a62');cizgi(`M${x+5},${y-108}L${x+5},${y-140}M${x-18},${y-162}L${-ex-20},${y-162}`,2.6,'#8b8790');for(const p of[`M${x-12},${y-116}l24,0`,`M${x-20},${y-170}l0,24`])cizgi(p,4.6,'#3f3b43');
+ for(const s of[-1,1])boya(P2(`M${x+s*30},${y-6}L${x+s*42},${y-6}L${x+s*48},${yer}L${x+s*38},${yer}Z`),'#3f3b43',{g:0,w:2.1});
+ boya(P2(`M${x-44},${y-94}L${x+44},${y-94}C${x+54},${y-66} ${x+54},${y-28} ${x+44},${y}L${x-44},${y}C${x-54},${y-28} ${x-54},${y-66} ${x-44},${y-94}Z`),'#5d5a62',{d:9,w:2.4});
+ boya(kutu(x-52,y-106,104,14,5),'#6f6b74',{d:3,w:2.2});boya(kutu(x-50,y-6,100,11,4),'#4a464f',{d:3,w:2.1});cizgi(`M${x-38},${y-82}Q${x-45},${y-50} ${x-39},${y-16}`,2.4,'#8b8790');
+ // kapak ve içindeki ateş
+ const k=kutu(x-28,y-74,56,46,9);boya(k,'#3a2630',{g:0,w:2.3});g.save();g.clip(k);boya(P2(`M${x-24},${y-27}Q${x-25},${y-46} ${x-14},${y-54}Q${x-12},${y-46} ${x-7},${y-48}Q${x-6},${y-62} ${x+3},${y-68}Q${x+5},${y-54} ${x+11},${y-50}Q${x+16},${y-54} ${x+17},${y-58}Q${x+27},${y-42} ${x+23},${y-27}Z`),'#f08a4b',{g:0,w:1.6});boya(P2(`M${x-12},${y-27}Q${x-12},${y-40} ${x},${y-50}Q${x+12},${y-40} ${x+12},${y-27}Z`),'#ffd978',{g:0,w:1.4});g.restore();for(const q of[-10,10])cizgi(`M${x+q},${y-74}l0,46`,3,'#4b343a');kontur(k,2.4);
+ boya(elips(x+37,y-50,4.6,4.6),'#e0b552',{g:0,w:1.8});for(const q of[-16,0,16])cizgi(`M${x+q-5},${y-17}l10,0`,3,'#3a2630');
 }
 // Çelik, çift katlı çaydanlık: altta su, üstte demlik
 function caydanlik(x,y,o){
@@ -153,7 +175,7 @@ function karsiFirin(x,y,w,h,acik){
  if(ya)yagmurCiz(x,y,w,h);
  g.restore();
  boya(kutu(x-13,y-13,w+26,13,3),'#b27350',{d:3,w:2.2});boya(kutu(x-20,y+h,w+40,16,4),'#b27350',{d:4,w:2.2});for(const u of[x-13,x+w])boya(kutu(u,y-2,13,h+4,2),'#b27350',{d:3,w:2.2});
- cizgi(`M${x+w/2},${y}l0,${h}`,7.5);cizgi(`M${x+w/2},${y}l0,${h}`,3.6,'#b27350');
+ const ara=y+72;cizgi(`M${x+w/2},${y}L${x+w/2},${ara}`,8);cizgi(`M${x+w/2},${y}L${x+w/2},${ara}`,4,'#b27350');cizgi(`M${x},${ara}l${w},0`,8.5);cizgi(`M${x},${ara}l${w},0`,4.4,'#b27350');
 }
 /* Tavla masanın ortasında açık durur. tp tahtadaki noktayı perspektifle ekrana çevirir: u soldan sağa, v arkadan öne. */
 function tavlaCiz(m){
@@ -174,16 +196,11 @@ function tavlaCiz(m){
  // zarlar
  for(const[u,v,r,n]of[[.7,.5,.2,5],[.79,.45,-.28,3]]){const[x,y]=tp(u,v);g.save();g.translate(x,y);g.rotate(r);boya(kutu(-6.5,-8,13,13,3),'#fffdf7',{g:0,w:1.7});for(const[a,b]of n===5?[[-3,-4.6],[3,-4.6],[0,-1.5],[-3,1.6],[3,1.6]]:[[-3,-4.6],[0,-1.5],[3,1.6]])E(a,b,1.15,1.15,'#c9584a');g.restore()}
 }
-// Sandalyede oturan oyuncunun kucağı, bacakları ve dizlerine koyduğu elleri
-function kucak(x,o,tip,pant){
- const k=KISI[tip],y=H-240,yer=H-58,diz=H-164;
- for(const s of[-1,1]){
-  const b=x+s*37*o;boya(P2(`M${b-23*o},${diz-6}L${b+23*o},${diz-6}L${b+17*o},${yer-9*o}L${b-17*o},${yer-9*o}Z`),mix(pant,'#2c1f28',.14),{d:4,w:2.2});
-  boya(P2(`M${b-19*o},${yer+3}Q${b-21*o},${yer-15*o} ${b},${yer-15*o}Q${b+21*o},${yer-15*o} ${b+19*o},${yer+3}Z`),'#4b343a',{d:3,w:2.1});
- }
- for(const s of[-1,1])boya(P2(`M${x},${y+20}L${x+s*76*o},${y+24}C${x+s*78*o},${y+50} ${x+s*70*o},${diz+8} ${x+s*40*o},${diz+9}C${x+s*14*o},${diz+9} ${x+s*6*o},${diz-10} ${x},${y+48}Z`),pant,{d:6,w:2.3});
- for(const s of[-1,1]){const p=`M${x+s*74*o},${y-24}Q${x+s*98*o},${y+18} ${x+s*52*o},${y+42}`;cizgi(p,30);cizgi(p,25.4,k.u);
-  const a=x+s*42*o,b=y+48;boya(elips(a,b,13,10),k.t,{d:3,w:2.1});for(const q of[-5,0,5])cizgi(`M${a+q},${b+3}l0,5`,1.3,'#8a5548')}
+// Dizlere konmuş kollar
+function kollar(x,o,y,tip){
+ const k=KISI[tip];
+ for(const s of[-1,1]){const p=`M${x+s*72*o},${y-50*o}C${x+s*96*o},${y-24*o} ${x+s*100*o},${y+6*o} ${x+s*60*o},${y+24*o}`;cizgi(p,34*o+4.4);cizgi(p,34*o,k.u);
+  const a=x+s*50*o,b=y+29*o;boya(elips(a,b,17*o,13*o),k.t,{d:3,w:2.1});for(const q of[-6,0,6])cizgi(`M${a+q*o},${b+4*o}l0,${6*o}`,1.3,'#8a5548')}
 }
 const gazeteci=()=>G.gun%4?'ogretmen':'muzisyen',OKUR=[1176,206,.7];
 // Arkadaki masada iki kişi daha oturur. Öndekilerle aynı kişi olmaz.
@@ -195,16 +212,17 @@ function arkaKisiler(on){
    Orta kat: ocağın üstü, arka masa ve sandalyeler. Ön kat: kucaklar, kare masa, tavla, çaylar, gazete. */
 KATLAR.kahveOrta=()=>{
  const m=masaY(),C=ocakY(),[ox1,oy1,oo]=OKUR;
- caydanlik(244,C+6,.92);boya(elips(56,C+7,50,9),'#93a1ab',{g:0,w:2});boya(elips(56,C+4,50,9),'#dfe6e8',{d:3,w:2});for(const x of[30,57,83])cay(x,C+7,.32);
- for(const x of[592,708])otur(x,.5,H-236,zeminY()+8,'#5f5560');for(const x of[560,740])cizgi(`M${x},${H-240}L${x},${zeminY()+14}`,9),cizgi(`M${x},${H-240}L${x},${zeminY()+14}`,5,'#8a4f35');
+ caydanlik(256,C+6,.88);boya(elips(56,C+7,50,9),'#93a1ab',{g:0,w:2});boya(elips(56,C+4,50,9),'#dfe6e8',{d:3,w:2});for(const x of[30,57,83])cay(x,C+7,.32);
+ for(const x of[592,708])oturak(x,.5,H-246,zeminY()+10),bacaklar(x,.5,H-250,H-214,zeminY()+8,'#5f5560');for(const x of[560,740])cizgi(`M${x},${H-240}L${x},${zeminY()+14}`,9),cizgi(`M${x},${H-240}L${x},${zeminY()+14}`,5,'#8a4f35');
  boya(P2(`M556,${H-272}L744,${H-272}L758,${H-250}L542,${H-250}Z`),'#b87a4c',{d:4,w:2});boya(kutu(540,H-251,220,11,3),'#9c5f3d',{d:3,w:2});for(const x of[620,684])cay(x,H-256,.3);
  g.save();g.translate(966,H-258);g.scale(.62,.62);hediyeCiz('saksi',0,0,1);g.restore();
- for(const x of SBX.slice(0,2)){E(x,H-54,92,11,'rgba(80,35,40,.22)');sandalye(x,H-240,.8,H-72);boya(kutu(x-74,H-206,148,18,6),'#dcb173',{d:3,w:2.1});for(const s of[-1,1])cizgi(`M${x+s*66},${H-188}L${x+s*70},${H-54}`,11.5),cizgi(`M${x+s*66},${H-188}L${x+s*70},${H-54}`,7,'#8a4f35')}
- sandalye(ox1,H-oy1,oo,H-66);otur(ox1,oo,H-138,H-62,'#5b4a52');
+ for(const x of SBX.slice(0,2)){E(x,H-54,92,11,'rgba(80,35,40,.22)');sandalye(x,H-240,.8,H-72);oturak(x,.8,H-198,H-54)}
+ sandalye(ox1,H-oy1,oo,H-66);oturak(ox1,oo,H-162,H-58);
 };
 KATLAR.kahveOn=()=>{
  const m=masaY(),a=m+104,yer=H-10,on=G.sb?G.sb.masa:['amca','balikci'];
- kucak(SBX[0],.8,on[0],'#6b5a50');kucak(SBX[1],.8,on[1],'#4d5f78');
+ ['#6b5a50','#4d5f78'].forEach((c,i)=>{bacaklar(SBX[i],.8,H-210,H-156,H-58,c);kollar(SBX[i],.8,H-210,on[i])});
+ bacaklar(OKUR[0],OKUR[2],H-173,H-126,H-60,'#5b4a52');soba(92,H-26);
  // kare masa
  E(650,yer-4,214,13,'rgba(80,35,40,.25)');for(const x of[516,784])cizgi(`M${x},${a}L${x},${H-44}`,14),cizgi(`M${x},${a}L${x},${H-44}`,9.4,'#6f3f2c');
  for(const x of[474,826])boya(P2(`M${x-10},${a+16}L${x+10},${a+16}L${x+7},${yer}L${x-7},${yer}Z`),'#8a4f35',{d:4,w:2.2});
@@ -217,26 +235,30 @@ KATLAR.kahveOn=()=>{
  E(x,yr+4,52,8,'rgba(80,35,40,.25)');cizgi(`M${x},${y+22}L${x},${yr}`,15);cizgi(`M${x},${y+22}L${x},${yr}`,10,'#8a4f35');boya(P2(`M${x-34},${yr+4}Q${x},${yr-20} ${x+34},${yr+4}Z`),'#8a4f35',{d:3,w:2.1});
  boya(elips(x,y+21,84,17),'#8a4f35',{g:0,w:2.2});boya(elips(x,y+14,84,17),'#c98a58',{d:4,w:2.2});cay(x+34,y+18,.5);
 };
+// Çaycı ayakta durur, iki eli tezgâhın üstünde
+function cayciKol(x,C){
+ const k=KISI.esnaf;for(const s of[-1,1]){const p=`M${x+s*66},${C-58}C${x+s*88},${C-40} ${x+s*86},${C-16} ${x+s*56},${C-3}`;cizgi(p,33);cizgi(p,28.6,k.u);boya(elips(x+s*47,C-1,14,10.5),k.t,{d:3,w:2.1});for(const q of[-5,0,5])cizgi(`M${x+s*47+q},${C+2}l0,5`,1.3,'#8a5548')}
+}
 let kahveAn='';
 function mumCiz(m){
  const s=az?0:Math.sin(G.sn*9)*1.6,y=m-4;boya(elips(760,y+17,14,5),'#c9ced0',{g:0,w:1.9});boya(kutu(755,y-16,10,32,3),'#fff3d6',{d:3,w:1.9});
  boya(P2(`M760,${y-17}C752,${y-25} 756,${y-34} ${760+s},${y-43}C766,${y-33} 768,${y-25} 760,${y-17}Z`),'#f9b04f',{g:0,w:1.8});E(760,y-23,2.2,4,'#fff0b8');
 }
 function sohbetBalon(x,s,sonMu){
- const w=430,l=sar(s,29,w-56),h=58+l.length*34,a=cl((G.sn-G.sb.t0)*6),bx=cl(x-w/2,x<300?22:352,488),y=Math.max(16,H-452-h);
+ const w=430,l=sar(s,29,w-56),h=58+l.length*34,a=cl((G.sn-G.sb.t0)*6),yan=x<300,bx=yan?214:cl(x-w/2,352,488),y=yan?H-556:Math.max(16,H-452-h);
  g.save();g.globalAlpha=a;g.translate(0,(1-a)*8);
- kagit(bx,y,w,h,20,'#fffaf0');const k=P2(`M${x-15},${y+h-2}L${x},${y+h+19}L${x+15},${y+h-2}`);g.fillStyle='#fffaf0';g.fill(k);kontur(k,2.4);R(x-13,y+h-6,26,5,0,'#fffaf0');
+ kagit(bx,y,w,h,20,'#fffaf0');const k=P2(yan?`M${bx+2},${y+h-52}L${bx-17},${y+h-30}L${bx+2},${y+h-24}`:`M${x-15},${y+h-2}L${x},${y+h+19}L${x+15},${y+h-2}`);g.fillStyle='#fffaf0';g.fill(k);kontur(k,2.4);yan?R(bx+1.6,y+h-50,5,25,0,'#fffaf0'):R(x-13,y+h-6,26,5,0,'#fffaf0');
  l.forEach((q,i)=>Y(q,bx+w/2,y+31+i*34,29,INK,'center',600));
  Y((sonMu?METIN.ac:METIN.dokun)+' ▸',bx+w-20,y+h-18,19,'#9a6048','right',700);g.restore();
 }
 function sohbetCiz(){
  const k=G.sb,[kim,s]=k.l[k.i],son=sbSon(),C=ocakY(),on=k.masa,hava=G.ozet?.hava;
- const kis=(tip,i,py)=>kisi({tip,px:SBX[i],py,po:.8,sab:1,kal:1,gir:1,cik:0,ruh:son&&i===kim?1:0,f:i*2.3});
+ const kis=(tip,i,py,po=.8)=>kisi({tip,px:SBX[i],py,po,sab:1,kal:1,gir:1,cik:0,ruh:son&&i===kim?1:0,f:i*2.3});
  const an=[G.gun,on,son,hava]+'';if(an!==kahveAn){kahveAn=an;delete bg.kahve;delete bg.kahveOn}
  serBg('kahve');if(hava==='yagmur')karsiFirin(944,H-496,268,238,son);
- g.save();g.beginPath();g.rect(-ex-9,-ey,W,C-4+ey);g.clip();kis('esnaf',2,C+24);g.restore();
+ g.save();g.beginPath();g.rect(-ex-9,-ey,W,C-4+ey);g.clip();kis('esnaf',2,C-12,.94);g.restore();cayciKol(SBX[2],C);
  arkaKisiler(on);serBg('kahveOrta');
- if(!az)for(const[a,b]of[[308,-82],[291,-114]])buhar(a,C+b,.6);
+ if(!az)for(const[a,b]of[[318,-80],[301,-110]])buhar(a,C+b,.6);
  [0,1].forEach(i=>kis(on[i],i,H-240));
  kisi({tip:gazeteci(),px:OKUR[0],py:H-OKUR[1]+6,po:OKUR[2],sab:1,kal:1,gir:1,cik:0,ruh:0,f:4.4});
  serBg('kahveOn');if(hava==='elektrik')mumCiz(masaY());sohbetBalon(SBX[kim],s,son);
