@@ -54,7 +54,7 @@ function yerel(e){
  if(rot)[x,y]=[y,innerWidth-x];return{x:(x-ox)/S,y:(y-oy)/S}}
 const ic=(p,x,y,w,h)=>p.x>x&&p.x<x+w&&p.y>y&&p.y<y+h;
 const BT={gec:[1050,7,216,62],defter:[900,8,66,66],dur:[978,8,66,66],ana:[70,392,300,92]};
-const rafSira=()=>G.raf.length>4?5:4,rafX=i=>{const n=G.raf.length,s=rafSira();return RAF.x+RAF.w/2+(i%s-(Math.min(n,s)-1)/2)*(RAF.w-76)/(s-1)},sepetX=i=>sepetYer(G.raf[i])[0],sepetY=()=>500+SY+(DY-SY)*.45,askiY=()=>SY*.6,askiX=()=>ADA.sag?-28:0;
+const sepetX=i=>sepetYer(G.raf[i])[0],sepetY=()=>500+SY+(DY-SY)*.45,askiY=()=>SY*.6,askiX=()=>ADA.sag?-28:0;
 // Ada sağdaysa askı panosu küçülüp pencereyle adanın arasına girer.
 function askiYerine(){g.translate(0,askiY());if(ADA.sag){g.translate(1046,96);g.scale(.79,.79);g.translate(-1070,-96)}}
 
@@ -62,7 +62,7 @@ const kurekP=k=>{const t=k.t,e=t*t*(3-2*t),c=cl((t-.3)/.4);return{x:lerp(k.x,GX(
 function dizili(u){let top=u.reduce((a,i)=>a+boyu(i),0),y=-top/2;u.forEach(i=>{const b=boyu(i);i.hy=y+b/2;y+=b;if(i.ly===undefined)i.ly=i.hy})}
 const sigar=(u,y)=>u.length<AYAR.gozYeri&&u.reduce((a,i)=>a+boyu(i),0)+boyu(y)<=172;
 function kuregeKoy(u){const k=G.kurek;if(!sigar(k.u,u)){yaz('Kürek dolu',k.x,fy(400));Ses.cal('olmadi');return false}u.ly=undefined;k.u.push(u);dizili(k.u);Ses.cal('tahta');return true}
-function rafaKoy(u){if(G.raf.length>=9){yaz('Sepet doldu',RAF.x+RAF.w/2,RAF.y+10);Ses.cal('olmadi');return false}
+function rafaKoy(u){if(G.raf.length>=9){yaz('Dükkândaki sepetler doldu',RAF.x+RAF.w/2,RAF.y+10);Ses.cal('olmadi');return false}
  const [ad,p]=pisme(u.b);if(u.b>1.65)G.ozet.yanik++;G.raf.push(u);Ses.cal('tahta');yaz(ad,RAF.x+RAF.w/2,RAF.y+RAF.h+64,p===1?'#ffe08a':'#fff3d6');return true}
 let d=null; // etkin sürükleme
 // Menüdeki gerçek düğme çizilen düğmeyle aynı yerde. Tek dokunuş bir gün açar.

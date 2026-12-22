@@ -64,7 +64,6 @@ const HAMUR={tip:'somun',p:0,b:0,f:2,ciz:[]};
 function etiket(s,x,y){kagit(x-56,y-16,112,32,8);Y(s,x,y,24,INK)}
 function sahneFirin(){serBg('firin');const k=G.kurek,u=G.tez,n=G.sn;
  malzeme();
- rafCiz();
  // fırın
  g.save();g.translate(OX,FY+11);g.scale(OS,OS);ates();g.save();agiz();G.goz.forEach((z,i)=>z.forEach(q=>urun(q,AYAR.goz[i].x,292+q.ly*.8*.66,.8,.68)));g.globalAlpha=1;par(['duman']);g.restore();
  const ix=cl(880+282*G.isi/112,886,1156);boya(P2(`M${ix},120L${ix-11},88Q${ix},80 ${ix+11},88Z`),'#fffaf0',{g:0});
@@ -97,7 +96,7 @@ function sahneFirin(){serBg('firin');const k=G.kurek,u=G.tez,n=G.sn;
  if(d&&d.ne==='odun')odunC(d.x,d.y,1.15,-.35);
  // fırın ipuçları eşiğin üstünde durur, küreği kapatmaz
  if(G.gun===1&&!d){const ic2=G.goz.flat(),pis=ic2.some(q=>q.b>=.9),E0=fy(150),O=fy(372)+78;
-  if(k.u.some(q=>q.b>=.7))ipucu('Pişene dokun, sepete al',KX,E0);
+  if(k.u.some(q=>q.b>=.7))ipucu('Pişene dokun, dükkâna gitsin',KX,E0);
   else if(k.u.length){ok(KX+92,O);ipucu('Küreği yukarı, fırına sür',KX,E0)}
   else if(pis){ok(KX+92,O);ipucu('Boş küreği sür, pişeni al',KX,E0)}
   else if(G.isi<40)ipucu('Ateş düştü, odun at',KX,E0);

@@ -13,7 +13,7 @@ const METIN={
   'Hoş geldin evladım! Kepengi açık görünce gözlerim doldu.',
   'Baban bu fırında kırk yıl ekmek pişirdi. Bütün çarşı onun ekmeğiyle büyüdü.',
   'Fırın arkada. Hamuru al, şekil ver, küreğe koy, fırına sür.',
-  'Ateşi canlı tut, sönerse odun at. Pişince sepete al, buraya getir.',
+  'Ateşi canlı tut, sönerse odun at. Pişince üstüne dokun, dükkâna gelsin.',
   'Siftah benden olsun. Bir ekmek ver bakalım!'],
  bakkalSag:'Eline sağlık! Babanın ekmeğinin tadı var.',
  tanis:{kasap:'Ben kasap Rıza, babanla otuz yıl komşuyduk. %s ver bakalım.',manav:'Ben manav Nermin, hayırlı olsun evladım. %s alayım.',bakkal:'Yine ben geldim evladım. %s ver bakalım.'},

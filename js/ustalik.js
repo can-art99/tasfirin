@@ -11,7 +11,7 @@ const TH={x:492,y:369,o:3.06}, RAF={}, GERI=[], BITTI=[], COP=[], KOVA=[];
 const OS=.92, OX=106, fx=x=>OX+x*OS, fy=y=>FY+11+y*OS;
 const UST=88, ARA=12, KARA=8, KX=fx(1018), SAG=786; // üst şeridin altı, boşluk, küreğin yeri, tezgâhın sağ kenarı
 const GX=i=>fx(AYAR.goz[i].x), yakinGoz=x=>[0,1,2].reduce((a,i)=>Math.abs(GX(i)-x)<Math.abs(GX(a)-x)?i:a,0);
-// Soldan sağa iş akışı: hamur kasaları, geniş tahta, fırın. Pişenler sepeti fırına en yakın köşede.
+// Soldan sağa iş akışı: hamur kasaları, geniş tahta, fırın. Pişen doğrudan dükkândaki sepetine gider, yazısı RAF'ın yerinde çıkar.
 function yerlesim(){
   const alt=H-14,bos=Math.max(0,Math.min(170,ex*.88)),sol=14-bos,gen=138+bos*.36;
   // Beş kasa. Ada soldaysa üstteki üçü biraz uzun olur, dördüncüsü adanın tam altında başlar.
@@ -22,7 +22,8 @@ function yerlesim(){
   const sagi=l=>Math.max(...l.map(a=>a.x+a.w))+ARA;
   // Aşağıda solda kalan kasalar tahtaya kadar genişler, yanlarında boşluk kalmaz.
   const sagUc=Math.max(...KASALAR.map(b=>b.x+b.w));KASALAR.slice(1).forEach(a=>a.w=sagUc-a.x);
-  let x=sagi(KASALAR.slice(0,1)),w=SAG-x;const sh=92+DY*.13,kap=Math.max(94,(w-4*ARA)*.163);
+  let x=sagi(KASALAR.slice(0,1)),w=SAG-x;const sh=92+DY*.13,kap=(w-5*ARA)/6;
+  // Altı kutuluk sıra: son iki yer peynir ve kaşar için boş.
   ALETLER.forEach((b,i)=>Object.assign(b,{x:x+i*(kap+ARA),y:UST,w:kap,h:sh}));
   const rx=x+4*(kap+ARA);Object.assign(RAF,{x:rx,w:x+w-rx,y:UST,h:sh});
   const ust=UST+sh+ARA,h=alt-ust;x=sagi(KASALAR);w=SAG-x;
