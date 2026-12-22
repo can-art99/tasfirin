@@ -1,7 +1,26 @@
 /* ============ MAHALLE: bahşiş, hediyeler, Evet/Hayır konuşmaları, veresiye ============ */
 const KISI_AD={teyze:'Teyze',amca:'Amca',ogrenci:'Öğrenci',kurye:'Kurye',esnaf:'Esnaf',hemsire:'Hemşire',balikci:'Balıkçı',ogretmen:'Öğretmen',muzisyen:'Müzisyen',nine:'Nine',bakkal:'Bakkal',kasap:'Kasap',manav:'Manav'};
 
-/* ---- bahşiş: hızlı ve güzel iş kavanozu doldurur, gün sonunda kasaya eklenir ---- */
+/* ---- sadaka kutusu: bahşişler burada birikir. Dokununca biriken paradan askıya bir ekmek asılır,
+   dokunulmayan para gün sonunda dükkâna kalır. Gönlü elle asılan ekmekten az artırır. ---- */
+const SADAKA={bedel:5,gonul:3};
+const kutuTuttu=p=>{const[x,y]=KAV();return Math.abs(p.x-x)<54&&p.y>y-108&&p.y<y+8};
+function sadakaVer(){
+  const o=G.ozet,[x,y]=KAV(),olmaz=s=>{yaz(s,x,y-128,'#ffe08a');Ses.cal('olmadi')};
+  if(G.aski.length>=6)return olmaz('Askı dolu');
+  if(o.bahsis<SADAKA.bedel)return olmaz('Kutuda '+SADAKA.bedel+' ₺ birikmeli');
+  o.bahsis-=SADAKA.bedel;G.sadaka++;G.kavSalla=.4;
+  const i=G.aski.length;G.aski.push({...yeniHamur('somun'),p:1,b:1.05,ciz:ORN.somun.ciz});
+  if(!az)ucan.push({aski:1,x,y:y-120,X:1112+(i%3)*56+askiX(),Y:206+(i/3|0)*84+askiY(),t0:G.sn});
+  o.aski++;say('aski');gonul(SADAKA.gonul);yaz('+'+SADAKA.gonul+' gönül',1160+askiX(),110+askiY(),'#ffd977');yaz('-'+SADAKA.bedel+' ₺',x,y-128,'#c9f0dc');Ses.cal('hazir');
+}
+// Kutuyu hiç kullanmayan oyuncuya yeterince para birikince bir kez anlatılır.
+function sadakaIpucu(){
+  if(!G.sadaka&&G.ozet.bahsis>=SADAKA.bedel&&G.aski.length<6){
+    const X=1160+askiX(),Y0=414+SY;kagit(X-104,Y0-27,208,54,13,'#ffe9a8');cizgi(`M${X-104},${Y0-6}L${X-118},${Y0+3}L${X-104},${Y0+10}`,2.2);
+    Y('Kutuya dokun,',X,Y0-11,20,INK);Y(SADAKA.bedel+' ₺ ile askıya ekmek',X,Y0+12,19,INK,'center',600);
+  }
+}
 const KAV=()=>[985,452+SY];
 function bahsisBirak(m){
   const hiz=m.kal/m.sab;
@@ -18,6 +37,7 @@ function bahsisKavanozu(x,y,n,o=1){
   const k=Math.min(30,Math.ceil(n/2));for(let i=0;i<k;i++){const s=i/6|0,X=((i*37)%70)-35+(s%2?6:0),Y0=-6-s*10-((i*13)%5);boya(elips(X,Y0,11,6.5,((i*7)%5-2)*.12),i%4?'#f9d36b':'#e9b65a',{g:0,w:1.6})}
   g.globalAlpha=.55;R(-34,-66,8,50,4,'#fff');g.globalAlpha=1;g.restore();kontur(p,2.2,'#4d6f70');
   boya(kutu(-32,-97,64,12,5),'#c3dcd8',{g:0,w:2.1});boya(kutu(-33,-47,66,24,6),'#fff6e4',{g:0,w:1.8});Y('Sadaka',0,-35,17.5,INK);
+  boya(kutu(-23,-72,46,20,6),'#478e83',{g:0,w:1.7});sigdir(n+' ₺',0,-61.5,16,40,'#fffdf2','center');
   g.restore();olc=1;
 }
 

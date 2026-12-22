@@ -92,7 +92,7 @@ function ac(q){
   return u;
 }
 const anlik=()=>({t:G.t,gel:G.gel,ozet:G.ozet,yakit:G.yakit,isi:G.isi,sonraki:G.sonraki,must:G.must,raf:G.raf.map(paket),goz:G.goz.map(z=>z.map(paket)),kurek:G.kurek.u.map(paket),tez:G.tez&&paket(G.tez)});
-const kayit=()=>({v:3,sahip:G.sahip,yeniSor:G.yeniSor,hediye:G.hediye,hediyeBekle:G.hediyeBekle,veresiye:G.veresiye,borc:G.borc,hikaye:G.hikaye,bakkal:G.bakkal,tanis:G.tanis,yarin:G.yarin,dun:G.dun,sohbet:G.sohbet,gun:G.gun,para:G.para,gonul:G.gonul,top:G.top,bas:G.bas,gorev:G.gorev,ses:G.ses,aski:G.aski.map(paket),an:G.ekran==='oyun'||G.ekran==='sohbet'?anlik():G.an});
+const kayit=()=>({v:3,sahip:G.sahip,yeniSor:G.yeniSor,hediye:G.hediye,hediyeBekle:G.hediyeBekle,veresiye:G.veresiye,borc:G.borc,hikaye:G.hikaye,bakkal:G.bakkal,tanis:G.tanis,yarin:G.yarin,dun:G.dun,sohbet:G.sohbet,sadaka:G.sadaka,gun:G.gun,para:G.para,gonul:G.gonul,top:G.top,bas:G.bas,gorev:G.gorev,ses:G.ses,aski:G.aski.map(paket),an:G.ekran==='oyun'||G.ekran==='sohbet'?anlik():G.an});
 function sakla(){try{localStorage.setItem(KAYIT,JSON.stringify(kayit(),(k,v)=>typeof v==='number'?Math.round(v*100)/100:v))}catch(e){}}
 // Eski kayıtta günle açılmış olanlar oyuncuda kalır.
 function eskiSahip(q){
@@ -104,7 +104,7 @@ function eskiSahip(q){
 function yukle(q){
   if(!q||!q.gun)return;
   Object.assign(G,{gun:q.gun,para:q.para??60,gonul:q.gonul??50,top:q.top||{gun:q.gun-1},bas:q.bas||{},gorev:q.gorev||null,ses:{...G.ses,...q.ses},an:q.an||null});
-  Object.assign(G,{sahip:q.sahip||eskiSahip(q),yeniSor:q.yeniSor||[],hediye:q.hediye||[],hediyeBekle:q.hediyeBekle||0,veresiye:q.veresiye||[],borc:q.borc||0,hikaye:q.hikaye??1,bakkal:q.bakkal||0,tanis:q.tanis||[],yarin:q.yarin||'',dun:q.dun||{},sohbet:q.sohbet||[]});
+  Object.assign(G,{sahip:q.sahip||eskiSahip(q),yeniSor:q.yeniSor||[],hediye:q.hediye||[],hediyeBekle:q.hediyeBekle||0,veresiye:q.veresiye||[],borc:q.borc||0,hikaye:q.hikaye??1,bakkal:q.bakkal||0,tanis:q.tanis||[],yarin:q.yarin||'',dun:q.dun||{},sohbet:q.sohbet||[],sadaka:q.sadaka||0});
   if(G.sahip.pogaca)G.sahip.peynir=1;
   try{G.aski=(q.aski||[]).map(ac)}catch(e){G.aski=[]}
 }

@@ -344,10 +344,10 @@ function bilet(m,i){
   if(oran<.25)kontur(kutu(x,US,w,UH,14),4,'#d9604e');
   if(m.soru)Y('Soru soruyor',x+w/2,30,25,'#c9584a');
   else if(m.istek||m.fakir){
-    urun(ORN[m.s[0]],x+35,30,.42,1,false);
+    urun(ORN[m.s[0]],x+35,30,.42*URUN_OLCU[m.s[0]],1,false);
     const satir=m.fakir?['Askıdan']:m.istek.ad.split(' ');
     satir.forEach((s,j)=>Y(s,x+70,31-(satir.length-1)*9+j*18,satir.length>1?20:24,INK,'left'));
-  }else m.s.forEach((t,j)=>urun(ORN[t],x+w/2+(j-(m.s.length-1)/2)*52,30,t==='somun'?.38:.42,1,false));
+  }else m.s.forEach((t,j)=>urun(ORN[t],x+w/2+(j-(m.s.length-1)/2)*52,30,.42*URUN_OLCU[t],1,false));
   cubuk(x+14,53,w-28,7,oran);
 }
 function biletler(){

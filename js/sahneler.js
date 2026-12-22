@@ -14,7 +14,8 @@ function cam(){const[x,y,w,h]=CAM(),f=cl(G.t/AYAR.gunSuresi);g.save();g.beginPat
  kontur(kutu(x,y,w,h,0),2);for(const i of[1,2])boya(kutu(x+w*i/3-7,y-1,14,h+2,0),'#d29a6c',{d:4})}
 function poset(x,y){cizgi(`M${x-12},${y+22}Q${x},${y-24} ${x+12},${y+22}`,2.4,'#9a6048');urun(ORN.somun,x,y+15,.33,1,false);boya(P2(`M${x-20},${y+20}L${x-22},${y+62}Q${x},${y+68} ${x+22},${y+62}L${x+20},${y+20}L${x+12},${y+24}L${x+4},${y+20}L${x-4},${y+24}L${x-12},${y+20}Z`),'#f8e6c2',{d:4,w:2})}
 /* Fırından çıkan her ürün tezgâha kendi sepetinde düşer, müşteriye de sepetiyle verilir. */
-const SEP_OLCU={somun:.92,pide:.9,simit:1.1,acma:1.1,pogaca:.96},SEPX=new WeakMap();
+// Ürünlerin birbirine göre boyu: pide en büyük, simit ile açma eşit, poğaça en küçük. Sepette, balonda ve bilette aynıdır.
+const URUN_OLCU={somun:.92,pide:1.02,simit:1.05,acma:1.05,pogaca:.76},pisenOlcu=u=>u.tip==='pogaca'?.8:1,SEPX=new WeakMap();
 // Sepetler ortada dizilir, çoğaldıkça küçülür ki dokuzu da sığsın.
 // Altıya kadar tek sıra. Daha fazlası iki sıraya geçer: arkada azı, önde çoğu durur, etiketler açıkta kalır.
 function sepetYer(i){
@@ -26,7 +27,7 @@ function urunSepeti(u,x,y,o,golge=true){
  g.save();g.translate(x,y);g.scale(o,o);const e=olc;olc=o;
  if(golge)yerGolge(5,52,66,10);
  boya(elips(0,2,66,17),'#b97f55',{g:0,w:2.3});boya(P2('M-59,1Q-42,-15 0,-14Q42,-15 59,1Q34,24 0,24Q-34,24 -59,1Z'),'#fff8ea',{d:4,w:1.8});
- g.restore();olc=e;urun(u,x,y-9*o,o*SEP_OLCU[u.tip],1,false);
+ g.restore();olc=e;urun(u,x,y-9*o,o*URUN_OLCU[u.tip],1,false);
  g.save();g.translate(x,y);g.scale(o,o);olc=o;
  const p=P2('M-66,2Q0,44 66,2L56,45Q0,64 -56,45Z');boya(p,'#dba673',{d:7,w:2.3});
  g.save();g.clip(p);for(let j=0;j<4;j++)for(let i=0;i<11;i++)cizgi(`M${-68+i*13+(j%2)*6.5},${10+j*12+Math.sin((i+.5)/11*Math.PI)*17}q6.5,5 11,0`,1.5,'#a86f48');g.restore();
@@ -66,13 +67,13 @@ let ucan=[];
 function sepetGitti(u,x,y,m){if(!az)ucan.push({u,x,y,X:XM(m),Y:352+SY,t0:G.sn})}
 function sepetUcan(){
  ucan=ucan.filter(q=>G.sn>=q.t0&&G.sn-q.t0<.34);
- for(const q of ucan){const t=(G.sn-q.t0)/.34,e=t*(2-t);g.save();g.globalAlpha=cl((1-t)*3);urunSepeti(q.u,lerp(q.x,q.X,e),lerp(q.y,q.Y,e)-Math.sin(t*Math.PI)*26,lerp(.95,.62,e),false);g.restore()}
+ for(const q of ucan){const t=(G.sn-q.t0)/.34,e=t*(2-t);if(q.aski){poset(lerp(q.x,q.X,e),lerp(q.y,q.Y,e)-Math.sin(t*Math.PI)*46);continue}g.save();g.globalAlpha=cl((1-t)*3);urunSepeti(q.u,lerp(q.x,q.X,e),lerp(q.y,q.Y,e)-Math.sin(t*Math.PI)*26,lerp(.95,.62,e),false);g.restore()}
 }
 function sahneDukkan(){serBg('dukkan');cam();hediyeler(false);G.must.forEach(kisi);serBg('tezgah');bahsisKavanozu(...KAV(),G.ozet.bahsis);hediyeler(true);const A=askiY(),B=sepetY();
- g.save();askiYerine();for(let i=0;i<G.aski.length;i++)if(!(d&&d.ne==='mal'&&d.kay==='aski'&&i===G.aski.length-1))poset(1112+(i%3)*56,206+(i/3|0)*84);g.restore();
+ g.save();askiYerine();for(let i=0;i<G.aski.length-ucan.filter(q=>q.aski&&G.sn-q.t0<.34).length;i++)if(!(d&&d.ne==='mal'&&d.kay==='aski'&&i===G.aski.length-1))poset(1112+(i%3)*56,206+(i/3|0)*84);g.restore();
  G.must.forEach(balon);G.must.forEach(soruDugme);
  for(const p of G.par)if(p.tur==='bozuk'&&p.t>0)boya(elips(p.x,p.y,10,10),'#f9d36b',{g:0,w:2});
- sepetler();sepetUcan();
+ sepetler();sepetUcan();sadakaIpucu();
  if(!G.raf.length)Y('Tezgâh boş. Fırına geçip siparişi hazırla.',610,B+24,26,'#8a5243','center',600);
  else if(G.gun===1&&G.ozet.sat<2)ipucu('Sepeti müşteriye sürükle veya dokun.',610,B-66);
  martiCiz()}
@@ -88,7 +89,7 @@ function etiket(s,x,y){kagit(x-56,y-16,112,32,8);Y(s,x,y,24,INK)}
 function sahneFirin(){serBg('firin');const k=G.kurek,u=G.tez,n=G.sn;
  malzeme();
  // fırın
- g.save();g.translate(OX,FY+11);g.scale(OS,OS);ates();g.save();agiz();G.goz.forEach((z,i)=>z.forEach(q=>urun(q,AYAR.goz[i].x,292+q.ly*.8*.66,.8,.68)));g.globalAlpha=1;par(['duman']);g.restore();
+ g.save();g.translate(OX,FY+11);g.scale(OS,OS);ates();g.save();agiz();G.goz.forEach((z,i)=>z.forEach(q=>urun(q,AYAR.goz[i].x,292+q.ly*.8*.66,.8*pisenOlcu(q),.68)));g.globalAlpha=1;par(['duman']);g.restore();
  const ix=cl(880+282*G.isi/112,886,1156);boya(P2(`M${ix},120L${ix-11},88Q${ix},80 ${ix+11},88Z`),'#fffaf0',{g:0});
  if(d&&d.ne==='kurek'&&k.t>.2)AYAR.goz.forEach(z=>kagit(z.x-52,349,104,18,9,z===AYAR.goz[yakinGoz(k.x)]?'#ffd873':'#f3e6cf'));
  // Dolu gözün altında pişme göstergesi: açık, altın, yanık

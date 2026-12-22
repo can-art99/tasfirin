@@ -10,7 +10,7 @@ function boyut(){const iw=innerWidth,ih=innerHeight;rot=ih>iw&&matchMedia('(poin
 function ciz(){g=g0;g.setTransform(dpr,0,0,dpr,0,0);if(rot){g.translate(innerWidth,0);g.rotate(Math.PI/2)}g.translate(ox,oy);g.scale(S,S);
  if(G.ekran==='yukleme')yukleme();else if(G.ekran==='giris')giris();else if(G.ekran==='ozet')ozet();else if(G.ekran==='hikaye')hikayeCiz();else if(G.ekran==='sohbet')sohbetCiz();else{g.save();if(!az&&G.kayma)g.translate(0,(G.gor==='firin'?1:-1)*G.kayma**2*60);G.gor==='firin'?sahneFirin():sahneDukkan();g.restore();ust();
   if(d&&d.ne==='mal'&&d.kay==='raf')urunSepeti(d.u,d.x,d.y-10,1.02,false);
-  else if(d&&d.ne==='mal')urun(d.u,d.x,d.y-10,d.kay==='tez'?1.5:1.1);
+  else if(d&&d.ne==='mal')urun(d.u,d.x,d.y-10,d.kay==='tez'?1.5:1.1*pisenOlcu(d.u));
   for(const y of G.yazi){g.globalAlpha=cl(y.o*1.6);const yy=y.y-(1.7-y.o)*26;g.font='800 31px "Baloo 2",sans-serif';g.textAlign='center';g.textBaseline='alphabetic';g.lineWidth=8;g.lineJoin='round';g.strokeStyle='#46292f';g.strokeText(y.s,y.x,yy+31*BUYUK);Y(y.s,y.x,yy,31,y.r);g.globalAlpha=1}}
  if(G.panel)panelCiz();
  bildirimCiz();

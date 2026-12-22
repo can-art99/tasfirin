@@ -23,7 +23,7 @@ function gunIpucu(o){
   if(o.az>1)return 'Bazıları az pişti. Gösterge altın rengine gelsin.';
   if(o.yanlis)return 'Özel siparişte malzemeyi istendiği kadar koy.';
   if(o.fazla>1)return 'Biraz fazla pişenler oldu. Daha erken çıkar.';
-  if(!o.aski)return 'Askıya bir ekmek asarsan mahallenin gönlü artar.';
+  if(!o.aski)return (o.bahsis>=SADAKA.bedel?'Sadaka kutusuna dokunursan '+SADAKA.bedel+' ₺ ile askıya ekmek asılır.':'Askıya bir ekmek asarsan mahallenin gönlü artar.');
   return o.bahsis?'Tertemiz bir gün. Eline sağlık usta!':'Hızlı verirsen kavanoza bahşiş düşer.';
 }
 function ozet(){

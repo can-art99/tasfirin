@@ -1,4 +1,6 @@
 Yenilikler
+• Bahşiş kavanozu artık sadaka kutusu: dokununca biriken paradan 5 ₺ ile askıya bir ekmek asılıyor. Dokunmazsan para gün sonunda sana kalıyor.
+• Ürünlerin boyları birbirine göre düzeldi.
 • Tezgâha yazarkasa, hesap defteri ve örtü geldi. Ürün çoğalınca sepetler iki sıraya diziliyor. Sepetlerin üstünde artık ne olduğu yazıyor: Az çörekotlu, Bol yumurtalı, Sade gibi.
 • Giriş ekranındaki kedi küçüldü.
 • Kıraathane baştan çizildi: herkes masasında oturuyor, tavla yenilendi, ocakta çelik çaydanlık, önünde de odun sobası var.
