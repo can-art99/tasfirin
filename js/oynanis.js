@@ -213,7 +213,7 @@ function malBirak(k,p,tik){const u=k.u;
  if(!tik){const s=G.must.find(m=>m.soru&&!m.cik&&Math.abs(p.x-XM(m))<135&&p.y<440+SY);if(s){yaz('Önce cevap ver',XM(s),250+SY);return}}
  let m=tik?aday.filter(m=>k.kay==='aski'?m.fakir:m.s.includes(u.tip)&&!m.fakir).sort((a,b)=>miktarPuani(b.istek,u)-miktarPuani(a.istek,u))[0]:aday.find(m=>Math.abs(p.x-XM(m))<135&&p.y<440+SY);
  if(!m)return;if(k.kay==='aski'&&!m.fakir){m.soz='Yok, o ihtiyacı olana kalsın.';return}
- if(ver(m,u)){if(k.kay==='raf'){const i=G.raf.indexOf(u);sepetGitti(u,tik?sepetX(i):p.x,tik?sepetY():p.y,m)}al()}}
+ if(ver(m,u)){if(k.kay==='raf'){const i=G.raf.indexOf(u);sepetGitti(u,tik?sepetX(i):p.x,tik?sepetYer(i)[2]:p.y,m)}al()}}
 function cizikAt(x1,y1,x2,y2){const u=G.tez;if(!cizilir(u)||u.ciz.length>=9)return;
  let a=[(x1-TH.x)/TH.o,(y1-TH.y)/TH.o],b=[(x2-TH.x)/TH.o,(y2-TH.y)/TH.o];const N=40,iç=[],[A,B]=u.tip==='pide'?[46,30]:olcu(u).map((v,i)=>v*(i?.82:.88));
  for(let i=0;i<=N;i++){const x=lerp(a[0],b[0],i/N),y=lerp(a[1],b[1],i/N);if((x/A)**2+(y/B)**2<1)iç.push([x,y])}

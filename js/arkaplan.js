@@ -99,11 +99,11 @@ function arkaDukkan(){
  Y('Askıda',1168,133,31,'#fff7e8');Y('ekmek',1168,161,31,'#fff7e8');for(let i=0;i<6;i++){const x=1112+(i%3)*56,y=206+(i/3|0)*84;boya(kutu(x-3.5,y-12,7,17,3),'#f6cf6a',{g:0,w:1.6});boya(elips(x,y+5,5.5,5),'#f6cf6a',{g:0,w:1.6})}
  g.restore();ustSerit()}
 function onTezgah(){const a=SY;tahtalar(-ex,402+a,W+2*ex,H+ey-402-a,4+Math.round((DY-SY)/45),'#dfa98e','#e8bb9e');boya(P2(`M${-ex-9},${386+a}L${W+ex+9},${386+a}L${W+ex+9},${414+a}L${-ex-9},${414+a}Z`),'#f0c99e',{d:5});
- ortu(sepetY());yazarKasa(238,450+a);acikDefter(984,440+a);
+ ortu(sepetY());acikDefter(270,434+a);yazarKasa(ADA.sol?112:94,sepetY()+68);
 }
 // Sepetlerin altındaki çizgili keten örtü, önü dantelli
 function ortu(B){
- const u=B-24,al=B+66,p=P2(`M196,${u}L1032,${u}L1056,${al}L172,${al}Z`);let dan=`M172,${al}`;for(let i=0;i<34;i++)dan+=`q13,15 26,0`;
+ const u=B-46,al=B+74,p=P2(`M196,${u}L1032,${u}L1056,${al}L172,${al}Z`);let dan=`M172,${al}`;for(let i=0;i<34;i++)dan+=`q13,15 26,0`;
  g.save();g.globalAlpha=.2;g.fillStyle='#5a2a35';g.fill(P2(`M176,${al-4}L1062,${al-4}L1064,${al+13}L180,${al+13}Z`));g.restore();
  boya(P2(dan+'Z'),'#fffaf0',{g:0,w:1.8});for(let i=0;i<34;i++)boya(elips(185+i*26,al+2.5,2.1,2.1),'#dfa98e',{g:0,w:1});
  boya(p,'#fbf1dc',{d:9,w:2.2});g.save();g.clip(p);

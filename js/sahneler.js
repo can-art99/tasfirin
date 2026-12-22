@@ -16,8 +16,12 @@ function poset(x,y){cizgi(`M${x-12},${y+22}Q${x},${y-24} ${x+12},${y+22}`,2.4,'#
 /* Fırından çıkan her ürün tezgâha kendi sepetinde düşer, müşteriye de sepetiyle verilir. */
 const SEP_OLCU={somun:.92,pide:.9,simit:1.1,acma:1.1,pogaca:.96},SEPX=new WeakMap();
 // Sepetler ortada dizilir, çoğaldıkça küçülür ki dokuzu da sığsın.
-function sepetYer(i){const n=G.raf.length,w=Math.min(136,(868-(n-1)*8)/n);return [612+(i-(n-1)/2)*(w+(n<7?14:8)),w]}
-function sepetTuttu(p,i){const [x,w]=sepetYer(i),B=sepetY();return Math.abs(p.x-x)<w/2+5&&p.y>B-66&&p.y<B+84}
+// Altıya kadar tek sıra. Daha fazlası iki sıraya geçer: arkada azı, önde çoğu durur, etiketler açıkta kalır.
+function sepetYer(i){
+ const n=G.raf.length,B=sepetY();if(n<7)return [612+(i-(n-1)/2)*(136+(n<6?14:6)),136,B];
+ const ark=n>>1,on=i>=ark,m=on?n-ark:ark,k=on?i-ark:i;return [612+(k-(m-1)/2)*150,106,B+(on?36:-42)];
+}
+function sepetTuttu(p,i){const [x,w,y]=sepetYer(i),tek=w>110;return Math.abs(p.x-x)<w/2+(tek?5:20)&&p.y>y-(tek?66:38)&&p.y<y+(tek?84:42)}
 function urunSepeti(u,x,y,o,golge=true){
  g.save();g.translate(x,y);g.scale(o,o);const e=olc;olc=o;
  if(golge)yerGolge(5,52,66,10);
@@ -39,22 +43,22 @@ function sepetYazi(u){
  ETIKET.set(u,l);return l;
 }
 function sepetEtiket(u,w,o){
- const l=sepetYazi(u);if(!l.length)return;const p=o>.8?17.5:15.5,h=l.length*(p+1)+7,y=Math.min(41*o,58*o-h/2+6);
+ const l=sepetYazi(u);if(!l.length)return;const p=o>.9?17.5:16.5,h=l.length*(p+1)+7,y=Math.min(41*o,58*o-h/2+6);
  g.font=`700 ${p}px "Baloo 2",sans-serif`;const e=Math.min(w-4,Math.max(...l.map(s=>g.measureText(s).width))+18);
  boya(kutu(-e/2,y-h/2,e,h,7),'#fffaf0',{g:0,w:1.8});l.forEach((s,i)=>sigdir(s,0,y+(i-(l.length-1)/2)*(p+1)+1,p,e-9,INK,'center'));
 }
 function sepetler(){
- const B=sepetY(),n=G.sn;
+ const n=G.sn;
  G.raf.forEach((u,i)=>{
-  const [hx,w]=sepetYer(i);let q=SEPX.get(u);
+  const [hx,hw,hy]=sepetYer(i);let q=SEPX.get(u);
   // İlk görünüşte yukarıdan düşer, yanındaki alınınca yerine kayar.
-  if(!q)SEPX.set(u,q={x:hx,sn:n,t0:n+.12+Math.min(i,5)*.09});
-  q.x=az?hx:lerp(q.x,hx,1-Math.exp(-cl(n-q.sn,0,.1)*14));q.sn=n;
+  if(!q)SEPX.set(u,q={x:hx,y:hy,w:hw,sn:n,t0:n+.12+Math.min(i,5)*.09});
+  const e=az?1:1-Math.exp(-cl(n-q.sn,0,.1)*14);q.x=lerp(q.x,hx,e);q.y=lerp(q.y,hy,e);q.w=lerp(q.w,hw,e);q.sn=n;const w=q.w;
   if(d&&d.u===u)return;
   const t=az?1:cl((n-q.t0)/.26);if(!t&&n<q.t0)return;
   if(t>=1&&!q.indi){q.indi=1;if(!az)Ses.cal('tahta',.08)}
   const s=t<1?0:Math.max(0,1-(n-q.t0-.26)/.16)*(az?0:1);
-  g.save();g.translate(q.x,B+52);g.scale(1+s*.05,1-s*.07);g.translate(0,-52*w/136-(1-t*t)*150);urunSepeti(u,0,0,w/136,t>=1);sepetEtiket(u,w,w/136);g.restore();
+  g.save();g.translate(q.x,q.y+52*w/136);g.scale(1+s*.05,1-s*.07);g.translate(0,-52*w/136-(1-t*t)*150);urunSepeti(u,0,0,w/136,t>=1);sepetEtiket(u,w,w/136);g.restore();
  });
 }
 // Verilen sepet müşteriye doğru gider.

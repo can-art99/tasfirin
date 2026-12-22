@@ -32,7 +32,7 @@ function ozet(){
   g.fillStyle='rgba(44,32,62,.56)';g.fillRect(-ex,-ey,W+2*ex,H+2*ey);
   // lambanın ışığı
   const l=g.createRadialGradient(M,60+q,30,M,200+q,620);l.addColorStop(0,'rgba(255,214,140,.5)');l.addColorStop(1,'rgba(255,190,110,0)');g.fillStyle=l;g.fillRect(-ex,-ey,W+2*ex,H+2*ey);
-  kedi(82,B+64);bahsisKavanozu(182,B+64,o.bahsis,1.05);
+  kedi(222,B+64);bahsisKavanozu(312,B+64,o.bahsis,.95);
   const gel=(i,f)=>{const a=cl((t-.25-i*.16)*5);if(a<=0)return;g.save();g.globalAlpha=a;g.translate(0,(1-a)*10);f();g.restore()};
   g.save();g.translate(0,q);
   for(const x of [X+70,X+w-70]){cizgi(`M${x},${-ey-q-5}L${x},40`,7);cizgi(`M${x},${-ey-q-5}L${x},40`,3.4,'#d9b98c')}

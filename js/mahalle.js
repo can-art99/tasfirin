@@ -2,7 +2,7 @@
 const KISI_AD={teyze:'Teyze',amca:'Amca',ogrenci:'Öğrenci',kurye:'Kurye',esnaf:'Esnaf',hemsire:'Hemşire',balikci:'Balıkçı',ogretmen:'Öğretmen',muzisyen:'Müzisyen',nine:'Nine',bakkal:'Bakkal',kasap:'Kasap',manav:'Manav'};
 
 /* ---- bahşiş: hızlı ve güzel iş kavanozu doldurur, gün sonunda kasaya eklenir ---- */
-const KAV=()=>[104,sepetY()+62];
+const KAV=()=>[985,452+SY];
 function bahsisBirak(m){
   const hiz=m.kal/m.sab;
   if(m.esnaf&&!m.veresiye&&m.kalite>=.6){const n=Math.max(3,Math.round(m.ucret*.2));G.ozet.bahsis+=n;yaz('+'+n+' ₺ bahşiş',XM(m)+40,300+SY,'#c9f0dc');for(let i=0;i<3;i++)G.par.push({tur:'bozuk',x0:XM(m),y0:330+SY,x:XM(m),y:330+SY,t:-i*.16,o:1});return}
@@ -17,7 +17,7 @@ function bahsisKavanozu(x,y,n,o=1){
   g.fillStyle='rgba(226,243,240,.82)';g.fill(p);g.save();g.clip(p);
   const k=Math.min(30,Math.ceil(n/2));for(let i=0;i<k;i++){const s=i/6|0,X=((i*37)%70)-35+(s%2?6:0),Y0=-6-s*10-((i*13)%5);boya(elips(X,Y0,11,6.5,((i*7)%5-2)*.12),i%4?'#f9d36b':'#e9b65a',{g:0,w:1.6})}
   g.globalAlpha=.55;R(-34,-66,8,50,4,'#fff');g.globalAlpha=1;g.restore();kontur(p,2.2,'#4d6f70');
-  boya(kutu(-32,-97,64,12,5),'#c3dcd8',{g:0,w:2.1});boya(kutu(-33,-47,66,24,6),'#fff6e4',{g:0,w:1.8});Y('Bahşiş',0,-35,18.5,INK);
+  boya(kutu(-32,-97,64,12,5),'#c3dcd8',{g:0,w:2.1});boya(kutu(-33,-47,66,24,6),'#fff6e4',{g:0,w:1.8});Y('Sadaka',0,-35,17.5,INK);
   g.restore();olc=1;
 }
 
