@@ -53,8 +53,8 @@ function yerel(e){
  if(r&&r.width&&r.height){x=(x-r.left)*innerWidth/r.width;y=(y-r.top)*innerHeight/r.height}
  if(rot)[x,y]=[y,innerWidth-x];return{x:(x-ox)/S,y:(y-oy)/S}}
 const ic=(p,x,y,w,h)=>p.x>x&&p.x<x+w&&p.y>y&&p.y<y+h;
-const BT={gec:[1056,7,210,68],defter:[900,8,66,66],dur:[978,8,66,66],ana:[70,392,300,92]};
-const rafSira=()=>G.raf.length>4?5:4,rafX=i=>{const n=G.raf.length,s=rafSira();return RAF.x+RAF.w/2+(i%s-(Math.min(n,s)-1)/2)*(RAF.w-76)/(s-1)},sepetX=i=>272+i*85,sepetY=()=>500+SY+(DY-SY)*.45,askiY=()=>SY*.6,askiX=()=>ADA.sag?-28:0;
+const BT={gec:[1050,7,216,62],defter:[900,8,66,66],dur:[978,8,66,66],ana:[70,392,300,92]};
+const rafSira=()=>G.raf.length>4?5:4,rafX=i=>{const n=G.raf.length,s=rafSira();return RAF.x+RAF.w/2+(i%s-(Math.min(n,s)-1)/2)*(RAF.w-76)/(s-1)},sepetX=i=>sepetYer(G.raf[i])[0],sepetY=()=>500+SY+(DY-SY)*.45,askiY=()=>SY*.6,askiX=()=>ADA.sag?-28:0;
 // Ada sağdaysa askı panosu küçülüp pencereyle adanın arasına girer.
 function askiYerine(){g.translate(0,askiY());if(ADA.sag){g.translate(1046,96);g.scale(.79,.79);g.translate(-1070,-96)}}
 
@@ -120,7 +120,7 @@ cv.addEventListener('pointerdown',e=>{
  if(G.gor==='dukkan'){
   {const k=konusan();if(k){konusmaIlerle(k);return}}
   for(const m of G.must)if(m.soru&&m.gir>=.87&&!m.cik)for(const i of [0,1])if(ic(p,...soruAlan(m,i))){cevapla(m,!i);return}
-  for(let i=0;i<G.raf.length;i++)if(Math.hypot(p.x-sepetX(i),p.y-sepetY())<52){d.ne='mal';d.u=G.raf[i];d.kay='raf';d.i=i;Ses.cal('tikla');return}
+  for(let i=0;i<G.raf.length;i++)if(sepetSec(p)===G.raf[i]){d.ne='mal';d.u=G.raf[i];d.kay='raf';d.i=i;Ses.cal('tikla');return}
   if(ic(p,1070+askiX(),96+askiY(),200,320)&&G.aski.length){d.ne='mal';d.u=G.aski[G.aski.length-1];d.kay='aski';Ses.cal('tikla')}
   return}
  const k=G.kurek,kp=kurekP(k);

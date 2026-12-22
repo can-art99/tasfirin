@@ -82,7 +82,7 @@ function hikayeCiz(){
   // anahtar
   g.save();g.globalAlpha=a;g.translate(1060,H/2+90);g.rotate(-.5);boya(elips(0,0,34,34),'#e0b552',{d:5,w:2.2});E(0,0,13,13,'#a8664a');kontur(elips(0,0,13,13),2);boya(kutu(28,-9,120,18,4),'#e0b552',{d:4,w:2.2});boya(kutu(116,9,12,22,2),'#e0b552',{g:0,w:2});boya(kutu(96,9,10,16,2),'#e0b552',{g:0,w:2});cizgi('M-30,-30C-60,-70 -40,-110 -10,-120',3,'#c9584a');g.restore();
  }else{
-  serBg('sokak');
+  serBg('sokak');masaDis();
   const ac=k.i===3?1:k.i===2?(az?1:cl(t/2.6)*cl(t/2.6)*(3-2*cl(t/2.6))):0;
   if(ac>.7){g.save();g.globalAlpha=cl((ac-.7)/.3);g.beginPath();g.ellipse(704,cy+144,46,66,0,Math.PI,T);g.clip();alevler(704,cy+143,66,48,3);g.restore()}
   kepenk(140,782,cy+2,y0,ac);
