@@ -98,9 +98,8 @@ function arkaDukkan(){
  yerGolge(1174,246,102,146);boya(kd(1070,96,196,280,14,2),'#d29a6c',{d:6});boya(kd(1081,107,174,258,8,1.5),'#e69782',{d:6});
  Y('Askıda',1168,133,31,'#fff7e8');Y('ekmek',1168,161,31,'#fff7e8');for(let i=0;i<6;i++){const x=1112+(i%3)*56,y=206+(i/3|0)*84;boya(kutu(x-3.5,y-12,7,17,3),'#f6cf6a',{g:0,w:1.6});boya(elips(x,y+5,5.5,5),'#f6cf6a',{g:0,w:1.6})}
  g.restore();ustSerit()}
-function onTezgah(){const a=SY,b=sepetY()-500;tahtalar(-ex,402+a,W+2*ex,H+ey-402-a,4+Math.round((DY-SY)/45),'#dfa98e','#e8bb9e');boya(P2(`M${-ex-9},${386+a}L${W+ex+9},${386+a}L${W+ex+9},${414+a}L${-ex-9},${414+a}Z`),'#f0c99e',{d:5});
- // sepetlerin durduğu servis tahtası
- g.save();g.translate(0,b);yerGolge(616,566,440,20);boya(kd(170,524,884,44,14,1.5),'#c98d62',{d:6});cizgi('M186,533L1038,533',1.6,'#e9bd8c');for(const x of[260,470,700,930])cizgi(`M${x},546q30,-5 60,0`,1.3,'#a06a48');g.restore()}
+function onTezgah(){const a=SY;tahtalar(-ex,402+a,W+2*ex,H+ey-402-a,4+Math.round((DY-SY)/45),'#dfa98e','#e8bb9e');boya(P2(`M${-ex-9},${386+a}L${W+ex+9},${386+a}L${W+ex+9},${414+a}L${-ex-9},${414+a}Z`),'#f0c99e',{d:5});
+}
 // Her arka plan ilk gerektiğinde çizilir. Yükleme ekranı hepsini sırayla hazırlar.
 const KATLAR={yukleme:()=>arkaYukleme(),sokak:()=>arkaSokak(),firin:arkaFirin,dukkan:arkaDukkan,tezgah:onTezgah,defter:()=>arkaDefter()};
 function arkalar(){bg={};kisiBuf={};for(const k in DOKU)delete DOKU[k]}

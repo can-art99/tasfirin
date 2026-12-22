@@ -13,45 +13,49 @@ function cam(){const[x,y,w,h]=CAM(),f=cl(G.t/AYAR.gunSuresi);g.save();g.beginPat
  g.fillStyle='rgba(255,250,247,.32)';if(havaTur()!=='yagmur')g.fillRect(x,y,w,h);g.globalAlpha=.22;g.fillStyle='#fff';for(const[q,e]of[[110,70],[210,24],[640,90]])g.fill(P2(`M${x+q},${y}L${x+q+e},${y}L${x+q+e-130},${y+h}L${x+q-130},${y+h}Z`));g.globalAlpha=1;g.restore();
  kontur(kutu(x,y,w,h,0),2);for(const i of[1,2])boya(kutu(x+w*i/3-7,y-1,14,h+2,0),'#d29a6c',{d:4})}
 function poset(x,y){cizgi(`M${x-12},${y+22}Q${x},${y-24} ${x+12},${y+22}`,2.4,'#9a6048');urun(ORN.somun,x,y+15,.33,1,false);boya(P2(`M${x-20},${y+20}L${x-22},${y+62}Q${x},${y+68} ${x+22},${y+62}L${x+20},${y+20}L${x+12},${y+24}L${x+4},${y+20}L${x-4},${y+24}L${x-12},${y+20}Z`),'#f8e6c2',{d:4,w:2})}
-/* Her ürünün kendi sepeti var. Açılan ürün sayısı kadar sepet ortada, eşit aralıkla durur. */
-const SEP_OLCU={somun:.7,pide:.68,simit:.84,acma:.84,pogaca:.72};
-function sepetKutu(tip){
- const l=URUNLER.filter(acikMi),n=l.length,w=Math.min(216,(860-(n-1)*14)/n),i=Math.max(0,l.indexOf(tip));
- return {x:612+(i-(n-1)/2)*(w+14),w,l};
-}
-function sepetYer(u){
- const k=sepetKutu(u.tip),a=G.raf.filter(q=>q.tip===u.tip),i=a.indexOf(u),n=a.length,ad=Math.min(48,(k.w-96)/Math.max(1,n-1));
- return [k.x+(i-(n-1)/2)*ad,sepetY()-6-(i%2)*7];
-}
-// Üst üste duranlardan parmağa en yakın olan seçilir. Sepetin kendisine dokunmak da en öndekini verir.
-function sepetSec(p){
- let en=null,m=1e9;for(const u of G.raf){const [x,y]=sepetYer(u),q=Math.hypot(p.x-x,(p.y-y)*.6);if(q<Math.max(52,sepetKutu(u.tip).w*.5)&&p.y>y-60&&p.y<y+84&&q<m){m=q;en=u}}
- return en;
+/* Fırından çıkan her ürün tezgâha kendi sepetinde düşer, müşteriye de sepetiyle verilir. */
+const SEP_OLCU={somun:.92,pide:.9,simit:1.1,acma:1.1,pogaca:.96},SEPX=new WeakMap();
+// Sepetler ortada dizilir, çoğaldıkça küçülür ki dokuzu da sığsın.
+function sepetYer(i){const n=G.raf.length,w=Math.min(136,(868-(n-1)*8)/n);return [612+(i-(n-1)/2)*(w+(n<7?14:8)),w]}
+function sepetTuttu(p,i){const [x,w]=sepetYer(i),B=sepetY();return Math.abs(p.x-x)<w/2+5&&p.y>B-66&&p.y<B+84}
+function urunSepeti(u,x,y,o,golge=true){
+ g.save();g.translate(x,y);g.scale(o,o);const e=olc;olc=o;
+ if(golge)yerGolge(5,52,66,10);
+ boya(elips(0,2,66,17),'#b97f55',{g:0,w:2.3});boya(P2('M-59,1Q-42,-15 0,-14Q42,-15 59,1Q34,24 0,24Q-34,24 -59,1Z'),'#fff8ea',{d:4,w:1.8});
+ g.restore();olc=e;urun(u,x,y-9*o,o*SEP_OLCU[u.tip],1,false);
+ g.save();g.translate(x,y);g.scale(o,o);olc=o;
+ const p=P2('M-66,2Q0,44 66,2L56,45Q0,64 -56,45Z');boya(p,'#dba673',{d:7,w:2.3});
+ g.save();g.clip(p);for(let j=0;j<4;j++)for(let i=0;i<11;i++)cizgi(`M${-68+i*13+(j%2)*6.5},${10+j*12+Math.sin((i+.5)/11*Math.PI)*17}q6.5,5 11,0`,1.5,'#a86f48');g.restore();
+ cizgi('M-66,2Q0,44 66,2',8.5);cizgi('M-66,2Q0,44 66,2',4.6,'#e9bd8c');g.restore();olc=e;
 }
 function sepetler(){
- const B=sepetY();
- for(const t of sepetKutu('somun').l){
-  const {x,w}=sepetKutu(t),a=G.raf.filter(u=>u.tip===t),hh=60;
-  yerGolge(x+5,B+62,w*.5,11);
-  // arka kenar ve içindeki bez
-  boya(elips(x,B+4,w/2,18),'#b97f55',{g:0,w:2.3});boya(P2(`M${x-w/2+9},${B+3}Q${x-w*.3},${B-13} ${x},${B-11}Q${x+w*.3},${B-13} ${x+w/2-9},${B+3}Q${x},${B+26} ${x-w/2+9},${B+3}Z`),'#fff8ea',{d:4,w:1.8});
-  a.forEach(u=>{if(!(d&&d.u===u))urun(u,...sepetYer(u),SEP_OLCU[t],1,false)});
-  // ön yüz
-  const p=P2(`M${x-w/2},${B+4}Q${x},${B+38} ${x+w/2},${B+4}L${x+w*.43},${B+hh-4}Q${x},${B+hh+9} ${x-w*.43},${B+hh-4}Z`);
-  boya(p,'#dba673',{d:7,w:2.3});g.save();g.clip(p);
-  for(let j=0;j<4;j++)for(let i=0;i<w/13+1;i++)cizgi(`M${x-w/2+i*13+(j%2)*6.5},${B+14+j*12+Math.sin((i+.5)/(w/13)*Math.PI)*13}q6.5,5 11,0`,1.5,'#a86f48');g.restore();
-  cizgi(`M${x-w/2},${B+4}Q${x},${B+38} ${x+w/2},${B+4}`,8.5);cizgi(`M${x-w/2},${B+4}Q${x},${B+38} ${x+w/2},${B+4}`,4.6,'#e9bd8c');
-  const ad=AYAR.urun[t].baslik;boya(kutu(x-50,B+30,100,27,9),'#fff8ed',{g:0,w:1.9});Y(ad,x,B+43.5,20.5,a.length?INK:'#a58a7c');
-  if(a.length>1){boya(elips(x+w*.39,B+42,14,14),'#478e83',{g:0,w:2});Y(a.length+'',x+w*.39,B+42,18,'#fffdf2')}
- }
+ const B=sepetY(),n=G.sn;
+ G.raf.forEach((u,i)=>{
+  const [hx,w]=sepetYer(i);let q=SEPX.get(u);
+  // İlk görünüşte yukarıdan düşer, yanındaki alınınca yerine kayar.
+  if(!q)SEPX.set(u,q={x:hx,sn:n,t0:n+.12+Math.min(i,5)*.09});
+  q.x=az?hx:lerp(q.x,hx,1-Math.exp(-cl(n-q.sn,0,.1)*14));q.sn=n;
+  if(d&&d.u===u)return;
+  const t=az?1:cl((n-q.t0)/.26);if(!t&&n<q.t0)return;
+  if(t>=1&&!q.indi){q.indi=1;if(!az)Ses.cal('tahta',.08)}
+  const s=t<1?0:Math.max(0,1-(n-q.t0-.26)/.16)*(az?0:1);
+  g.save();g.translate(q.x,B+52);g.scale(1+s*.05,1-s*.07);urunSepeti(u,0,-52*w/136-(1-t*t)*150,w/136,t>=1);g.restore();
+ });
+}
+// Verilen sepet müşteriye doğru gider.
+let ucan=[];
+function sepetGitti(u,x,y,m){if(!az)ucan.push({u,x,y,X:XM(m),Y:352+SY,t0:G.sn})}
+function sepetUcan(){
+ ucan=ucan.filter(q=>G.sn>=q.t0&&G.sn-q.t0<.34);
+ for(const q of ucan){const t=(G.sn-q.t0)/.34,e=t*(2-t);g.save();g.globalAlpha=cl((1-t)*3);urunSepeti(q.u,lerp(q.x,q.X,e),lerp(q.y,q.Y,e)-Math.sin(t*Math.PI)*26,lerp(.95,.62,e),false);g.restore()}
 }
 function sahneDukkan(){serBg('dukkan');cam();hediyeler(false);G.must.forEach(kisi);serBg('tezgah');bahsisKavanozu(...KAV(),G.ozet.bahsis);hediyeler(true);const A=askiY(),B=sepetY();
  g.save();askiYerine();for(let i=0;i<G.aski.length;i++)if(!(d&&d.ne==='mal'&&d.kay==='aski'&&i===G.aski.length-1))poset(1112+(i%3)*56,206+(i/3|0)*84);g.restore();
  G.must.forEach(balon);G.must.forEach(soruDugme);
  for(const p of G.par)if(p.tur==='bozuk'&&p.t>0)boya(elips(p.x,p.y,10,10),'#f9d36b',{g:0,w:2});
- sepetler();
- if(!G.raf.length)Y('Sepetler boş. Fırına geçip siparişi hazırla.',610,B-58,24,'#8a5243','center',600);
- else if(G.gun===1&&G.ozet.sat<2)ipucu('Ürünü müşteriye sürükle veya dokun.',610,B-62);
+ sepetler();sepetUcan();
+ if(!G.raf.length)Y('Tezgâh boş. Fırına geçip siparişi hazırla.',610,B+24,26,'#8a5243','center',600);
+ else if(G.gun===1&&G.ozet.sat<2)ipucu('Sepeti müşteriye sürükle veya dokun.',610,B-66);
  martiCiz()}
 function ates(){const h=cl(G.isi/95,.1,1.1),n=G.sn;g.save();agiz();
  g.globalAlpha=h*.85;const q=g.createRadialGradient(830,290,10,850,290,400);q.addColorStop(0,'rgba(255,190,110,.75)');q.addColorStop(.45,'rgba(246,140,90,.32)');q.addColorStop(1,'rgba(246,140,90,0)');g.fillStyle=q;g.fillRect(770,90,500,270);g.globalAlpha=1;
@@ -85,7 +89,7 @@ function sahneFirin(){serBg('firin');const k=G.kurek,u=G.tez,n=G.sn;
  for(const z of G.dok){const a=z[3]?3:3.7,b=z[3]?2.1:2;E(z[0]+.5,z[1]+1.1,a+.4,b+.4,'#b98a5599',z[2]);E(z[0],z[1],a,b,z[3]?'#3a313d':'#fbe6bb',z[2])};
  if(u){if(!(d&&d.ne==='mal'&&d.u===u)){const z=u.bitti?1+Math.sin(n*3)*5:0;if(z){g.save();g.globalAlpha=.5;E(TH.x,TH.y+4,olcu(u)[0]*TH.o+12,olcu(u)[1]*TH.o+8,'#fff3c4');g.restore()}urun(u,TH.x,TH.y-z,TH.o*(u.bitti?.94:1))}
   if(u.p<1&&!d&&u.tip==='simit'){const r=TH.o*46;g.save();g.translate(TH.x,TH.y);g.rotate(n*1.3);g.setLineDash([16,14]);g.strokeStyle='rgba(222,110,80,.9)';g.lineWidth=5;g.beginPath();g.arc(0,0,r,0,T*.82);g.stroke();g.setLineDash([]);g.rotate(T*.82);g.beginPath();g.moveTo(r-13,-3);g.lineTo(r+13,-3);g.lineTo(r,19);g.fillStyle='#e07a58';g.fill();g.restore()}
-  if(u.p<1&&!d&&u.tip==='pogaca')ok(TH.x+TH.o*64,TH.y,Math.PI);
+  if(u.p<1&&!d&&u.tip==='pogaca'&&u.pey.length&&G.alet!=='peynir')ok(TH.x+TH.o*64,TH.y,Math.PI);
   if(u.p<1&&!d&&u.tip==='somun'){const s=Math.abs(Math.sin(n*4)*9);for(const q of[-1,1]){g.save();g.translate(TH.x+q*(TH.w*.4+s),TH.y);g.rotate(q*Math.PI/2);g.scale(.8,.8);boya(P2('M0,-24L22,4L-22,4Z'),'#ee8a66',{g:0});g.restore()}}
   // Açma: önce uçlar ters yönde burulur, sonra aşağıda buluşur.
   if(u.p<1&&!d&&u.tip==='acma'){const s=Math.sin(n*3.4)*9;for(const q of[-1,1]){const bur=u.p<BURMA;g.save();g.translate(TH.x+q*(TH.o*(bur?66:60)),TH.y+(bur?0:TH.o*17));g.rotate(bur?(q>0?0:Math.PI):-q*Math.PI*.62);g.translate(0,bur?s:-Math.abs(s));g.scale(.85,.85);boya(P2('M0,-34L22,-8L9,-8L9,20L-9,20L-9,-8L-22,-8Z'),'#ee8a66',{g:0});g.restore()}}

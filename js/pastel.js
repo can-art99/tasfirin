@@ -203,11 +203,14 @@ function tezgahCiz(){
     const {x,y,w,h,tur}=b,X=x+w/2,siyah=tur==='corek';
     R(x+4,y+6,w,h,14,'#6f353226');
     boya(kutu(x,y,w,h,14),'#c5d2cf',{d:5});
-    if(!acikMi(tur)){const p=kutu(x+8,y+8,w-16,h-16,9);boya(p,'#a9bab6',{d:5,w:1.9});for(const q of [.3,.5,.7])cizgi(`M${x+16},${y+h*q-8}l${w-32},0`,1.3,'#7f9691');kilit(X,y+h*.4,.82);kagit(x+3,y+h-29,w-6,29,9,'#fff8ed');Y(kilitYazi(tur),X,y+h-14.5,19.5,'#8d6a5c');continue}
+    if(!acikMi(tur)){const p=kutu(x+8,y+8,w-16,h-16,9);boya(p,'#a9bab6',{d:5,w:1.9});for(const q of [.3,.5,.7])cizgi(`M${x+16},${y+h*q-8}l${w-32},0`,1.3,'#7f9691');kilit(X,y+h*.4,.82);kagit(x+3,y+h-29,w-6,29,9,'#fff8ed');sigdir(kilitYazi(tur),X,y+h-14.5,19,w-14,'#8d6a5c','center');continue}
     const ic=kutu(x+8,y+8,w-16,h-16,9);
-    boya(ic,{susam:'#ebc887',corek:'#665763',yumurta:'#f6b93f',jilet:'#f4e6d2'}[tur],{d:6,w:1.9});
+    boya(ic,{susam:'#ebc887',corek:'#665763',yumurta:'#f6b93f',jilet:'#f4e6d2',peynir:'#d5e6e6'}[tur],{d:6,w:1.9});
     g.save();g.clip(ic);
-    if(tur==='yumurta'){
+    if(tur==='peynir'){
+      sd=41;R(x+8,y+8,w-16,10,0,'#b9d0d0');
+      for(let j=0;j<7;j++)for(let i=0;i<8;i++)peynirParca(x+10+i*(w-20)/7+(j%2?5:-2)+sr()*4,y+17+j*(h-46)/6+sr()*4,sr()*T,(i+j*3)%4,1.75+sr()*.4);
+    }else if(tur==='yumurta'){
       leke(x+w*.3,y+h*.3,w*.3,h*.16,'#ffe9a6',.5);leke(x+w*.75,y+h*.55,w*.3,h*.2,'#dd8a24',.35);
       for(const [a,b2,r] of [[.2,.28,.8],[.42,.52,1.1],[.72,.3,.9]])cizgi(`M${x+w*a},${y+h*b2}q${13*r},${-9*r} ${25*r},0t${21*r},${3*r}`,2.6,'#ffe08f');
       for(const [a,b2,r] of [[.17,.55,3.4],[.23,.5,2],[.86,.24,2.8],[.62,.62,2.2]])E(x+w*a,y+h*b2,r,r,'#fff0b8');
@@ -237,15 +240,17 @@ function jilet(x,y,a=-.7,o=1){
   g.save();g.translate(x,y);g.rotate(a);g.scale(o,o);olc=o;
   boya(P2('M-3,-2Q8,-12 34,-9L34,8L6,8Z'),'#dfe9e6',{d:3,w:2.1});boya(kutu(28,-10,70,19,8),'#d97869',{d:4,w:2.2});E(86,-.5,3,3,INK);g.restore();olc=1;
 }
-function kepce(x,y,siyah){
+function kepce(x,y,tur){
+  const siyah=tur==='corek';
   g.save();g.translate(x+6,y-44);g.rotate(-.35);
   boya(kutu(16,-6,62,12,6),'#dda878',{d:3,w:2.1});boya(elips(0,0,25,17),'#eec58c',{d:4,w:2.2});
-  const p=elips(0,-2,18,11);g.fillStyle=siyah?'#4b414e':'#f1d59b';g.fill(p);kontur(p,1.6);
+  const p=elips(0,-2,18,11);g.fillStyle=siyah?'#4b414e':tur==='peynir'?'#efe6cf':'#f1d59b';g.fill(p);kontur(p,1.6);
+  if(tur==='peynir'){for(const [a,b,v] of [[-9,-4,0],[8,-5,1],[0,-9,2],[-3,1,3],[9,2,0],[-11,2,1],[2,-3,2]])peynirParca(a,b,v+a,v,1.7);g.restore();return}
   for(let i=0;i<46;i++){const a=i*2.4,r=Math.sqrt(i/46);E(Math.cos(a)*r*15.5,-2+Math.sin(a)*r*8.6,2,1.1,siyah?(i%2?'#2f2833':'#6b5e70'):(i%2?'#fff1cd':'#e2b56f'),a)}g.restore();
 }
 function eldeki(){
   if(d?.ne!=='alet'||Math.hypot(d.x-d.bx,d.y-d.by)<6&&d.kaptan)return;
-  if(d.alet==='yumurta')firca(d.x,d.y);else if(d.alet==='jilet')jilet(d.x,d.y);else kepce(d.x,d.y,d.alet==='corek');
+  if(d.alet==='yumurta')firca(d.x,d.y);else if(d.alet==='jilet')jilet(d.x,d.y);else kepce(d.x,d.y,d.alet);
 }
 /* Sürülen yumurta kendi tuvalinde birikir: üst üste binen fırça izleri koyulaşmaz, eski izler yeniden çizilmez. */
 const YUMT=new WeakMap();
@@ -295,7 +300,7 @@ function malzeme(){
 /* Tahtanın üstündeki yazı yalnızca öneridir; hiçbir adım zorunlu değil. */
 function yonerge(u){
   if(!u)return 'Soldan hamur al';
-  if(u.p<1)return u.tip==='somun'?'Parmağınla sağa sola yuvarla':u.tip==='pogaca'?'Yukarıdan aşağı çek, peynirin üstüne katla':u.tip==='acma'?(u.p<BURMA?'Ucundan tut, yukarı aşağı burarak çevir':'Uçları çekip birleştir'):'Parmağını daire çizerek gezdir';
+  if(u.p<1)return u.tip==='somun'?'Parmağınla sağa sola yuvarla':u.tip==='pogaca'?(peynirOlur(u)&&G.alet!=='peynir'&&d?.alet!=='peynir'&&!u.pey.length?'Peyniri kutudan hamura sürükle':(d?.alet||G.alet)==='peynir'&&peynirOlur(u)?'Hamurun üstünde gezdir':'Yukarıdan aşağı çek, peynirin üstüne katla'):u.tip==='acma'?(u.p<BURMA?'Ucundan tut, yukarı aşağı burarak çevir':'Uçları çekip birleştir'):'Parmağını daire çizerek gezdir';
   if(u.bitti)return 'Hamuru tut, küreğe sürükle';
   const al=d?.ne==='alet'?d.alet:G.alet;
   if(al==='susam'||al==='corek')return 'Hamurun üstünde gezdir, serp';

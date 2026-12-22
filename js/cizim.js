@@ -82,11 +82,19 @@ function acma(u){
 }
 /* Poğaça: peynirli hamur yukarıdan aşağı katlanır, yarım ay olur. Alt kenarı çatalla bastırılmış gibi kıvrımlı. */
 const HILAL=P2('M-51,-12C-51,-27 -27,-36 0,-36C27,-36 51,-27 51,-12C53,10 28,30 0,30C-28,30 -53,10 -51,-12Z');
+// Ufalanmış beyaz peynir parçası
+const PEYNIR=[P2('M-3.4,-1.6L-.6,-3L3.2,-1.8L3.5,1.3L.4,2.9L-3,1.7Z'),P2('M-3,-2.4L2.2,-2.7L3.6,.4L1.6,2.7L-2.7,2.3L-3.7,.2Z'),P2('M-2.7,-2.5L1,-2.8L3.2,-.6L2.8,2.4L-1.4,2.8L-3.4,.6Z')];
+function peynirParca(x,y,a,v,o=1){
+ g.save();g.translate(x,y);g.rotate(a);g.scale(o*(.78+v*.12),o*(.78+v*.12));const p=PEYNIR[v%3];g.lineJoin='round';
+ g.save();g.translate(.4,.9);g.fillStyle='#a8743a40';g.fill(p);g.restore();g.fillStyle=v%2?'#fffef8':'#fbf6e6';g.fill(p);g.strokeStyle='#9a7d62';g.lineWidth=.75;g.stroke(p);g.strokeStyle='#ded3b8';g.lineWidth=.7;g.beginPath();g.moveTo(-1.4,.9);g.lineTo(1.5,.4);g.stroke();g.restore();
+}
+function ornekPeynir(){const l=[];for(let i=0;i<26;i++){const a=i*2.4,r=Math.sqrt((i+.5)/26);l.push([Math.cos(a)*r*36,Math.sin(a)*r*22,a,i%4])}return l}
 function pogaca(u){
  const c=ramp(AS,u.b),k=ramp(KK,u.b),o={d:5,k,a:lerp(.2,.4,cl(u.b)),i:.55};
  if(u.p<1){
   const y0=lerp(0,-14,u.p),f=Math.cos(Math.PI*u.p),B=lerp(36,43,u.p),yay=s=>`C50,${y0+s*28} 28,${y0+s*B} 0,${y0+s*B}C-28,${y0+s*B} -50,${y0+s*28} -50,${y0}`;
-  const peynir=()=>{E(1,y0+17,27,13,'#d9b98a66');boya(P2(`M-27,${y0+15}C-24,${y0+3} -8,${y0+5} 0,${y0+2}C12,${y0+4} 26,${y0+6} 26,${y0+17}C22,${y0+28} -20,${y0+30} -27,${y0+15}Z`),'#fffdf4',{d:3,w:1.8});for(let i=0;i<9;i++)E(Math.sin(i*2.6)*19,y0+16+Math.cos(i*3.7)*7,2.2,1.6,i%3?'#efe3c4':'#8fb37c')};
+  // Üst yarıdaki parçalar kapakla birlikte devrilir, kapak dönünce altında kalır.
+  const peynir=()=>{for(const q of u.pey||[]){if(q[1]<0&&f<=0)continue;peynirParca(q[0],y0+(q[1]<0?q[1]*f:q[1]),q[2],q[3])}};
   if(f>0){boya(P2(`M50,${y0}${yay(1)}C-50,${y0-f*28} -28,${y0-f*B} 0,${y0-f*B}C28,${y0-f*B} 50,${y0-f*28} 50,${y0}Z`),c,o);cizgi(`M-44,${y0}Q0,${y0+3} 44,${y0}`,1.1,mix(c,k,.45));peynir()}
   else{boya(P2(`M50,${y0}${yay(1)}Z`),c,o);peynir();boya(P2(`M50,${y0}${yay(-f)}Q0,${y0+44*f} 50,${y0}Z`),c,o)}
   return;

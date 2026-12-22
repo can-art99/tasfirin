@@ -110,8 +110,8 @@ function basarimSayfa(){
  if(son)for(const s of[-1,1]){if(s<0?!sayfa:sayfa>=son)continue;const x=s<0?16:1204,y=H/2-10;dgm('',x,y,62,74,()=>sayfa+=s,{r:18,...YESIL});cizgi(`M${x+31-s*8},${y+20}l${s*15},14 ${-s*15},14`,6,INK)}}
 // Üstte ürünler, altta malzemeler. Günü gelen buradan parayla açılır.
 function urunSayfa(){
- const D=DF(),w=258,h1=(D.ic-14)*.6,h2=(D.ic-14)*.4,yer=i=>(i<2?D.sol:D.sag)+(i%2)*(w+14);
- const zemin=(x,y,h,a,al,en=w)=>{const p=kutu(x,y,en,h,18);g.fillStyle=al?'#fff0c2':a?'#fffdf7':'#e3d8c8';g.fill(p);kontur(p,2.2,al?'#d98a45':INK)};
+ const D=DF(),h1=(D.ic-14)*.6,h2=(D.ic-14)*.4;
+ const zemin=(x,y,h,a,al,en)=>{const p=kutu(x,y,en,h,18);g.fillStyle=al?'#fff0c2':a?'#fffdf7':'#e3d8c8';g.fill(p);kontur(p,2.2,al?'#d98a45':INK)};
  const durum=(t,X,y,bw)=>{const a=KALEM[t],eksik=Math.ceil(a.bedel-G.para);
   if(a.ile)Y(a.ile+' gelir',X,y,22,'#8d6a5c','center',600);
   else if(!gunuGeldi(t))sigdir(a.acilis+'. günde'+(a.bedel?' · '+a.bedel+' ₺':' hediye'),X,y,23,bw-4,'#7a5244','center',600);
@@ -126,9 +126,12 @@ function urunSayfa(){
   const b=kutu(x-3,y+h1*.6-22,w+6,45,10);boya(b,ok2?'#9bd4be':gel?'#f6cf6a':'#b9a58f',{d:4,w:2.2});Y(a.baslik,X,y+h1*.6,28,ok2||gel?INK:'#fffaf0');
   if(ok2){const y1=y+h1*.84;Y(a.fiyat+' ₺',X-40,y1-9,25,INK);Y('fiyat',X-40,y1+15,18,'#8d6a5c','center',600);Y(a.sure+' sn',X+40,y1-9,25,INK);Y('pişme',X+40,y1+15,18,'#8d6a5c','center',600);cizgi(`M${X},${y1-20}l0,40`,1.5,'#dcc6ab')}
   else durum(t,X,y+h1*.85,w-24)});
- ['jilet','susam','corek','yumurta'].forEach((t,i)=>{const a=KALEM[t],x=yer(i),y=D.ust+h1+13,X=x+w/2,ok2=acikMi(t),gel=gunuGeldi(t)&&!a.ile;
-  zemin(x,y,h2,ok2,!ok2&&gel);g.save();g.beginPath();g.rect(x+4,y+4,w-8,h2-8);g.clip();if(ok2||gel)kalemCiz(t,x+66,y+h2*.36,.82);else kilit(x+66,y+h2*.36,1.3);g.restore();Y(a.baslik,x+178,y+h2*.36,26,ok2||gel?INK:'#7a5244');
-  if(ok2)Y('Tezgâhta',X,y+h2*.8,23,'#4f8a72','center',600);else durum(t,X,y+h2*.78,196)})}
+ // Altı dar kart. Boş yer sıradaki malzemeyi bekler.
+ {const p=kutu(yer3(5),D.ust+h1+13,w3,h2,18);g.save();g.setLineDash([10,9]);kontur(p,2,'#c9b08e');g.restore();Y('Yakında',yer3(5)+w3/2,D.ust+h1+13+h2/2,24,'#b39a7c','center',600)}
+ ['jilet','susam','corek','yumurta','peynir'].forEach((t,i)=>{const a=KALEM[t],x=yer3(i),y=D.ust+h1+13,X=x+w3/2,ok2=acikMi(t),gel=gunuGeldi(t)&&!a.ile;
+  zemin(x,y,h2,ok2,!ok2&&gel,w3);if(ok2||gel){g.save();g.beginPath();g.rect(x+4,y+4,w3-8,h2-8);g.clip();kalemCiz(t,X,y+h2*.27,.62);g.restore()}else kilit(X,y+h2*.26,1.05);
+  Y(a.baslik,X,y+h2*.6,24,ok2||gel?INK:'#7a5244');
+  if(ok2)Y('Tezgâhta',X,y+h2*.83,20,'#4f8a72','center',600);else durum(t,X,y+h2*.82,w3-16)})}
 function ilerlemeSayfa(){
  const D=DF(),X=D.sol+D.w/2-6,a=G.top,y=D.ust;
  Y(G.gun+'. gün',X,y+52,64,INK);

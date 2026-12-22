@@ -8,7 +8,7 @@ const aciklar=()=>URUNLER.filter(acikMi);
 const alinabilir=()=>Object.keys(KALEM).filter(t=>KALEM[t].bedel&&!acikMi(t)&&gunuGeldi(t));
 const kilitYazi=t=>KALEM[t].ile||(gunuGeldi(t)?KALEM[t].bedel+' ₺':KALEM[t].acilis+'. gün');
 const tezgahImza=()=>Object.keys(KALEM).map(t=>acikMi(t)?1:gunuGeldi(t)?2:0).join('');
-function kalemAc(t){G.sahip[t]=1;if(KALEM[t].yaninda)G.sahip[KALEM[t].yaninda]=1;G.yeniSor.push(t);delete bg.firin}
+function kalemAc(t){G.sahip[t]=1;for(const y of [].concat(KALEM[t].yaninda||[]))G.sahip[y]=1;G.yeniSor.push(t);delete bg.firin}
 function kalemAl(t){
   const a=KALEM[t];if(acikMi(t)||!gunuGeldi(t)||!a.bedel||G.para<a.bedel)return;
   G.para-=a.bedel;kalemAc(t);bildir('Tezgâhta hazır',a.baslik,t);Ses.cal('para');sakla();
@@ -18,7 +18,7 @@ function hediyeKalem(){const t=Object.keys(KALEM).find(t=>KALEM[t].bedel===0&&!a
 function kalemCiz(t,x,y,o=1){
   if(ORN[t]){urun(ORN[t],x,y,t==='simit'||t==='acma'?o*1.15:o);return}
   g.save();g.translate(x,y);g.scale(o,o);if(t==='yumurta')firca(6,38,.5,.95);else if(t==='jilet')jilet(-44,16,-.4,1);
-  else{g.scale(1.5,1.5);kepce(-18,50,t==='corek')}g.restore();olc=1;
+  else{g.scale(1.5,1.5);kepce(-18,50,t)}g.restore();olc=1;
 }
 
 /* Başarımların üçer basamağı var. k: sayılan iş, b: basamaklar, is: açıklama */
@@ -83,10 +83,12 @@ function gorevAl(q){if(!q.bitti||q.alindi)return;G.gorev.al.push(q.j);odulAl(q.o
 const KAYIT='tas-firin';
 const TANE_RENK=['#fff0cb','#f7d596','#ffe7b8','#efc98a'];
 // Ürünleri küçültüp yazar: taneler düz sayı dizisine döner, geri alma geçmişi atılır.
-const paket=u=>({tip:u.tip,p:u.p,b:u.b,f:u.f,el:u.el,ciz:u.ciz,iz:u.iz,yum:u.yum,adet:u.adet,mal:u.mal,bitti:u.bitti,s:u.sus.flatMap(z=>[z.x,z.y,z.d,z.siyah?-1:TANE_RENK.indexOf(z.c)])});
+const paket=u=>({tip:u.tip,p:u.p,b:u.b,f:u.f,el:u.el,ciz:u.ciz,iz:u.iz,yum:u.yum,pey:u.pey,adet:u.adet,mal:u.mal,bitti:u.bitti,s:u.sus.flatMap(z=>[z.x,z.y,z.d,z.siyah?-1:TANE_RENK.indexOf(z.c)])});
 function ac(q){
   const u={...yeniHamur(q.tip),...q},s=q.s||[];delete u.s;
   for(let i=0;i<s.length;i+=4)u.sus.push({x:s[i],y:s[i+1],d:s[i+2],siyah:s[i+3]===-1,c:TANE_RENK[s[i+3]]||TANE_RENK[0]});
+  // Peynir kutusundan önce yapılmış poğaçanın peyniri zaten içindedir.
+  if(q.tip==='pogaca'&&!q.pey)u.pey=ornekPeynir();
   return u;
 }
 const anlik=()=>({t:G.t,gel:G.gel,ozet:G.ozet,yakit:G.yakit,isi:G.isi,sonraki:G.sonraki,must:G.must,raf:G.raf.map(paket),goz:G.goz.map(z=>z.map(paket)),kurek:G.kurek.u.map(paket),tez:G.tez&&paket(G.tez)});
@@ -103,6 +105,7 @@ function yukle(q){
   if(!q||!q.gun)return;
   Object.assign(G,{gun:q.gun,para:q.para??60,gonul:q.gonul??50,top:q.top||{gun:q.gun-1},bas:q.bas||{},gorev:q.gorev||null,ses:{...G.ses,...q.ses},an:q.an||null});
   Object.assign(G,{sahip:q.sahip||eskiSahip(q),yeniSor:q.yeniSor||[],hediye:q.hediye||[],hediyeBekle:q.hediyeBekle||0,veresiye:q.veresiye||[],borc:q.borc||0,hikaye:q.hikaye??1,bakkal:q.bakkal||0,tanis:q.tanis||[],yarin:q.yarin||'',dun:q.dun||{},sohbet:q.sohbet||[]});
+  if(G.sahip.pogaca)G.sahip.peynir=1;
   try{G.aski=(q.aski||[]).map(ac)}catch(e){G.aski=[]}
 }
 // Yarıda kalan günü kaldığı saatten açar.

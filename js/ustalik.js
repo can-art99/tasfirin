@@ -4,7 +4,8 @@ const KASALAR = ['somun','simit','pide','acma','pogaca'].map(tip=>({tip}));
 // Aletler sabit bir sıraya bağlı değil: hangisi alınırsa hamura o uygulanır.
 const ALETLER = [
   {tur:'susam',ad:'Susam'},{tur:'corek',ad:'Çörekotu'},
-  {tur:'yumurta',ad:'Yumurta'},{tur:'jilet',ad:'Jilet'}
+  {tur:'yumurta',ad:'Yumurta'},{tur:'jilet',ad:'Jilet'},
+  {tur:'peynir',ad:'Peynir'}
 ];
 const TH={x:492,y:369,o:3.06}, RAF={}, GERI=[], BITTI=[], COP=[], KOVA=[];
 // Fırın kendi ölçüsünde çizilir, sonra küçültülüp sağa yaslanır. fx ve fy oradaki bir noktayı ekrana çevirir.
@@ -23,7 +24,7 @@ function yerlesim(){
   // Aşağıda solda kalan kasalar tahtaya kadar genişler, yanlarında boşluk kalmaz.
   const sagUc=Math.max(...KASALAR.map(b=>b.x+b.w));KASALAR.slice(1).forEach(a=>a.w=sagUc-a.x);
   let x=sagi(KASALAR.slice(0,1)),w=SAG-x;const sh=92+DY*.13,kap=(w-5*ARA)/6;
-  // Altı kutuluk sıra: son iki yer peynir ve kaşar için boş.
+  // Altı kutuluk sıra: son yer kaşar için boş.
   ALETLER.forEach((b,i)=>Object.assign(b,{x:x+i*(kap+ARA),y:UST,w:kap,h:sh}));
   const rx=x+4*(kap+ARA);Object.assign(RAF,{x:rx,w:x+w-rx,y:UST,h:sh});
   const ust=UST+sh+ARA,h=alt-ust;x=sagi(KASALAR);w=SAG-x;
@@ -69,17 +70,17 @@ function miktarPuani(istek,u){
   return q*(1-.42*diger/(diger+n+1));
 }
 function yeniHamur(tip){
-  return {tip,p:tip==='pide'?1:0,b:0,f:rnd(99),el:1,ciz:[],sus:[],iz:[],yum:[],gecmis:[],adet:{susam:0,corek:0},harc:0,mal:{}};
+  return {tip,p:tip==='pide'?1:0,b:0,f:rnd(99),el:1,ciz:[],sus:[],iz:[],yum:[],pey:[],gecmis:[],adet:{susam:0,corek:0},harc:0,mal:{}};
 }
 // Her el hareketinden önce alınan görüntü. Geri al ve yarım kalan hareketler bunu kullanır.
-const goruntu=u=>({ciz:u.ciz.slice(),sus:u.sus.slice(),iz:u.iz.slice(),yum:u.yum.map(y=>y.slice()),adet:{...u.adet},harc:u.harc,mal:{...u.mal},dok:G.dok.slice()});
+const goruntu=u=>({ciz:u.ciz.slice(),sus:u.sus.slice(),iz:u.iz.slice(),yum:u.yum.map(y=>y.slice()),pey:u.pey.slice(),adet:{...u.adet},harc:u.harc,mal:{...u.mal},dok:G.dok.slice()});
 function goruntuKoy(u,s){
   // Geri alınan malzemenin parası da geri gelir.
   const fark=u.harc-s.harc;G.para=Math.max(0,G.para+fark);if(G.ozet)G.ozet.gider=Math.max(0,G.ozet.gider-fark);u.harc=s.harc;
-  Object.assign(u,{ciz:s.ciz.slice(),sus:s.sus.slice(),iz:s.iz.slice(),yum:s.yum.map(y=>y.slice()),adet:{...s.adet},mal:{...s.mal}});
+  Object.assign(u,{ciz:s.ciz.slice(),sus:s.sus.slice(),iz:s.iz.slice(),yum:s.yum.map(y=>y.slice()),pey:s.pey.slice(),adet:{...s.adet},mal:{...s.mal}});
   G.dok=s.dok.slice();G.par=G.par.filter(p=>p.tur!=='susam');
 }
-const imza=u=>[u.ciz.length,u.iz.length,u.yum.reduce((n,y)=>n+y.length,0),u.adet.susam,u.adet.corek].join();
+const imza=u=>[u.ciz.length,u.iz.length,u.yum.reduce((n,y)=>n+y.length,0),u.pey.length,u.adet.susam,u.adet.corek].join();
 function geriAl(u){u.bitti=false;const s=u.gecmis.pop();if(s)goruntuKoy(u,s)}
 
 /* ---- hamurun sınırları ---- */
@@ -179,6 +180,21 @@ function serp(u,x,y,tur){
   Ses.cal('susam',.065);Titre.cal(tur);
 }
 
+/* ---- peynir: poğaça katlanmadan önce hamurun üstüne ufalanır ---- */
+const PEY_TAM=16,PEY_COK=36,KATLA=.15; // iyi bir poğaçaya yeten parça, en fazla parça, katlamanın başladığı yer
+const peynirOlur=u=>u?.tip==='pogaca'&&u.p<KATLA;
+function peynirSerp(u,x,y){
+  let n=0;
+  if(u.pey.length<PEY_COK)for(let k=0;k<5;k++){
+    const a=rnd(T),r=rnd(k<3?10:16),[X,Y0]=hamurKoord({x:x+Math.cos(a)*r*TH.o,y:y+Math.sin(a)*r*TH.o});
+    // Kenarda boşluk kalır ki katlayınca kapansın. Parçalar üst üste yığılmaz.
+    if((X/41)**2+(Y0/27)**2>1||u.pey.some(q=>(q[0]-X)**2+(q[1]-Y0)**2<(k<3?26:10)))continue;
+    u.pey.push([X,Y0,rnd(T),rnd(4)|0]);n++;break;
+  }
+  if(!n)return;
+  harca(u,AYAR.alet.peynir.gider*n,'peynir');Ses.cal('susam',.09);Titre.cal('susam');
+}
+
 /* ---- aletler: kaptan sürükle ya da dokunup seç, hamurun üstünde gezdir ---- */
 function aletSur(u,p,m){
   const tur=d.alet;
@@ -191,6 +207,12 @@ function aletSur(u,p,m){
   }
   if(!u)return;
   const q=hamurKoord(p),ustte=hamuruTuttu(u,...q);
+  if(tur==='peynir'){
+    if(!ustte)return;
+    if(!peynirOlur(u)){if(!d.dedi){d.dedi=1;yaz(u.tip==='pogaca'?'Peynir katlamadan önce konur':'Peynir poğaçaya konur',TH.x,TH.y);Ses.cal('olmadi')}return}
+    d.artik=(d.artik||0)+m;if(!d.koydu||d.artik>=13){d.koydu=1;d.artik=0;peynirSerp(u,p.x,p.y)}
+    return;
+  }
   if(tur==='yumurta'){
     if(!ustte){d.surus=null;return}
     if(!d.surus){d.surus=[q];u.yum.push(d.surus)}
@@ -211,7 +233,7 @@ function hareketBitti(u,k){
 
 /* Küreğe giderken işçilik puanı. Eksik işlem yasak değil, yalnızca değeri düşürür. */
 function ustalikPuani(u){
-  if(!cizilir(u))return u.p>=1?1:.45+.4*u.p;
+  if(!cizilir(u))return (u.p>=1?1:.45+.4*u.p)*(u.tip==='pogaca'?.55+.45*cl(u.pey.length/PEY_TAM):1);
   if(u.tip==='pide'){
     const yon=new Set(u.iz.map(z=>Math.sign((z.at(-1)[1]-z[0][1])*(z.at(-1)[0]-z[0][0])))).size;
     return u.iz.length?(yon>1?(u.iz.length>3?1:.92):.8):.65;
