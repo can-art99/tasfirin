@@ -13,7 +13,8 @@ Adımların sırası yok, hepsi sürükleyerek yapılır.
 - **Küreğe koymak:** İşin bitince tahtadaki **Bitti** düğmesine bas, sonra tahtanın neresinden tutarsan tut hamuru küreğe sürükle. **Düzenle** ile işlemeye dönersin. Çiğ hamur kürekten tahtaya geri alınabilir.
 - **Fırın:** Küreği yukarı sür; dolu kürek hamuru göze bırakır, boş kürek pişeni alır. Her göze bir ürün sığar. Gözün altındaki gösterge altın rengindeyken çıkar. Ateş düşünce odunluktan odun at.
 - **Müşteriler:** Aynı anda en çok iki müşteri olur, biri gidince yenisi gelir.
-- **Hikâye:** İlk oyunda babadan kalan fırının dört karelik açılışı gelir, sonra bakkal Hüsnü Abi karşılar ve oyunu anlatır. İlk üç gün müşterilerin çoğu çarşı esnafıdır (bakkal, kasap, manav), bahşiş bırakırlar. Ayarlar'da "Hikâyeyi izle" var. Bütün isim ve metinler `hikaye.js` içindeki `METIN`'de, başka dile çevirmek için yalnız orası değişir.
+- **Hikâye:** İlk oyunda babadan kalan fırının dört karelik açılışı gelir, sonra bakkal Hüsnü Abi karşılar ve oyunu anlatır. İlk üç gün müşterilerin çoğu çarşı esnafıdır (bakkal, kasap, manav), bahşiş bırakırlar. Ayarlar'da "Hikâyeyi izle" var. Bütün isim ve metinler `hikaye.js` içindeki `METIN`'de.
+- **Müşteri sözleri:** Sipariş, teşekkür ve şikâyet cümleleri `soz.js` içindeki `METIN_SOZ`'da, kişiye göre ayrı listeler hâlinde. Yan yana iki müşteri aynı sözü söylemez, söylenen söz bir süre geri gelmez. Balona iki satırda sığmayan cümle elenir.
 - **Kıraathane:** 2. günden sonra iki günde bir, dükkân açılmadan önce kısa bir sohbet geçer. Bazen günün olayını fısıldar ya da dünkü işi konuşur. Konuşmalar `sohbet.js` içindeki `SOHBET` listesinde. Denemek için `?oyna=1&olay=sohbet`.
 - **Günün olayları:** 4. günden sonra bazı günler yağmur, elektrik kesintisi ya da Cuma olur. Muhtar küçük bir hedef verir, yemek yazarının yazısı ertesi günü etkiler, martı sepetten simit kapabilir. Metinler `olay.js` içindeki `METIN_OLAY`'da. Denemek için adrese `?oyna=1&olay=yagmur,muhtar,marti` eklenir.
 - **Açılışlar:** Susam 2. gün hediye gelir. Simit 3. gün (150 ₺), çörekotu 5. gün (100 ₺), pide ve yumurta 6. gün (300 ₺), açma 8. gün (400 ₺), poğaça 11. gün (550 ₺) alınabilir olur. Gün sonunda ya da **Defter > Ürünler** sayfasından açılır. Günler ve ücretler `ayarlar.js` içindeki `acilis` ve `bedel` değerleridir.
@@ -37,6 +38,7 @@ Adımların sırası yok, hepsi sürükleyerek yapılır.
 | `titresim.js` | Dokunuş titreşimi (yalnız iPhone uygulaması) |
 | `ustalik.js` | Aletler, tırnak, yumurta, serpme, yerleşim ve özel siparişler |
 | `ilerleme.js` | Açılan ürünler, görevler, başarımlar ve kayıt |
+| `soz.js` | Müşterilerin sipariş, teşekkür ve şikâyet sözleri |
 | `oynanis.js` | Kurallar, dokunma, müşteriler |
 | `cizim.js` | Ekmek, simit, kürek, kişiler |
 | `pastel.js` | Tezgâh ve ürün çizimleri |

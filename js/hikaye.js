@@ -16,9 +16,7 @@ const METIN={
   'Ateşi canlı tut, sönerse odun at. Pişince üstüne dokun, dükkâna gelsin.',
   'Siftah benden olsun. Bir ekmek ver bakalım!'],
  bakkalSag:'Eline sağlık! Babanın ekmeğinin tadı var.',
- tanis:{kasap:'Ben kasap Rıza, babanla otuz yıl komşuyduk. %s ver bakalım.',manav:'Ben manav Nermin, hayırlı olsun evladım. %s alayım.',bakkal:'Yine ben geldim evladım. %s ver bakalım.'},
- esnafSoz:['Babanın hatırına geldim. %s ver bakalım.','Çarşı senin fırınını konuşuyor. %s lütfen.','Kolay gelsin usta. %s alayım.','Dükkân yine kokmaya başladı. %s ver.'],
- esnafSag:['Üstü kalsın, babanın hakkı çoktur.','Eline sağlık, çarşıya da söyleyeceğim.','Babanın fırını yine yaşıyor.']
+ tanis:{kasap:'Ben kasap Rıza, babanla komşuyduk. %s ver.',manav:'Ben manav Nermin, hayırlı olsun. %s alayım.',bakkal:'Yine ben geldim evladım. %s ver bakalım.'}
 };
 const ESNAF=['bakkal','kasap','manav'];
 // İlk günler müşterilerin çoğu çarşı esnafıdır. Sonra arada bir uğrarlar.
@@ -27,9 +25,9 @@ const esnafOlasilik=()=>[.75,.55,.4][G.gun-1]??.08;
 /* ---- esnaf müşteri ---- */
 function esnafSec(kul){const l=ESNAF.filter(t=>!kul.includes(t)&&!(t==='bakkal'&&G.bakkal));return Math.random()<esnafOlasilik()&&l.length?pick(l):null}
 function esnafHazirla(m){
- m.esnaf=1;m.sab*=1.4;m.kal=m.sab;m.tesekkur=pick(METIN.esnafSag);
+ m.esnaf=1;m.sab*=1.4;m.kal=m.sab;
  const ilk=!G.tanis.includes(m.tip),s=siparisYaz(m.s);m.istek=undefined;
- m.soz=(ilk?METIN.tanis[m.tip]:pick(METIN.esnafSoz)).replace('%s',s[0].toLocaleUpperCase('tr')+s.slice(1));
+ m.soz=ilk?sozYaz(METIN.tanis[m.tip],s):siparisSoz(m);
  if(ilk)G.tanis.push(m.tip);
 }
 // Hikâyeden sonraki ilk müşteri bakkal abidir. Konuşurken süre işlemez.

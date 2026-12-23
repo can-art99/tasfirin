@@ -61,14 +61,15 @@ function siparisSec(askida){
 // Hamurun bir ucundan öbürüne bir kez geçince düşen miktar. Ürünün biçimine göre değişir.
 const GECIS={simit:20,acma:32,pide:58,somun:62,pogaca:52},gecis=(u,n)=>n/(GECIS[u.tip]*TH.o/3.7);
 // Beğenmeyen müşteri neyin eksik ya da fazla olduğunu söyler.
-function sikayet(istek,u){
-  if(istek.tur==='sade')return 'Sade istemiştim usta.';
-  if(istek.tur==='yumurta')return yumurtaOrani(u)?'Bol demiştim, az sürmüşsün.':'Hiç yumurta sürmemişsin.';
+function sikayet(m,u){
+  const istek=m.istek,M=METIN_SOZ;
+  if(istek.tur==='sade')return sozSec(m,M.sade);
+  if(istek.tur==='yumurta')return sozSec(m,yumurtaOrani(u)?M.yumurtaAz:M.yumurtaYok);
   const n=u.adet?.[istek.tur]||0,k=gecis(u,n),ad=istek.tur==='corek'?'çörekotu':'susam';
-  if(n<1.5)return 'Hiç '+ad+' koymamışsın.';
-  if(istek.bol&&k<1)return 'Bol demiştim, az koymuşsun.';
-  if(!istek.bol&&k>1.5)return 'Az demiştim, çok koymuşsun.';
-  return istek.ad+' istemiştim.';
+  if(n<1.5)return sozSec(m,M.hicYok,'',ad);
+  if(istek.bol&&k<1)return sozSec(m,M.az);
+  if(!istek.bol&&k>1.5)return sozSec(m,M.cok);
+  return sozSec(m,M.baska,istek.ad);
 }
 function miktarPuani(istek,u){
   if(!istek)return 1;

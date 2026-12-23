@@ -73,10 +73,9 @@ const SORU_OLASILIK=.05;
 function soruSor(m,tur){
   m.asil=m.soz;
   if(tur==='pazarlik'){
-    const t=m.s[0];m.istek=undefined;m.s=Array(2+(Math.random()<.4)).fill(t);m.asil=siparisYaz(m.s)+' lütfen.';
-    m.soz=m.tip==='ogrenci'?'Öğrenciyim usta, '+siparisYaz(m.s)+' için indirim olur mu?':siparisYaz(m.s)+' alırsam indirim yapar mısın?';
-  }else m.soz='Cüzdanı evde unuttum. Yarın ödesem olur mu?';
-  m.soz=m.soz[0].toLocaleUpperCase('tr')+m.soz.slice(1);m.asil=m.asil[0].toLocaleUpperCase('tr')+m.asil.slice(1);
+    const t=m.s[0];m.istek=undefined;m.s=Array(2+(Math.random()<.4)).fill(t);m.asil=sozSec(m,METIN_SOZ.coklu,siparisYaz(m.s));
+    m.soz=sozSec(m,m.tip==='ogrenci'?METIN_SOZ.pazarlikOgrenci:METIN_SOZ.pazarlik,siparisYaz(m.s));
+  }else m.soz=sozSec(m,METIN_SOZ.veresiye);
   m.soru=tur;G.ozet.soru=1;
 }
 function belkiSor(m){
