@@ -17,7 +17,7 @@ const DOKU={};
 function doku(c){
  // Pişme sırasında her renk için ayrı doku saklama.
  if(/^#[a-f0-9]{6}$/i.test(c))c=c.replace(/[a-f0-9]{2}/gi,h=>Math.min(255,Math.round(parseInt(h,16)/32)*32).toString(16).padStart(2,'0'));
- if(DOKU[c])return DOKU[c];const N=192,k=document.createElement('canvas');k.width=k.height=N;const q=k.getContext('2d'),im=q.createImageData(N,N),[r,gg,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),w=T/N;let s=11;const u=()=>(s=(s*16807)%2147483647)/2147483647;
+ if(DOKU[c])return DOKU[c];const N=192,k=document.createElement('canvas');k.width=k.height=N;const q=k.getContext('2d'),im=q.createImageData(N,N),cc=CANLI(c),[r,gg,b]=[1,3,5].map(i=>parseInt(cc.slice(i,i+2),16)),w=T/N;let s=11;const u=()=>(s=(s*16807)%2147483647)/2147483647;
  const çiz=[];for(let i=0;i<N;i++){çiz[i]=[];let v=0;for(let x=0;x<N;x++){if(x%5===0)v=u();çiz[i][x]=v}}
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const l=.5+.2*Math.sin(x*w*2+Math.sin(y*w*3)*1.6)+.2*Math.sin(y*w*4+Math.sin(x*w*3)*1.3)+.1*Math.sin((x+y)*w*7),d=çiz[y>>1][x]*.55+u()*.45;const i=(y*N+x)*4;im.data[i]=r;im.data[i+1]=gg;im.data[i+2]=b;im.data[i+3]=d<l*.82?cl((l*.82-d)*5)*255:0}
  q.putImageData(im,0,0);const p=g0.createPattern(k,'repeat');p.setTransform(new DOMMatrix().scale(.42));return DOKU[c]=p}
@@ -123,6 +123,8 @@ const KISI={teyze:{t:'#f3c3a4',u:'#b58bb0',w:45,c:-99,j:34},amca:{t:'#e6b08c',u:
  balikci:{t:'#dfa07c',u:'#f2c552',w:46,c:-92,j:38},ogretmen:{t:'#f5cbb0',u:'#7f9d8c',w:41,c:-98,j:24},muzisyen:{t:'#b67d5a',u:'#5f7298',w:43,c:-97,j:29},nine:{t:'#f3cbb2',u:'#b9737f',w:44,c:-97,j:32},
  bakkal:{t:'#e9b28c',u:'#7b8fa0',w:46,c:-93,j:38},kasap:{t:'#d99a74',u:'#f4efe4',w:47,c:-90,j:41},manav:{t:'#e8b48e',u:'#e7d6b8',w:43,c:-97,j:27},
  muhtar:{t:'#e6b08c',u:'#4f6078',w:46,c:-92,j:37},yazar:{t:'#f2c8aa',u:'#b7a3c4',w:41,c:-98,j:24}};
+// yüz, boyun ve kulak renkleri daha az canlanır
+CANLI.ten(Object.values(KISI).flatMap(k=>[k.t,...[.08,.22].map(q=>mix(k.t,'#c4695a',q))]));
 const kafa=(w,c,j,u=-214)=>P2(`M${-w},-164C${-w*1.03},${u} ${w*1.03},${u} ${w},-164C${w*1.05},${-164+(c+164)*.55} ${j},${c} 0,${c}C${-j},${c} ${-w*1.05},${-164+(c+164)*.55} ${-w},-164Z`);
 const GOVDE=P2('M-98,40C-101,-46 -88,-74 -46,-88C-30,-94 -22,-98 -20,-104L20,-104C22,-98 30,-94 46,-88C88,-74 101,-46 98,40Z');
 let kisiBuf={};

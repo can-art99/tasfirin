@@ -30,6 +30,7 @@ Adımların sırası yok, hepsi sürükleyerek yapılır.
 
 | Dosya | İçerik |
 |---|---|
+| `renk.js` | Bütün renklerin canlılık ve sıcaklık ayarı (`RENK`). Çizimlerdeki orijinal renkler değişmez |
 | `ayarlar.js` | Süreler, fiyatlar, pişme hızları, ses dosyası listesi |
 | `temel.js` | Tuval, ölçek, yardımcılar |
 | `ses.js` | Ses motoru |

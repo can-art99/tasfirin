@@ -238,6 +238,7 @@ function gecenler(on){
 }
 const uzuv=(p,w,c)=>{cizgi(p,w+4.4);cizgi(p,w,c)};
 const YAYA={teyze:{u:'#b9737f',p:'#6b4c5c',t:'#f0c4a4',b:148},cocuk:{u:'#f6cf6a',p:'#4d6f8c',t:'#f5c8a4',b:148},simitci:{u:'#fbf0dc',p:'#5b4a52',t:'#dfa07c',b:148},amca:{u:'#7f9d8c',p:'#6b5a50',t:'#e9b28c',b:148}};
+CANLI.ten(Object.values(YAYA).map(k=>k.t));
 function yaya(tip,f){
  const k=YAYA[tip],s=az?0:Math.sin(f)*17,b=az?0:Math.abs(Math.cos(f))*3;yerGolge(0,2,28,6);
  const ayak=(q,c)=>{uzuv(`M${q*.12},-64Q${q*.7+3},-34 ${q},-5`,11,c);boya(elips(q+5,-4,10,5.5),'#5a3a36',{g:0,w:2})};
