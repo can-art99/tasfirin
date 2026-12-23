@@ -8,7 +8,7 @@ Mahalle fırınında ekmek, simit, pide ve açma yap. Küreği fırına sür, pi
 
 Adımların sırası yok, hepsi sürükleyerek yapılır.
 
-- **Hamur:** Soldaki kasadan tahtaya al. Ekmeği sağa sola yuvarla, simidi daire çizerek birleştir, açmayı ucundan burup birleştir, pideye parmağını çapraz kaydırıp tırnak at.
+- **Hamur:** Soldaki bantta hamurlar kendi şekli ve adıyla döner, istediğini tahtaya sürükle ya da dokun. Bekleyen müşterinin hamuru daha sık gelir, alınmayan hamur para düşürmeden döner. Parmağın bandın üstündeyken bant bekler. El sürülmemiş hamuru değiştirmek bedavadır. Bandın hızı `ayarlar.js` içindeki `bant.gecis` değeridir (iki hamur arasındaki saniye). Ekmeği sağa sola yuvarla, simidi daire çizerek birleştir, açmayı ucundan burup birleştir, pideye parmağını çapraz kaydırıp tırnak at.
 - **Aletler:** Susam, çörekotu, yumurta fırçası ve jileti kabından hamura sürükle. Kaba dokunursan alet seçili kalır; yeniden dokununca ya da boş tahtaya dokununca bırakılır.
 - **Poğaça:** Peyniri kutudan hamura gezdir. Yetince **Katla** düğmesine bas ya da hamuru üst kenarından aşağı çek, peynir seçiliyken de olur. Yarıda bırakılan katlama kendi kapanır ya da açılır. Geri al poğaçayı yeniden açar, üstü boş poğaça peynir gelince kendi açılır. Bir geçiş az, iki geçiş bol peynir sayılır (`ustalik.js`, `PEY_GECIS`), bol peynirli sipariş %10 fazla öder.
 - **Küreğe koymak:** İşin bitince tahtadaki **Bitti** düğmesine bas, sonra tahtanın neresinden tutarsan tut hamuru küreğe sürükle. **Düzenle** ile işlemeye dönersin. Çiğ hamur kürekten tahtaya geri alınabilir.
@@ -39,6 +39,7 @@ Adımların sırası yok, hepsi sürükleyerek yapılır.
 | `ses.js` | Ses motoru |
 | `titresim.js` | Dokunuş titreşimi (yalnız iPhone uygulaması) |
 | `ustalik.js` | Aletler, tırnak, yumurta, serpme, yerleşim ve özel siparişler |
+| `bant.js` | Hamur bandı: sıradaki hamurun seçimi, dönüşü ve çizimi |
 | `ilerleme.js` | Açılan ürünler, görevler, başarımlar ve kayıt |
 | `soz.js` | Müşterilerin sipariş, teşekkür ve şikâyet sözleri |
 | `oynanis.js` | Kurallar, dokunma, müşteriler |
@@ -75,7 +76,7 @@ Genişlik 1280 birimdir, yükseklik telefonun oranına göre 592 ile 790 arasın
 
 - **Artanlar:** Yanık ve satılmayanları çöpe atmak yerine sokak hayvanlarına vermek.
 - **Sıradaki olaylar:** Mahalle pazarı (toplu sipariş), maç akşamı (formalı müşteriler, toplu simit), zabıta denetimi, seyyar simitçinin toptan siparişi, askıya ekmek parası bırakan hayırsever teyze, telefon siparişi, parası eksik çocuk, tezgâha uğrayan mahalle kedisi.
-- **Günün menüsü:** Altıncı ürün gelince, sabah o gün satılacak beş ürünü seçmek. Soldaki beş kasa böylece yeter.
+- **Günün menüsü:** Altıncı ürün gelince, sabah o gün satılacak beş ürünü seçmek. Hamur bandında yer sınırı yok, banda geçilirse gerekmez.
 - **Mağaza:** Yükseltmeler için ayarların içinde bir bölüm.
 - **İkili fırın gözü:** Göze ve küreğe iki ürün sığması. `ayarlar.js` içindeki `gozYeri` değeri 2 yapılınca çalışır, şimdilik 1.
 

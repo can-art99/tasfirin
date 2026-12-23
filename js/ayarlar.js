@@ -1,6 +1,7 @@
 /* ============ AYARLAR (dengeyi buradan değiştir) ============ */
 // gozYeri: fırın gözüne ve küreğe sığan ürün sayısı. İkili gözler ileride yükseltme olarak açılacak.
-const AYAR={gunSuresi:170,muzikSesi:.3,maxMusteri:2,gozYeri:1,hamurBedeli:4,odunBedeli:3,
+// bant.gecis: bantta iki hamur arasındaki saniye. Büyütülürse bant yavaşlar.
+const AYAR={gunSuresi:170,bant:{gecis:3},muzikSesi:.3,maxMusteri:2,gozYeri:1,hamurBedeli:4,odunBedeli:3,
   urun:{
     // acilis: alınabildiği gün, bedel: açma ücreti, yaninda: birlikte gelen alet
     somun:{ad:'ekmek',baslik:'Ekmek',fiyat:20,sure:21,boy:54,acilis:1,bedel:0},

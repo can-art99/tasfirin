@@ -163,9 +163,9 @@ function kilit(x,y,o=1){
 }
 // Günü gelen ama alınmamış ürünün yeri: kesik çizgili boş yer, soluk resmi ve fiyat etiketi.
 function bekleyenYer(b,tur){
-  const {x,y,w,h}=b,X=x+w/2,p=kutu(x+3,y+3,w-6,h-6,14),k=KASALAR.includes(b);
+  const {x,y,w,h}=b,X=x+w/2,p=kutu(x+3,y+3,w-6,h-6,14);
   g.fillStyle='#fff3d24d';g.fill(p);g.setLineDash([9,8]);kontur(p,2.2,'#8a5243');g.setLineDash([]);
-  g.save();g.beginPath();g.rect(x+6,y+6,w-12,h-38);g.clip();g.globalAlpha=.6;kalemCiz(tur,X,y+(h-30)/2+2,k?Math.min(.78,(h-40)/86):.6);g.restore();
+  g.save();g.beginPath();g.rect(x+6,y+6,w-12,h-38);g.clip();g.globalAlpha=.6;kalemCiz(tur,X,y+(h-30)/2+2,.6);g.restore();
   boya(kutu(X-41,y+h-35,82,29,9),'#f6cf6a',{g:0,w:2});Y(KALEM[tur].bedel+' ₺',X,y+h-20,21,INK);
 }
 function tezgahCiz(){
@@ -180,31 +180,11 @@ function tezgahCiz(){
   for(let j=0;j<240;j++){const a=T*sr(),r=Math.sqrt(sr());E(TH.x+w*.4*r*Math.cos(a),TH.y+h*.38*r*Math.sin(a),.4+sr(),.4+sr(),'#fffdf692')}
   g.restore();
   // Kutusu olmayanın yeri düz tezgâhtır. Kutular açıldıkça gelir.
-  KASALAR.imza=tezgahImza();
-  for(const b of KASALAR.concat(ALETLER)){
-    const t=b.tip||b.tur,yol=YENI.some(q=>q.tur===t);
-    if(yeri(t)===1&&!yol)kutuCiz(b);else if(yeri(t)===2)bekleyenYer(b,t);
+  bantGovde();ALETLER.imza=tezgahImza();
+  for(const b of ALETLER){
+    const t=b.tur,yol=YENI.some(q=>q.tur===t);
+    if(yeri(t)===1&&!yol)kapCiz(b);else if(yeri(t)===2)bekleyenYer(b,t);
   }
-}
-const kutuCiz=b=>b.tip?kasaCiz(b):kapCiz(b);
-// hamur kasası
-function kasaCiz(a){
-  const {x,y,w,h,tip}=a,X=x+w/2,ic=h-44,Y0=y+35+ic/2,o=Math.min(ic/84,(w-38)/112);
-  R(x+4,y+6,w,h,15,'#643e3530');
-  boya(kutu(x,y,w,h,15),'#cf9a73',{d:6});
-  for(const s of [-1,1])boya(kutu(X+s*(w/2-5)-3,y+h/2-16,6,32,3),'#9a6048',{g:0,w:1.5});
-  bez(x+10,y+10,w-20,h-20,9);
-  // Her kasada tek örnek hamur durur.
-  if(tip==='somun')urun(HAMUR,X,Y0,o*1.05,.92);
-  else if(tip==='simit'){
-    const l=Math.min(150,w-42),k=Math.min(32,ic*.56),n=Math.round((l-26)/21),a=(l-26)/n;
-    R(X-l/2+2,Y0-k/2+5,l,k,k/2,'#4a1f352e');
-    boya(kutu(X-l/2,Y0-k/2,l,k,k/2),'#faecd6',{d:5,k:'#ac7451',w:2.3});
-    for(let q=0;q<n;q++)cizgi('M'+(X-l/2+13+a*(q+.5)-5)+','+(Y0+k*.26)+'q6,-3 9,'+(-k*.54),1.5,'#bc9071');
-  }else if(tip==='acma')urun({tip:'acma',p:.5,b:0,sus:[]},X,Y0,Math.min((w-46)/112,ic/34),1);
-  else if(tip==='pogaca')urun({tip:'pogaca',p:1,b:0,sus:[]},X,Y0,o*1.15,1);
-  else urun(HAMPIDE,X,Y0,o*.98,1);
-  etiket(AYAR.urun[tip].baslik,X,y+19);
 }
 // malzeme kabı
 function kapCiz(b){
@@ -231,7 +211,7 @@ function kapCiz(b){
     }
   }
   g.restore();kontur(ic,1.9);
-  kagit(x+3,y+h-29,w-6,29,9,'#fff8ed');Y(b.ad,X,y+h-14.5,18,INK);
+  kagit(x+3,y+h-29,w-6,29,9,'#fff8ed');sigdir(b.ad,X,y+h-14.5,18,w-14,INK,'center');
 }
 /* Yeni gelen kutu, oyuncu fırına ilk baktığında yukarıdan inip yerine oturur. Sonra arka plana katılır. */
 const KONMA=.42;
@@ -241,17 +221,17 @@ function yeniKutular(){
   if(G.panel&&!YENI[0].c)return; // defter kapanınca iner
   const n=G.sn;let i=0,kalan=false;
   for(const q of YENI){
-    const b=KASALAR.concat(ALETLER).find(k=>(k.tip||k.tur)===q.tur);if(!b)continue;
+    const b=ALETLER.find(k=>k.tur===q.tur);if(!b)continue;
     if(!q.c){
       // Kutu bir kez kendi tuvaline çizilir, inerken her karede yeniden boyanmaz.
       const k=S*dpr,c=document.createElement('canvas'),o=g;c.width=Math.ceil((b.w+24)*k);c.height=Math.ceil((b.h+24)*k);
-      g=c.getContext('2d');g.scale(k,k);g.translate(12-b.x,12-b.y);sd=7;olc=1;kutuCiz(b);aletUstu(b);g=o;q.c=c;q.t0=n+.28+i*.16;
+      g=c.getContext('2d');g.scale(k,k);g.translate(12-b.x,12-b.y);sd=7;olc=1;kapCiz(b);aletUstu(b);g=o;q.c=c;q.t0=n+.28+i*.16;
     }
     i++;const t=cl((n-q.t0)/KONMA);if(t<1)kalan=true;if(!t)continue;
     if(t>=.6&&!q.indi){q.indi=1;Ses.cal('tahta',.08);Titre.cal('tahta');toz(b.x+b.w/2,b.y+b.h-8,7,'#fff6e0')}
     // İlk yarıda iner, sonra hafifçe esneyip durur.
     const a=cl(t/.6),e=t<.6?0:Math.sin((t-.6)/.4*Math.PI)*.045;
-    g.save();g.globalAlpha=cl(a*2.2);g.translate(b.x+b.w/2,b.y+b.h-(1-a*a)*(b.tip?42:18));g.scale(1+e,1-e);
+    g.save();g.globalAlpha=cl(a*2.2);g.translate(b.x+b.w/2,b.y+b.h-(1-a*a)*18);g.scale(1+e,1-e);
     g.drawImage(q.c,-b.w/2-12,-b.h-12,b.w+24,b.h+24);g.restore();
   }
   if(!kalan){YENI=[];delete bg.firin}
@@ -314,7 +294,7 @@ const HAMPIDE={tip:'pide',b:0,p:1,iz:ornekIzler(),sus:[]};
 // Fırça ile jilet kabın kenarından taşar, kap etiketi üstlerinde kalır.
 function aletUstu(b){
   if(b.tur==='yumurta')firca(b.x+b.w*.36,b.y+b.h*.52,1.2,.62);else if(b.tur==='jilet')jilet(b.x+b.w*.2,b.y+b.h*.44,-.22,.82);else return;
-  const p=kutu(b.x+3,b.y+b.h-29,b.w-6,29,9);g.fillStyle='#fff8ed';g.fill(p);kontur(p);Y(b.ad,b.x+b.w/2,b.y+b.h-14.5,18,INK);
+  const p=kutu(b.x+3,b.y+b.h-29,b.w-6,29,9);g.fillStyle='#fff8ed';g.fill(p);kontur(p);sigdir(b.ad,b.x+b.w/2,b.y+b.h-14.5,18,b.w-14,INK,'center');
 }
 function malzeme(){
   const al=d?.ne==='alet'&&Math.hypot(d.x-d.bx,d.y-d.by)>=6?d.alet:null;
@@ -330,7 +310,7 @@ function malzeme(){
 }
 /* Tahtanın üstündeki yazı yalnızca öneridir; hiçbir adım zorunlu değil. */
 function yonerge(u){
-  if(!u)return 'Soldan hamur al';
+  if(!u)return 'Banttan hamur al';
   if(u.oto)return '';
   if(u.p<1)return u.tip==='somun'?'Parmağınla sağa sola yuvarla':u.tip==='pogaca'?(!peynirOlur(u)?'Aşağı çek, peynirin üstüne katla':u.pey.length>=6?'Yetince üstten aşağı çek ya da Katla\'ya bas':(d?.alet||G.alet)==='peynir'?'Hamurun üstünde gezdir':'Peyniri kutudan hamura sürükle'):u.tip==='acma'?(u.p<BURMA?'Ucundan tut, yukarı aşağı burarak çevir':'Uçları çekip birleştir'):'Parmağını daire çizerek gezdir';
   if(u.bitti)return 'Hamuru tut, küreğe sürükle';

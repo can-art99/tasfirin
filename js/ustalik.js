@@ -1,6 +1,6 @@
 /* Tarifler. Miktar bir kilit değil, yalnızca özel siparişlerde değerlendirilir. */
 // Çizimle dokunma alanları aynı ölçüleri kullanır.
-const KASALAR = ['somun','simit','pide','acma','pogaca'].map(tip=>({tip}));
+const BANT={}; // hamur bandı (bant.js)
 // Aletler sabit bir sıraya bağlı değil: hangisi alınırsa hamura o uygulanır.
 // Açıldıkları sırada dizilirler: sıra soldan sağa dolar, gelen kutu ötekilerin yerini değiştirmez.
 const ALETLER = [
@@ -11,24 +11,18 @@ const ALETLER = [
 const TH={x:492,y:369,o:3.06}, RAF={}, GERI=[], BITTI=[], COP=[], KOVA=[];
 // Fırın kendi ölçüsünde çizilir, sonra küçültülüp sağa yaslanır. fx ve fy oradaki bir noktayı ekrana çevirir.
 const OS=.92, OX=106, fx=x=>OX+x*OS, fy=y=>FY+11+y*OS;
-const UST=88, ARA=12, KARA=8, KX=fx(1018), SAG=786; // üst şeridin altı, boşluk, küreğin yeri, tezgâhın sağ kenarı
+const UST=88, ARA=12, KX=fx(1018), SAG=786; // üst şeridin altı, boşluk, küreğin yeri, tezgâhın sağ kenarı
 const GX=i=>fx(AYAR.goz[i].x), yakinGoz=x=>[0,1,2].reduce((a,i)=>Math.abs(GX(i)-x)<Math.abs(GX(a)-x)?i:a,0);
-// Soldan sağa iş akışı: hamur kasaları, geniş tahta, fırın. Pişen doğrudan dükkândaki sepetine gider, yazısı RAF'ın yerinde çıkar.
+// Soldan sağa iş akışı: hamur bandı, geniş tahta, fırın. Pişen doğrudan dükkândaki sepetine gider, yazısı RAF'ın yerinde çıkar.
 function yerlesim(){
   const alt=H-14,bos=Math.max(0,Math.min(170,ex*.88)),sol=14-bos,gen=138+bos*.36;
-  // Beş kasa. Ada soldaysa üstteki üçü biraz uzun olur, dördüncüsü adanın tam altında başlar.
-  const kh=(alt-UST-4*KARA)/5,pay=ADA.sol>sol&&DY<40?2:0;let ky=UST;
-  KASALAR.forEach((a,i)=>{const h=kh+(i<3?pay:-pay*1.5);Object.assign(a,{x:sol,w:gen,y:ky,h});ky+=h+KARA});
-  // Adanın altında kalan kasalar yanına kayar, ötekiler yerinde durur. Tahta en sağdaki kasadan başlar.
-  if(ADA.sol>sol)for(const a of KASALAR)if(a.y<H/2+ADA.boy&&a.y+a.h>H/2-ADA.boy)a.x=ADA.sol;
-  const sagi=l=>Math.max(...l.map(a=>a.x+a.w))+ARA;
-  // Aşağıda solda kalan kasalar tahtaya kadar genişler, yanlarında boşluk kalmaz.
-  const sagUc=Math.max(...KASALAR.map(b=>b.x+b.w));KASALAR.slice(1).forEach(a=>a.w=sagUc-a.x);
-  let x=sagi(KASALAR.slice(0,1)),w=SAG-x;const sh=92+DY*.13,kap=(w-5*ARA)/6;
+  // Hamur bandı en solda, boydan boya. Ada soldaysa bant onun yanından başlar.
+  const adali=ADA.sol>sol;Object.assign(BANT,{x:adali?ADA.sol:sol,y:UST,w:adali?132:gen,h:alt-UST});
+  const x=BANT.x+BANT.w+ARA,w=SAG-x,sh=92+DY*.13,kap=(w-5*ARA)/6;
   // Altı kutuluk sıra: son yer kaşar için boş.
   ALETLER.forEach((b,i)=>Object.assign(b,{x:x+i*(kap+ARA),y:UST,w:kap,h:sh}));
   const rx=x+4*(kap+ARA);Object.assign(RAF,{x:rx,w:x+w-rx,y:UST,h:sh});
-  const ust=UST+sh+ARA,h=alt-ust;x=sagi(KASALAR);w=SAG-x;
+  const ust=UST+sh+ARA,h=alt-ust;
   Object.assign(TH,{sol:x,w,ust,h,x:x+w/2,y:ust+36+(h-46)/2,o:Math.min((h-60)/84,(w-60)/116,3.7+DY*.003)});
   GERI.splice(0,4,x+14,alt-74,130,62);
   BITTI.splice(0,4,x+w-136,alt-74,122,62);
