@@ -113,6 +113,8 @@ function yaridanAc(a){
   const k=a.kurek.map(ac);
   Object.assign(G,{t:a.t,gel:a.gel,ozet:{...G.ozet,...a.ozet},yakit:a.yakit,isi:a.isi,sonraki:a.sonraki,must:a.must,raf:a.raf.map(ac),goz:a.goz.map(z=>z.map(ac)),tez:a.tez?ac(a.tez):null});
   G.goz.forEach(dizili);G.kurek.u=k;dizili(k);
+  // Eski kayıtta yan yana aynı sözle bekleyen iki müşteri varsa ikincisi başka söz söyler.
+  const [m,n]=G.must;if(n&&m.soz===n.soz&&!n.cik&&!n.soru&&!n.konusma)n.soz=siparisSoz(n);
 }
 function sifirla(){
   Object.assign(G,{ekran:'giris',gun:1,para:60,gonul:50,sahip:{somun:1,jilet:1},yeniSor:[],hediye:[],hediyeBekle:0,veresiye:[],borc:0,hikaye:0,bakkal:0,tanis:[],yarin:'',dun:{},sohbet:[],sb:null,ozetKart:null,top:{},bas:{},gorev:null,an:null,raf:[],aski:[],must:[],goz:[[],[],[]],tez:null,par:[],yazi:[],dok:[],bildirim:[],panel:null,yigin:[]});
