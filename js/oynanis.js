@@ -15,8 +15,8 @@ function ode(n,x,y){G.para=Math.max(0,G.para-n);G.ozet.gider+=n;yaz('-'+n+' ₺'
 
 /* ---- müşteri ---- */
 const TIP=['teyze','amca','ogrenci','kurye','esnaf','hemsire','balikci','ogretmen','muzisyen','nine'];
-const SOZ=['Günaydın usta! %s alayım.','Kolay gelsin. %s lütfen.','Kokusu sokağa taşmış. %s ver hele.','Acelem var usta, %s!','Bizim eve %s, sıcağından.'];
-function siparisYaz(s){const n={};s.forEach(k=>n[k]=(n[k]||0)+1);return Object.entries(n).map(([k,v])=>(v>1?v:'bir')+' '+AYAR.urun[k].ad).join(', ')}
+// Sayı ile ürün adı aynı satırda kalsın diye aralarında bölünmez boşluk var.
+function siparisYaz(s){const n={};s.forEach(k=>n[k]=(n[k]||0)+1);return Object.entries(n).map(([k,v])=>(v>1?v:'bir')+'\u00a0'+AYAR.urun[k].ad).join(', ')}
 function gelsin(){const yer=[0,1].find(i=>!G.must.some(m=>m.yer===i));if(yer===undefined)return;
  if(G.bakkal&&G.gun===1)return bakkalGelsin(yer);
  if(konukGelsin(yer))return;
@@ -24,14 +24,13 @@ function gelsin(){const yer=[0,1].find(i=>!G.must.some(m=>m.yer===i));if(yer===u
  const secim=siparisSec(fakir),istek=secim.istek;s=secim.s;
  const kul=G.must.map(m=>m.tip),es=fakir?null:esnafSec(kul),tip=fakir?pick(['dede','cocuk']):es||pick(TIP.filter(t=>!kul.includes(t)));
  const sab=Math.max(48,92-d*6)+s.length*10;
- const soz=fakir?(tip==='dede'?'Askıda ekmek var mı evladım?':'Abi, askıda ekmek var mı?'):
-   istek?istek.ad+' '+AYAR.urun[s[0]].ad+' lütfen.':
-   s.length>1?siparisYaz(s)+' lütfen.':havaSoz().replace('%s',siparisYaz(s));
- G.must.push({tip,yer,fakir,s,istek,tanit:secim.tanit,soz:soz.replace(/(^|[.!?] )(\S)/g,(_,a,b)=>a+b.toLocaleUpperCase('tr')),sab,kal:sab,gir:0,cik:0,ruh:0,f:rnd(9)});if(es)esnafHazirla(G.must.at(-1));else belkiSor(G.must.at(-1));Ses.cal('kapi')}
+ const m={tip,yer,fakir,s,istek,tanit:secim.tanit,soz:'',sab,kal:sab,gir:0,cik:0,ruh:0,f:rnd(9)};
+ if(es)esnafHazirla(m);else m.soz=siparisSoz(m);
+ G.must.push(m);if(!es)belkiSor(m);Ses.cal('kapi')}
 function ver(m,u){ // ürünü müşteriye ver
  const [ad,p]=pisme(u.b);
- if(p<.2){m.soz=u.b<.7?'Bunun içi hamur kalmış usta.':'Bu yanmış ama usta...';m.ruh=-1;Ses.cal('olmadi');return false}
- const i=m.s.indexOf(u.tip);if(i<0){m.soz='Ben bunu istememiştim ki.';Ses.cal('olmadi');return false}
+ if(p<.2){m.soz=sozSec(m,u.b<.7?METIN_SOZ.cig:METIN_SOZ.yanik);m.ruh=-1;Ses.cal('olmadi');return false}
+ const i=m.s.indexOf(u.tip);if(i<0){m.soz=sozSec(m,METIN_SOZ.yanlis);Ses.cal('olmadi');return false}
  m.s.splice(i,1);const tercih=miktarPuani(m.istek,u),k=p*(.6+.4*u.el)*(.55+.45*tercih);
  const peynirsiz=u.tip==='pogaca'&&!u.pey.length;
  if(u.b<.9)G.ozet.az++;if(u.b>1.32)G.ozet.fazla++;if(tercih<.52)G.ozet.yanlis++;
@@ -39,9 +38,9 @@ function ver(m,u){ // ürünü müşteriye ver
  if(m.fakir){G.gonul=cl(G.gonul+8,0,100);yaz('+8 gönül',XM(m),250+SY,'#ffd977');m.ucret=0;say('fakir')}
  else{const u2=Math.round(AYAR.urun[u.tip].fiyat*(.35+.65*k)*(m.indirim||1)*(u.tip==='pide'&&yumurtaOrani(u)>.6?1.1:1));m.ucret=(m.ucret||0)+u2;if(!m.veresiye){G.para+=u2;G.ozet.kazanc+=u2;say('kazanc',u2)}G.ozet.sat++;say('sat');say(u.tip);yaz((m.veresiye?'Deftere ':'+')+u2+' ₺',XM(m),250+SY,'#ffe08a');G.gonul=cl(G.gonul+(k>.85?1.5:k<.6?-2:0),0,100)}
  m.kalite=Math.min(m.kalite??1,k);Ses.cal('para');
- if(!m.s.length){siradaki();say('musteri');m.cik=.01;m.ruh=tercih<.52?-1:1;m.soz=m.fakir?'Allah razı olsun, sağ ol.':m.tesekkur&&tercih>=.52&&m.kalite>.6?m.tesekkur:tercih<.52?sikayet(m.istek,u):peynirsiz?'Bunun peyniri nerede usta?':m.kalite>.85?'Nar gibi olmuş, eline sağlık!':m.kalite>.6?'Eline sağlık usta.':'Eh, idare eder...';
+ if(!m.s.length){siradaki();say('musteri');m.cik=.01;m.ruh=tercih<.52?-1:1;m.soz=!m.fakir&&m.tesekkur&&tercih>=.52&&m.kalite>.6?m.tesekkur:!m.fakir&&tercih<.52?sikayet(m,u):!m.fakir&&peynirsiz?sozSec(m,METIN_SOZ.peynirsiz):teslimSoz(m);
   bahsisBirak(m);olayServis(m);if(m.veresiye)G.veresiye.push({tip:m.tip,n:Math.round(m.ucret*1.1)});if(m.fakir)hediyeGetir(m)}
- else m.soz=siparisYaz(m.s)+' kaldı.';
+ else m.soz=sozSec(m,METIN_SOZ.kaldi,siparisYaz(m.s));
  return true}
 // Bir müşterinin işi bitince yenisi birkaç saniyeye gelir.
 function siradaki(){G.sonraki=Math.min(G.sonraki,rnd(2,4)*havaAra())}
@@ -213,7 +212,7 @@ function malBirak(k,p,tik){const u=k.u;
  const aday=G.must.filter(m=>!m.cik&&m.gir>=.8&&!m.soru);
  if(!tik){const s=G.must.find(m=>m.soru&&!m.cik&&Math.abs(p.x-XM(m))<135&&p.y<440+SY);if(s){yaz('Önce cevap ver',XM(s),250+SY);return}}
  let m=tik?aday.filter(m=>k.kay==='aski'?m.fakir:m.s.includes(u.tip)&&!m.fakir).sort((a,b)=>miktarPuani(b.istek,u)-miktarPuani(a.istek,u))[0]:aday.find(m=>Math.abs(p.x-XM(m))<135&&p.y<440+SY);
- if(!m)return;if(k.kay==='aski'&&!m.fakir){m.soz='Yok, o ihtiyacı olana kalsın.';return}
+ if(!m)return;if(k.kay==='aski'&&!m.fakir){m.soz=sozSec(m,METIN_SOZ.askiYok);return}
  if(ver(m,u)){if(k.kay==='raf'){const i=G.raf.indexOf(u);sepetGitti(u,tik?sepetX(i):p.x,tik?sepetYer(i)[2]:p.y,m)}al()}}
 function cizikAt(x1,y1,x2,y2){const u=G.tez;if(!cizilir(u)||u.ciz.length>=9)return;
  let a=[(x1-TH.x)/TH.o,(y1-TH.y)/TH.o],b=[(x2-TH.x)/TH.o,(y2-TH.y)/TH.o];const N=40,iç=[],[A,B]=u.tip==='pide'?[46,30]:olcu(u).map((v,i)=>v*(i?.82:.88));
@@ -260,7 +259,7 @@ function guncel(dt){
   if(m.konusma)continue;
   const ilk=G.gun===1&&G.gel<3?.45:1;m.kal-=dt*ilk*(1.3-G.gonul/170);
   if(m.ruh<0&&!m.cik){m.kizSn=(m.kizSn||0)+dt;if(m.kizSn>4){m.ruh=0;m.kizSn=0}} // bekleyen müşteri biraz sonra yatışır
-  if(m.kal<=0){m.cik=.01;m.ruh=-1;m.soz=m.fakir?'Olsun, sağlık olsun.':'Geç kaldım, başka fırına bakayım.';G.ozet.kayip++;olayKacti(m);siradaki();G.gonul=cl(G.gonul-5,0,100);Ses.cal('olmadi')}}
+  if(m.kal<=0){m.cik=.01;m.ruh=-1;m.soz=sozSec(m,m.fakir?METIN_SOZ.askiGec:METIN_SOZ.gec);G.ozet.kayip++;olayKacti(m);siradaki();G.gonul=cl(G.gonul-5,0,100);Ses.cal('olmadi')}}
  G.must=G.must.filter(m=>m.cik<1.3);
  if(kap&&!G.must.length){d=null;gunuKapat()}
 }

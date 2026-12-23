@@ -3,10 +3,10 @@
    Metinler METIN_OLAY içinde. Denemek için adrese ?olay=yagmur,muhtar,marti eklenir. */
 const METIN_OLAY={
  hava:{
-  yagmur:{ad:'Yağmurlu',ust:'Bugün hava yağmurlu',alt:'Gelen az, bahşişi bol',ikon:'damla',soz:['Sırılsıklam oldum usta. %s ver de ısınayım.','Bu yağmurda sıcak ekmek ilaç gibi. %s lütfen.','Şemsiyeyi evde unuttum. %s alayım.']},
-  elektrik:{ad:'Elektrik kesik',ust:'Mahallede elektrik kesik',alt:'Bir tek odun fırını yanıyor',ikon:'alev',soz:['Öbür fırınlar kapalı, iyi ki sen varsın. %s lütfen.','Mumla kahvaltı edeceğiz. %s ver usta.','Elektrik gitti ama kokun gitmemiş. %s alayım.']},
-  cuma:{ad:'Cuma',ust:'Bugün Cuma',alt:'Pide isteyen çok olur',ikon:'pide',soz:['Hayırlı cumalar usta. %s lütfen.','Hayırlı cumalar. %s alayım.']},
-  kalabalik:{ad:'Gazetedesin',ust:'Yazın gazetede çıktı',alt:'Bugün kalabalık olacak',ikon:'yildiz',soz:['Seni gazetede okudum. %s lütfen.','Yazıyı okuyup geldim usta. %s alayım.']},
+  yagmur:{ad:'Yağmurlu',ust:'Bugün hava yağmurlu',alt:'Gelen az, bahşişi bol',ikon:'damla',soz:['Sırılsıklam oldum usta. %s ver de ısınayım.','Bu yağmurda sıcak ekmek ilaç gibi. %s lütfen.','Şemsiyeyi evde unuttum. %s alayım.','Paçalarım su içinde usta. %s ver.','Damlaya damlaya geldim. %s alayım.','Yağmur dinene kadar buradayım. %s!']},
+  elektrik:{ad:'Elektrik kesik',ust:'Mahallede elektrik kesik',alt:'Bir tek odun fırını yanıyor',ikon:'alev',soz:['Öbür fırınlar kapalı, iyi ki sen varsın. %s lütfen.','Mumla kahvaltı edeceğiz. %s ver usta.','Elektrik gitti ama kokun gitmemiş. %s alayım.','Asansör durdu, yürüyerek indim. %s!','Evde ocak da çalışmıyor. %s lütfen.','Karanlıkta kokuyu takip ettim. %s ver.']},
+  cuma:{ad:'Cuma',ust:'Bugün Cuma',alt:'Pide isteyen çok olur',ikon:'pide',soz:['Hayırlı cumalar usta. %s lütfen.','Hayırlı cumalar. %s alayım.','Cuman mübarek olsun usta. %s ver.','Cuma sofrasına %s lazım.','Camiden önce uğradım. %s alayım.']},
+  kalabalik:{ad:'Gazetedesin',ust:'Yazın gazetede çıktı',alt:'Bugün kalabalık olacak',ikon:'yildiz',soz:['Seni gazetede okudum. %s lütfen.','Yazıyı okuyup geldim usta. %s alayım.','Meşhur olmuşsun usta. %s lütfen.','Gazeteyi kesip sakladım. %s ver.','Yazı doğru mu bakalım? %s alayım.','Öbür mahalleden geldim. %s ver usta.']},
   sakin:{ad:'Sakin gün',ust:'Yazar pek beğenmemiş',alt:'Bugün sakin geçer',ikon:'balon',soz:[]}},
  muhtar:['Kolay gelsin usta! Ben mahallenin muhtarıyım.','Panoya haftanın esnafını yazacağım, aklımda senin fırının var.','Bugün %n müşteriye hizmet et, fırının adını yazayım.','Bana da bir ekmek ver, dört gözle bekliyorum.'],
  muhtarSag:'Eline sağlık usta. Akşama haber beklerim.',
@@ -21,7 +21,6 @@ const havaTur=()=>G.ozet?.hava||'';
 const havaAra=()=>({yagmur:1.9,sakin:1.7,elektrik:.5,kalabalik:.55})[havaTur()]||1;
 const havaOdun=()=>havaTur()==='elektrik'?1.35:1;
 const havaBahsis=()=>havaTur()==='yagmur'?1.8:1;
-function havaSoz(){const l=METIN_OLAY.hava[havaTur()]?.soz;return l?.length&&Math.random()<.55?pick(l):pick(SOZ)}
 const olayUrun=acik=>havaTur()==='cuma'&&acik.includes('pide')&&Math.random()<.5?'pide':pick(acik);
 
 /* ---- sabah: günün olayları belli olur ---- */
