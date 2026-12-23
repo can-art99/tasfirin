@@ -45,11 +45,13 @@ const ISTEKLER=[
   {tur:'susam',bol:false,ad:'Az susamlı'},
   {tur:'corek',bol:true,ad:'Bol çörekotlu'},
   {tur:'sade',ad:'Sade'},
-  {tur:'yumurta',ad:'Bol yumurtalı'}
+  {tur:'yumurta',ad:'Bol yumurtalı'},
+  {tur:'peynir',bol:false,ad:'Az peynirli'},
+  {tur:'peynir',bol:true,ad:'Bol peynirli'}
 ];
 function siparisSec(askida){
   if(askida)return {s:['somun']};
-  const acik=aciklar(),istekler=t=>({somun:[1,2],simit:[1,2,4],pide:[0,1,2,3,4,5],acma:[0,2,4,5],pogaca:[0,2,3,4,5]})[t].map(i=>ISTEKLER[i]).filter(q=>acikMi(q.tur==='sade'?'susam':q.tur));
+  const acik=aciklar(),istekler=t=>({somun:[1,2],simit:[1,2,4],pide:[0,1,2,3,4,5],acma:[0,2,4,5],pogaca:[0,2,3,4,5,6,6,7,7]})[t].map(i=>ISTEKLER[i]).filter(q=>acikMi(q.tur==='sade'?'susam':q.tur));
   // Yeni açılanı hemen bir müşteri ister.
   const yeni=G.yeniSor.shift();
   if(yeni)return AYAR.urun[yeni]?{s:[yeni],tanit:1}:{s:[pick(yeni==='corek'?acik.filter(t=>t==='pide'||t==='acma'||t==='pogaca').concat('somun'):['somun'])],istek:ISTEKLER[yeni==='corek'?0:2],tanit:1};
@@ -61,13 +63,19 @@ function siparisSec(askida){
 }
 // Hamurun bir ucundan öbürüne bir kez geçince düşen miktar. Ürünün biçimine göre değişir.
 const GECIS={simit:20,acma:32,pide:58,somun:62,pogaca:52},gecis=(u,n)=>n/(GECIS[u.tip]*TH.o/3.7);
+// Peynir hamura parça parça konur, bir geçişte düşen sayı ekrana göre değişmez.
+const PEY_GECIS=16,peynirGecis=u=>u.pey.length/PEY_GECIS;
+// Az için iki geçişe kadar, bol için bir geçişten fazlası iyidir. n: düşen miktar, k: kaç geçiş ettiği.
+const olcuPuani=(bol,n,k)=>bol?cl((k-.25)/1.1):(1-Math.exp(-n/2))*Math.exp(-Math.max(0,k-1.25));
 // Beğenmeyen müşteri neyin eksik ya da fazla olduğunu söyler.
 function sikayet(m,u){
   const istek=m.istek,M=METIN_SOZ;
   if(istek.tur==='sade')return sozSec(m,M.sade);
   if(istek.tur==='yumurta')return sozSec(m,yumurtaOrani(u)?M.yumurtaAz:M.yumurtaYok);
-  const n=u.adet?.[istek.tur]||0,k=gecis(u,n),ad=istek.tur==='corek'?'çörekotu':'susam';
+  const pey=istek.tur==='peynir',n=pey?u.pey.length:u.adet?.[istek.tur]||0,k=pey?peynirGecis(u):gecis(u,n),ad=pey?'peynir':istek.tur==='corek'?'çörekotu':'susam';
+  if(pey&&!n)return sozSec(m,M.peynirsiz);
   if(n<1.5)return sozSec(m,M.hicYok,'',ad);
+  if(pey)return sozSec(m,istek.bol?M.peynirAz:M.peynirCok);
   if(istek.bol&&k<1)return sozSec(m,M.az);
   if(!istek.bol&&k>1.5)return sozSec(m,M.cok);
   return sozSec(m,M.baska,istek.ad);
@@ -75,12 +83,12 @@ function sikayet(m,u){
 function miktarPuani(istek,u){
   if(!istek)return 1;
   if(istek.tur==='yumurta')return cl(yumurtaOrani(u)/.7);
+  if(istek.tur==='peynir')return u.tip==='pogaca'?olcuPuani(istek.bol,u.pey.length,peynirGecis(u)):0;
   const {corek=0,susam=0}=u.adet||{};
   if(istek.tur==='sade')return Math.exp(-(corek+susam)/8);
   const n=istek.tur==='corek'?corek:susam;
   const diger=corek+susam-n;
-  // k: hamurun üstünden kaç kez geçilmiş. Az için iki geçişe kadar, bol için bir geçişten fazlası iyidir.
-  const k=gecis(u,n),q=istek.bol?cl((k-.25)/1.1):(1-Math.exp(-n/2))*Math.exp(-Math.max(0,k-1.25));
+  const q=olcuPuani(istek.bol,n,gecis(u,n));
   return q*(1-.42*diger/(diger+n+1));
 }
 function yeniHamur(tip){
@@ -95,7 +103,8 @@ function goruntuKoy(u,s){
   G.dok=s.dok.slice();G.par=G.par.filter(p=>p.tur!=='susam');
 }
 const imza=u=>[u.ciz.length,u.iz.length,u.yum.reduce((n,y)=>n+y.length,0),u.pey.length,u.adet.susam,u.adet.corek].join();
-function geriAl(u){u.bitti=false;const s=u.gecmis.pop();if(s)goruntuKoy(u,s)}
+// Geri alınan iş katlamaysa poğaça yeniden açılır, peyniri yerinde durur.
+function geriAl(u){u.bitti=false;const s=u.gecmis.pop();if(!s)return;goruntuKoy(u,s);if(s.kat)hamurAc(u)}
 
 /* ---- hamurun sınırları ---- */
 const halka=u=>u.tip==='simit'||u.tip==='acma';
@@ -195,18 +204,38 @@ function serp(u,x,y,tur){
 }
 
 /* ---- peynir: poğaça katlanmadan önce hamurun üstüne ufalanır ---- */
-const PEY_TAM=16,PEY_COK=36,KATLA=.15; // iyi bir poğaçaya yeten parça, en fazla parça, katlamanın başladığı yer
-const peynirOlur=u=>u?.tip==='pogaca'&&u.p<KATLA;
+const PEY_TAM=10,PEY_COK=64,PEY_ARA=5,KATLA=.25; // iyi bir poğaçaya yeten parça, en fazla parça, iki parça arasındaki yol, bırakınca kendiliğinden kapanacağı yer
+const peynirOlur=u=>u?.tip==='pogaca'&&u.p<KATLA&&!u.oto;
 function peynirSerp(u,x,y){
-  let n=0;
-  if(u.pey.length<PEY_COK)for(let k=0;k<5;k++){
-    const a=rnd(T),r=rnd(k<3?10:16),[X,Y0]=hamurKoord({x:x+Math.cos(a)*r*TH.o,y:y+Math.sin(a)*r*TH.o});
-    // Kenarda boşluk kalır ki katlayınca kapansın. Parçalar üst üste yığılmaz.
-    if((X/41)**2+(Y0/27)**2>1||u.pey.some(q=>(q[0]-X)**2+(q[1]-Y0)**2<(k<3?26:10)))continue;
-    u.pey.push([X,Y0,rnd(T),rnd(4)|0]);n++;break;
+  if(u.pey.length>=PEY_COK){if(!d.dedi){d.dedi=1;yaz('Bu kadar peynir yeter',TH.x,TH.y);Ses.cal('olmadi')}return}
+  const [mx,my]=hamurKoord({x,y});let X,Y0;
+  // Önce boş yer aranır. Yer kalmadıysa parça ötekilerin üstüne biner, el boşa gitmez.
+  for(let k=0;k<12;k++){
+    const a=rnd(T),r=rnd(k<4?9:15);X=mx+Math.cos(a)*r;Y0=my+Math.sin(a)*r;
+    // Kenarda boşluk kalır ki katlayınca kapansın.
+    const u1=Math.hypot(X/41,Y0/27);if(u1>1){X/=u1;Y0/=u1}
+    if(!u.pey.some(q=>(q[0]-X)**2+(q[1]-Y0)**2<(k<4?26:k<9?12:4)))break;
   }
-  if(!n)return;
-  harca(u,AYAR.alet.peynir.gider*n,'peynir');Ses.cal('susam',.09);Titre.cal('susam');
+  u.pey.push([X,Y0,rnd(T),rnd(4)|0]);
+  harca(u,AYAR.alet.peynir.gider,'peynir');Ses.cal('susam',.09);Titre.cal('susam');
+}
+
+/* ---- poğaçanın katlanması: elle çekilir ya da Katla'ya basılır, Geri al yeniden açar ---- */
+const katlaVar=u=>peynirOlur(u)&&u.pey.length>0;
+// Peynir seçiliyken bile hamurun üst kenarından aşağı çekmek katlamaya başlar.
+const ustKenar=(u,p)=>katlaVar(u)&&p.y<TH.y-TH.o*26;
+function hamurKatla(u){u.oto=1;Ses.cal('hamur')}
+function hamurAc(u){u.oto=-1;u.p=Math.min(u.p,.999);Ses.cal('hamur')}
+function katlandi(u){
+  u.p=1;u.oto=0;u.gecmis.push({...goruntu(u),kat:1});if(G.alet==='peynir')G.alet=null;
+  Ses.cal('tahta');toz(TH.x,TH.y+20,14,'#fff6e0');
+}
+function otoBitir(u){if(u.oto>0)katlandi(u);else{u.p=0;u.oto=0}}
+// Yarıda bırakılan katlama kendi tamamlanır ya da geri açılır, ikisinin arasında kalmaz.
+function katlaAdim(dt){
+  const u=G.tez;if(u?.tip!=='pogaca'||u.p<=0&&!u.oto||u.p>=1||d?.ne==='sekil')return;
+  if(!u.oto)u.oto=u.p>=KATLA?1:-1;
+  u.p=cl(u.p+u.oto*dt*3);if(az||u.p<=0||u.p>=1)otoBitir(u);
 }
 
 /* ---- aletler: kaptan sürükle ya da dokunup seç, hamurun üstünde gezdir ---- */
@@ -223,9 +252,14 @@ function aletSur(u,p,m){
   const q=hamurKoord(p),ustte=hamuruTuttu(u,...q);
   if(tur==='peynir'){
     if(!ustte)return;
-    if(!peynirOlur(u)){if(!d.dedi){d.dedi=1;yaz(u.tip==='pogaca'?'Peynir katlamadan önce konur':'Peynir poğaçaya konur',TH.x,TH.y);Ses.cal('olmadi')}return}
-    d.artik=(d.artik||0)+m;if(!d.koydu||d.artik>=13){d.koydu=1;d.artik=0;peynirSerp(u,p.x,p.y)}
-    return;
+    if(u.oto||d.actim&&!peynirOlur(u))return;
+    if(!peynirOlur(u)){
+      // Üstüne henüz bir şey konmamış çiğ poğaça peynir gelince kendiliğinden açılır.
+      if(u.tip==='pogaca'&&u.b<.1&&!u.sus.length&&!u.yum.length){d.actim=1;u.bitti=false;u.gecmis=u.gecmis.filter(s=>!s.kat);hamurAc(u);return}
+      if(!d.dedi){d.dedi=1;yaz(u.tip!=='pogaca'?'Peynir poğaçaya konur':u.gecmis.some(s=>s.kat)?'Peynir için Geri al\'a bas, açılsın':'Peynir katlamadan önce konur',TH.x,TH.y);Ses.cal('olmadi')}return}
+    const ara=PEY_ARA*TH.o;if(!d.koydu){d.koydu=1;d.artik=0;peynirSerp(u,p.x,p.y)}
+    let a=ara-d.artik;for(;a<=m;a+=ara){const X=lerp(d.x,p.x,a/m),Y0=lerp(d.y,p.y,a/m);if(hamuruTuttu(u,...hamurKoord({x:X,y:Y0})))peynirSerp(u,X,Y0)}
+    d.artik=m-(a-ara);return;
   }
   if(tur==='yumurta'){
     if(!ustte){d.surus=null;return}

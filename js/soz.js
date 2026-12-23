@@ -60,6 +60,8 @@ const METIN_SOZ={
  askiGec:['Olsun, sağlık olsun.','Canın sağ olsun.','Olsun, yarın yine bakarım.'],
  askiYok:['Yok, o ihtiyacı olana kalsın.','Askıdaki bana değil, kalsın.','Onu almam, ihtiyacı olan alsın.'],
  peynirsiz:['Bunun peyniri nerede usta?','Peynirini unutmuşsun usta.','Baktım baktım, peynir yok.'],
+ peynirAz:['Bol peynir demiştim, içi boş kalmış.','Peyniri az gelmiş, bol olacaktı.','Peyniri aradım aradım, zor buldum.'],
+ peynirCok:['Az peynirli demiştim, taşıyor bu.','Peyniri çok olmuş, az demiştim.','Bu peynirle üç poğaça çıkardı usta.'],
  // Özel istek tutmadıysa. %s: "Bol susamlı", %m: "susam"
  sade:['Sade istemiştim usta.','Üstü sade olacaktı usta.','Süslemişsin, sade olacaktı.'],
  yumurtaAz:['Bol demiştim, az sürmüşsün.','Yumurtası az kalmış usta.'],

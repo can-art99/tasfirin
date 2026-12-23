@@ -331,7 +331,8 @@ function malzeme(){
 /* Tahtanın üstündeki yazı yalnızca öneridir; hiçbir adım zorunlu değil. */
 function yonerge(u){
   if(!u)return 'Soldan hamur al';
-  if(u.p<1)return u.tip==='somun'?'Parmağınla sağa sola yuvarla':u.tip==='pogaca'?(peynirOlur(u)&&G.alet!=='peynir'&&d?.alet!=='peynir'&&!u.pey.length?'Peyniri kutudan hamura sürükle':(d?.alet||G.alet)==='peynir'&&peynirOlur(u)?'Hamurun üstünde gezdir':'Yukarıdan aşağı çek, peynirin üstüne katla'):u.tip==='acma'?(u.p<BURMA?'Ucundan tut, yukarı aşağı burarak çevir':'Uçları çekip birleştir'):'Parmağını daire çizerek gezdir';
+  if(u.oto)return '';
+  if(u.p<1)return u.tip==='somun'?'Parmağınla sağa sola yuvarla':u.tip==='pogaca'?(!peynirOlur(u)?'Aşağı çek, peynirin üstüne katla':u.pey.length>=6?'Yetince üstten aşağı çek ya da Katla\'ya bas':(d?.alet||G.alet)==='peynir'?'Hamurun üstünde gezdir':'Peyniri kutudan hamura sürükle'):u.tip==='acma'?(u.p<BURMA?'Ucundan tut, yukarı aşağı burarak çevir':'Uçları çekip birleştir'):'Parmağını daire çizerek gezdir';
   if(u.bitti)return 'Hamuru tut, küreğe sürükle';
   const al=d?.ne==='alet'?d.alet:G.alet;
   if(al==='susam'||al==='corek')return 'Hamurun üstünde gezdir, serp';
@@ -351,13 +352,19 @@ function islemPaneli(u){
   boya(kutu(gx,gy,gw,gh-5,16),'#fff6e7',{d:5,w:2.2});
   g.save();g.translate(gx+26,gy+gh/2-2);cizgi('M9,11C19,-2 5,-13 -9,-6M-1,-15L-11,-6L-1,3',3.4,'#754547');g.restore();
   Y('Geri al',gx+81,gy+gh/2-2,22,INK);g.restore();
-  if(u&&u.p<1)cubuk(TH.x-100,TH.ust+TH.h-30,200,14,u.p,'#6fb3a6');
+  if(u&&u.p<1&&u.tip!=='pogaca')cubuk(TH.x-100,TH.ust+TH.h-30,200,14,u.p,'#6fb3a6');
   if(u&&u.p>=1&&d?.ne!=='mal'){
     const [x,y,w,h]=BITTI,X=x+w/2,Y0=y+h/2-2;
     boya(kutu(x,y+5,w,h-5,17),u.bitti?'#c9a88c':'#507f78',{g:0});
     boya(kutu(x,y,w,h-5,17),u.bitti?'#fff6e7':'#9bd4be',{d:5,w:2.4});
     if(u.bitti)Y('Düzenle',X,Y0,23,INK);
     else{cizgi(`M${X-44},${Y0}l7,8 12,-15`,4.6,'#2f6f66');Y('Bitti',X+14,Y0+1,27,INK)}
+  }
+  // Poğaçada peynir konunca aynı yerde Katla düğmesi çıkar.
+  if(katlaVar(u)&&d?.ne!=='mal'&&d?.ne!=='sekil'){
+    const [x,y,w,h]=BITTI,X=x+w/2,Y0=y+h/2-2;
+    boya(kutu(x,y+5,w,h-5,17),'#b9574a',{g:0});boya(kutu(x,y,w,h-5,17),'#e98568',{d:5,w:2.4});
+    cizgi(`M${X-49},${Y0+6}C${X-47},${Y0-12} ${X-29},${Y0-12} ${X-28},${Y0+4}M${X-35},${Y0-1}l7,7 7,-7`,4,'#fffaf0');Y('Katla',X+21,Y0+1,26,'#fffaf0');
   }
   // Bitti denince hamurdan küreğe doğru oklar akar.
   if(u?.bitti&&!d){const t=G.sn*2.6;for(let i=0;i<3;i++){g.save();g.globalAlpha=.3+.7*Math.max(0,Math.sin(t-i*.8));cizgi(`M${SAG-64+i*19},${TH.y-15}l12,15 -12,15`,7.5,INK);cizgi(`M${SAG-64+i*19},${TH.y-15}l12,15 -12,15`,4.4,'#f3a06f');g.restore()}}

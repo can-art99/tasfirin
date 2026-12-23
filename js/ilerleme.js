@@ -115,6 +115,7 @@ function yukle(q){
 function yaridanAc(a){
   const k=a.kurek.map(ac);
   Object.assign(G,{t:a.t,gel:a.gel,ozet:{...G.ozet,...a.ozet},yakit:a.yakit,isi:a.isi,sonraki:a.sonraki,must:a.must,raf:a.raf.map(ac),goz:a.goz.map(z=>z.map(ac)),tez:a.tez?ac(a.tez):null});
+  if(G.tez?.tip==='pogaca'&&G.tez.p<1)G.tez.p=G.tez.p<KATLA?0:.99; // yarım katlanmış poğaça kapanır
   G.goz.forEach(dizili);G.kurek.u=k;dizili(k);
   // Eski kayıtta yan yana aynı sözle bekleyen iki müşteri varsa ikincisi başka söz söyler.
   const [m,n]=G.must;if(n&&m.soz===n.soz&&!n.cik&&!n.soru&&!n.konusma)n.soz=siparisSoz(n);

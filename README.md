@@ -10,6 +10,7 @@ Adımların sırası yok, hepsi sürükleyerek yapılır.
 
 - **Hamur:** Soldaki kasadan tahtaya al. Ekmeği sağa sola yuvarla, simidi daire çizerek birleştir, açmayı ucundan burup birleştir, pideye parmağını çapraz kaydırıp tırnak at.
 - **Aletler:** Susam, çörekotu, yumurta fırçası ve jileti kabından hamura sürükle. Kaba dokunursan alet seçili kalır; yeniden dokununca ya da boş tahtaya dokununca bırakılır.
+- **Poğaça:** Peyniri kutudan hamura gezdir. Yetince **Katla** düğmesine bas ya da hamuru üst kenarından aşağı çek, peynir seçiliyken de olur. Yarıda bırakılan katlama kendi kapanır ya da açılır. Geri al poğaçayı yeniden açar, üstü boş poğaça peynir gelince kendi açılır. Bir geçiş az, iki geçiş bol peynir sayılır (`ustalik.js`, `PEY_GECIS`), bol peynirli sipariş %10 fazla öder.
 - **Küreğe koymak:** İşin bitince tahtadaki **Bitti** düğmesine bas, sonra tahtanın neresinden tutarsan tut hamuru küreğe sürükle. **Düzenle** ile işlemeye dönersin. Çiğ hamur kürekten tahtaya geri alınabilir.
 - **Fırın:** Küreği yukarı sür; dolu kürek hamuru göze bırakır, boş kürek pişeni alır. Her göze bir ürün sığar. Gözün altındaki gösterge altın rengindeyken çıkar. Ateş düşünce odunluktan odun at.
 - **Müşteriler:** Aynı anda en çok iki müşteri olur, biri gidince yenisi gelir.
@@ -20,6 +21,7 @@ Adımların sırası yok, hepsi sürükleyerek yapılır.
 - **Açılışlar:** Susam 2. gün hediye gelir. Simit 3. gün (150 ₺), çörekotu 5. gün (100 ₺), pide ve yumurta 6. gün (300 ₺), açma 8. gün (400 ₺), poğaça 11. gün (550 ₺) alınabilir olur. Gün sonunda ya da **Defter > Ürünler** sayfasından açılır. Günler ve ücretler `ayarlar.js` içindeki `acilis` ve `bedel` değerleridir.
 - **Malzeme ücreti:** Hamur alınca 4 ₺, odun atınca 3 ₺ düşer. Susam, çörekotu ve yumurta döktükçe ve sürdükçe azar azar düşer, Geri al parasını da geri verir. Ücretler `ayarlar.js` içindeki `gider`, bir ürüne en çok yazılan tutar `enCok` değeridir.
 - **Fatura:** Hamur ücreti un ve mayadır. Su ve elektrik 7 günde bir gelir (35 + 55 ₺), gün sonu tahtasında görünür ve bir gün önceden haber verilir. Para yetmezse kalanı cezasız olarak sonraki haftaya geçer.
+- **Yanıklar:** Yanan ürün tezgâhta "Yanık" etiketiyle durur, dokununca çöpe gider. Koyu ama yanmamış olan ucuza satılır, istenirse çöpe sürüklenir. Sınırlar `oynanis.js` içindeki `pisme`, `yanik` ve `koyu`.
 - **Bahşiş:** Hızlı ve iyi pişmiş teslimat tezgâhtaki kavanozu doldurur, gün sonunda kasaya eklenir.
 - **Hediyeler:** Askıdan ekmek alanlar bazen bir hediye bırakır. Altı hediye dükkânda durur.
 - **Konuşmalar:** Arada bir müşteri indirim ya da veresiye ister, Evet veya Hayır denir. Veresiye ertesi sabah ödenir. Sıklığı `mahalle.js` içindeki `SORU_OLASILIK` değeridir.
@@ -65,13 +67,13 @@ Genişlik 1280 birimdir, yükseklik telefonun oranına göre 592 ile 790 arasın
 
 | Ürün | Etkileşim |
 |---|---|
-| Poğaça | İç harcı koyup kenarlarını kapatma |
 | Tahinli çörek | Tahin sürüp spiral sarma |
 | Çatal | Hamuru üç parçalı şekillendirme |
 | Kaşarlı pide | Kaşarı rendeleyip dağıtma |
 
 ## İleride
 
+- **Artanlar:** Yanık ve satılmayanları çöpe atmak yerine sokak hayvanlarına vermek.
 - **Sıradaki olaylar:** Mahalle pazarı (toplu sipariş), maç akşamı (formalı müşteriler, toplu simit), zabıta denetimi, seyyar simitçinin toptan siparişi, askıya ekmek parası bırakan hayırsever teyze, telefon siparişi, parası eksik çocuk, tezgâha uğrayan mahalle kedisi.
 - **Günün menüsü:** Altıncı ürün gelince, sabah o gün satılacak beş ürünü seçmek. Soldaki beş kasa böylece yeter.
 - **Mağaza:** Yükseltmeler için ayarların içinde bir bölüm.

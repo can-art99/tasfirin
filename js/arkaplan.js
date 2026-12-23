@@ -30,8 +30,8 @@ function odunAtesi(x,y,s,h,n){
   for(let i=0;i<7;i++)E(-44+i*15,11+(i%2)*2,5,2.6,i%2?'#ffc46b':'#ff8a4a');g.globalAlpha=1;g.restore();
 }
 /* ---- pedallı çöp kutusu: elindeki yaklaşınca kapağı açılır ---- */
-function copGovde(){
-  const x=867,b=H-20,w=84,h=100,t=b-h;yerGolge(x+6,b+1,w*.62,9);
+function copGovde(x=867,b=H-20){
+  const w=84,h=100,t=b-h;yerGolge(x+6,b+1,w*.62,9);
   boya(kutu(x-15,b-8,30,13,5),'#c3ccc8',{g:0,w:2});
   const p=P2(`M${x-w/2},${t}L${x-w/2+5},${b-10}Q${x-w/2+6},${b} ${x-w/2+18},${b}L${x+w/2-18},${b}Q${x+w/2-6},${b} ${x+w/2-5},${b-10}L${x+w/2},${t}Z`);
   boya(p,'#f4ead4',{d:10});g.save();g.clip(p);R(x-60,b-27,120,11,0,'#e98568');R(x-60,b-13,120,4,0,'#5f9f9c');R(x-w/2+12,t+8,6,h-44,3,'rgba(255,255,255,.75)');g.restore();kontur(p);
@@ -41,7 +41,10 @@ let kapak=0;
 function copKutusu(){
   const x=867,t=H-120,yakin=d?.ne==='mal'&&Math.hypot(d.x-x,d.y-t)<150?1:0;kapak=lerp(kapak,yakin,.25);
   if(kapak>.05){const q=elips(x,t,42,8);g.fillStyle='#4a3a42';g.fill(q);kontur(q,2)}
-  g.save();g.translate(x+42,t-2);g.rotate(kapak*1.15);
+  copKapagi(x,t,kapak);
+}
+function copKapagi(x,t,k){
+  g.save();g.translate(x+42,t-2);g.rotate(k*1.15);
   boya(P2('M-88,2Q-88,-22 -58,-27Q-42,-30 -26,-27Q4,-22 4,2Z'),'#e98568',{d:6});boya(kutu(-91,-3,98,10,5),'#d9745c',{g:0,w:2.2});boya(kutu(-54,-36,24,11,5),'#f6cf6a',{g:0,w:2});g.restore();
 }
 const AGIZ=P2('M796,346L796,318A222,164 0 0 1 1240,318L1240,346Z');
