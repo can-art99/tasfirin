@@ -105,8 +105,8 @@ function pogaca(u){
  cizgi('M-41,-10C-36,9 -20,20 0,20C20,20 36,9 41,-10',1.2,mix(c,k,.4));g.restore();
  yumurtaCiz(u,HILAL);kontur(HILAL);tohumlar(u);
 }
-const CIZ={somun,simit,acma,pogaca,pide:u=>pide(u)};
-function urun(u,x,y,o=1,b=1,gl=true){const e=olc;g.save();g.translate(x,y);g.scale(o,o*b);olc=o;if(gl){const A=g.globalAlpha;g.globalAlpha=A*.2;if(u.tip==='somun')E(3,8,lerp(40,57,u.p),lerp(36,25,u.p),'#4a1f35');else if(u.tip==='pide')E(3,7,55,37,'#4a1f35');else if(u.tip==='pogaca')E(3,lerp(7,u.p<1?13:5,u.p),lerp(48,51,u.p),lerp(37,u.p<1?25:32,u.p),'#4a1f35');else if(u.p>=1){g.beginPath();g.arc(3,6,u.tip==='acma'?25:29.5,0,T);g.strokeStyle='#4a1f35';g.lineWidth=u.tip==='acma'?30:20;g.stroke()}g.globalAlpha=A}
+const CIZ={somun,simit,acma,pogaca,pide:u=>pide(u),kir:u=>kir(u)};
+function urun(u,x,y,o=1,b=1,gl=true){const e=olc;g.save();g.translate(x,y);g.scale(o,o*b);olc=o;if(gl){const A=g.globalAlpha;g.globalAlpha=A*.2;if(u.tip==='somun')E(3,8,lerp(40,57,u.p),lerp(36,25,u.p),'#4a1f35');else if(u.tip==='pide')E(3,7,55,37,'#4a1f35');else if(u.tip==='kir')E(3,lerp(7,5,u.p),lerp(55,50,u.p),lerp(37,15,u.p),'#4a1f35');else if(u.tip==='pogaca')E(3,lerp(7,u.p<1?13:5,u.p),lerp(48,51,u.p),lerp(37,u.p<1?25:32,u.p),'#4a1f35');else if(u.p>=1){g.beginPath();g.arc(3,6,u.tip==='acma'?25:29.5,0,T);g.strokeStyle='#4a1f35';g.lineWidth=u.tip==='acma'?30:20;g.stroke()}g.globalAlpha=A}
  CIZ[u.tip](u);g.restore();olc=e}
 // Örnek ürünlerdeki taneler: halkaya ya da pidenin içine, birbirine değmeden dağıtılır.
 function ornekTane(n,ic,renk){const l=[];for(let i=0;i<n*9&&l.length<n;i++){const x=sr()*84-42,y=sr()*84-42;if(ic(x,y)&&!l.some(z=>(z.x-x)**2+(z.y-y)**2<3.2))l.push({x,y,d:sr()*T,siyah:renk(i),c:TANE_RENK[sr()*4|0]})}return l}
@@ -227,7 +227,7 @@ function balon(m){
  if(kon){l.forEach((s,i)=>Y(s,x,y+28+i*27,size,INK,'center',600));g.save();g.globalAlpha=.55+.45*Math.sin(G.sn*4);Y(METIN.dokun+' ▸',b-18,e-16,19,'#9a6048','right',700);g.restore();return}
  l.forEach((s,i)=>Y(s,x,y+33+(i-(l.length-1)/2)*dy,size,INK,'center',600));
  if(!m.cik){
-   m.s.forEach((t,i)=>urun(ORN[t],a+36+i*49,e-21,.42*URUN_OLCU[t],1,false));
+   m.s.forEach((t,i)=>urun(ornekUrun(m,t),a+36+i*49,e-21,.42*URUN_OLCU[t],1,false));
    const bx=a+23+m.s.length*49;
    cubuk(bx,e-28,b-19-bx,13,m.kal/m.sab)
  }

@@ -5,15 +5,19 @@ const KALEM={...AYAR.urun,...AYAR.alet};
 const acikMi=t=>!!G.sahip[t];
 const gunuGeldi=t=>G.gun>=KALEM[t].acilis;
 const aciklar=()=>URUNLER.filter(acikMi);
-const alinabilir=()=>Object.keys(KALEM).filter(t=>KALEM[t].bedel&&!acikMi(t)&&gunuGeldi(t));
+// Pide hamurundan yapılan ürün, pide açılmadan alınamaz.
+const gerekVar=t=>!KALEM[t].gerek||acikMi(KALEM[t].gerek);
+const alinabilir=()=>Object.keys(KALEM).filter(t=>KALEM[t].bedel&&!acikMi(t)&&gunuGeldi(t)&&gerekVar(t));
 // Tezgâhtaki yeri: 0 günü gelmedi ve yeri boş, 1 kutusu tezgâhta, 2 günü geldi ve alınmayı bekliyor.
-const yeri=t=>acikMi(t)?1:KALEM[t].bedel&&gunuGeldi(t)?2:0;
+// Kendi hamur kutusu olmayan ürünün fiyat etiketi malzemesinin yerinde durur (satan).
+const satilan=t=>KALEM[t].satan||t;
+const yeri=t=>acikMi(t)?1:alinabilir().includes(satilan(t))?2:0;
 const tezgahImza=()=>Object.keys(KALEM).map(yeri).join('');
 // Yeni açılanlar burada bekler, oyuncu fırına baktığında yerlerine konur (pastel.js, yeniKutular).
 let YENI=[];
-function kalemAc(t){for(const y of [t].concat(KALEM[t].yaninda||[])){if(!acikMi(y))YENI.push({tur:y});G.sahip[y]=1}G.yeniSor.push(t);delete bg.firin}
+function kalemAc(t){for(const y of [t].concat(KALEM[t].yaninda||[])){if(!acikMi(y)&&KASALAR.concat(ALETLER).some(k=>(k.tip||k.tur)===y))YENI.push({tur:y});G.sahip[y]=1}G.yeniSor.push(t);delete bg.firin}
 function kalemAl(t){
-  const a=KALEM[t];if(acikMi(t)||!gunuGeldi(t)||!a.bedel||G.para<a.bedel)return;
+  const a=KALEM[t];if(!alinabilir().includes(t)||G.para<a.bedel)return;
   G.para-=a.bedel;kalemAc(t);bildir('Tezgâhta hazır',a.baslik,t);Ses.cal('para');sakla();
 }
 // Ücretsiz malzeme günü gelince kendiliğinden gelir.
@@ -38,6 +42,7 @@ const BASARIM=[
   {id:'pide',ad:'Pideci',k:'pide',b:[10,50,150],is:n=>n+' pide sat',ikon:'pide'},
   {id:'acma',ad:'Açmacı',k:'acma',b:[10,50,150],is:n=>n+' açma sat',ikon:'acma'},
   {id:'pogaca',ad:'Poğaçacı',k:'pogaca',b:[10,50,150],is:n=>n+' poğaça sat',ikon:'pogaca'},
+  {id:'kir',ad:'Kır Pideci',k:'kir',b:[10,50,150],is:n=>n+' kır pidesi sat',ikon:'kir'},
   {id:'kazanc',ad:'Bereketli Kasa',k:'kazanc',b:[500,3000,10000],is:n=>'Toplam '+n+' ₺ kazan',ikon:'para'},
   {id:'odun',ad:'Ateşbaz',k:'odun',b:[10,60,250],is:n=>'Fırına '+n+' odun at',ikon:'odun'}
 ];
@@ -52,7 +57,9 @@ const GOREV=[
   {k:'simit',n:5,o:20,ad:'5 simit sat',ikon:'simit',tip:'simit'},
   {k:'pide',n:4,o:25,ad:'4 pide sat',ikon:'pide',tip:'pide'},
   {k:'acma',n:4,o:25,ad:'4 açma sat',ikon:'acma',tip:'acma'},
-  {k:'pogaca',n:4,o:30,ad:'4 poğaça sat',ikon:'pogaca',tip:'pogaca'}
+  {k:'pogaca',n:4,o:30,ad:'4 poğaça sat',ikon:'pogaca',tip:'pogaca'},
+  // Kayıt görevi sırasıyla tutar, yenisi hep sona eklenir.
+  {k:'kir',n:3,o:30,ad:'3 kır pidesi sat',ikon:'kir',tip:'kir'}
 ];
 const bugun=()=>{const t=new Date();return t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate()};
 // Görevler her gün gece yarısı değişir. Aynı gün içinde liste sabit kalır.
@@ -86,7 +93,7 @@ function gorevAl(q){if(!q.bitti||q.alindi)return;G.gorev.al.push(q.j);odulAl(q.o
 const KAYIT='tas-firin';
 const TANE_RENK=['#fff0cb','#f7d596','#ffe7b8','#efc98a'];
 // Ürünleri küçültüp yazar: taneler düz sayı dizisine döner, geri alma geçmişi atılır.
-const paket=u=>({tip:u.tip,p:u.p,b:u.b,f:u.f,el:u.el,ciz:u.ciz,iz:u.iz,yum:u.yum,pey:u.pey,adet:u.adet,mal:u.mal,bitti:u.bitti,s:u.sus.flatMap(z=>[z.x,z.y,z.d,z.siyah?-1:TANE_RENK.indexOf(z.c)])});
+const paket=u=>({tip:u.tip,p:u.p,b:u.b,f:u.f,el:u.el,ciz:u.ciz,iz:u.iz,yum:u.yum,pey:u.pey,dil:u.dil,adet:u.adet,mal:u.mal,bitti:u.bitti,s:u.sus.flatMap(z=>[z.x,z.y,z.d,z.siyah?-1:TANE_RENK.indexOf(z.c)])});
 function ac(q){
   const u={...yeniHamur(q.tip),...q},s=q.s||[];delete u.s;
   for(let i=0;i<s.length;i+=4)u.sus.push({x:s[i],y:s[i+1],d:s[i+2],siyah:s[i+3]===-1,c:TANE_RENK[s[i+3]]||TANE_RENK[0]});
@@ -108,14 +115,14 @@ function yukle(q){
   if(!q||!q.gun)return;
   Object.assign(G,{gun:q.gun,para:q.para??60,gonul:q.gonul??50,top:q.top||{gun:q.gun-1},bas:q.bas||{},gorev:q.gorev||null,ses:{...G.ses,...q.ses},an:q.an||null});
   Object.assign(G,{sahip:q.sahip||eskiSahip(q),yeniSor:q.yeniSor||[],hediye:q.hediye||[],hediyeBekle:q.hediyeBekle||0,veresiye:q.veresiye||[],borc:q.borc||0,hikaye:q.hikaye??1,bakkal:q.bakkal||0,tanis:q.tanis||[],yarin:q.yarin||'',dun:q.dun||{},sohbet:q.sohbet||[],sadaka:q.sadaka||0});
-  if(G.sahip.pogaca)G.sahip.peynir=1;
+  if(G.sahip.pogaca)G.sahip.peynir=1;if(G.sahip.kir)G.sahip.kiyma=1;
   try{G.aski=(q.aski||[]).map(ac)}catch(e){G.aski=[]}
 }
 // Yarıda kalan günü kaldığı saatten açar.
 function yaridanAc(a){
   const k=a.kurek.map(ac);
   Object.assign(G,{t:a.t,gel:a.gel,ozet:{...G.ozet,...a.ozet},yakit:a.yakit,isi:a.isi,sonraki:a.sonraki,must:a.must,raf:a.raf.map(ac),goz:a.goz.map(z=>z.map(ac)),tez:a.tez?ac(a.tez):null});
-  if(G.tez?.tip==='pogaca'&&G.tez.p<1)G.tez.p=G.tez.p<KATLA?0:.99; // yarım katlanmış poğaça kapanır
+  if(katlanir(G.tez)&&G.tez.p<1)G.tez.p=G.tez.p<KATLA?0:.99; // yarım katlanmış hamur kapanır
   G.goz.forEach(dizili);G.kurek.u=k;dizili(k);
   // Eski kayıtta yan yana aynı sözle bekleyen iki müşteri varsa ikincisi başka söz söyler.
   const [m,n]=G.must;if(n&&m.soz===n.soz&&!n.cik&&!n.soru&&!n.konusma)n.soz=siparisSoz(n);

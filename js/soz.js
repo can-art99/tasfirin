@@ -62,6 +62,7 @@ const METIN_SOZ={
  peynirsiz:['Bunun peyniri nerede usta?','Peynirini unutmuşsun usta.','Baktım baktım, peynir yok.'],
  peynirAz:['Bol peynir demiştim, içi boş kalmış.','Peyniri az gelmiş, bol olacaktı.','Peyniri aradım aradım, zor buldum.'],
  peynirCok:['Az peynirli demiştim, taşıyor bu.','Peyniri çok olmuş, az demiştim.','Bu peynirle üç poğaça çıkardı usta.'],
+ dilimsiz:['Dilimli istemiştim, bütün kalmış.','Dilimlemeyi unuttun galiba usta.','Bunu bölüşecektik, dilimli olacaktı.'],
  // Özel istek tutmadıysa. %s: "Bol susamlı", %m: "susam"
  sade:['Sade istemiştim usta.','Üstü sade olacaktı usta.','Süslemişsin, sade olacaktı.'],
  yumurtaAz:['Bol demiştim, az sürmüşsün.','Yumurtası az kalmış usta.'],
