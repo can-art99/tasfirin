@@ -70,35 +70,32 @@ function gunYazi(){
  return G.t>AYAR.gunSuresi?'Son müşteriler':G.gun+'. gün'+(h?' · '+h.ad:'');
 }
 
-/* ---- muhtarın görev kartı: iki balonun arasında, pencere pervazından iple asılı ----
-   Muhtar sözünü bitirince iner. Her müşteride bir kişi boyanır, hedefe varınca kart yeşile döner ve gün sonuna kadar kalır. */
+/* ---- muhtarın görevi: üst şeritte günün yanında kendi kutucuğu ----
+   Muhtar sözünü bitirince belirir. Hedefe varınca yeşile döner, tik alır ve gün sonuna kadar kalır.
+   Kutucuk varken havanın adı yerine simgesi yazılır ki "Pişti, çıkar" ile birlikte hepsi sığsın. */
 let MK={};
-const MKG=100,MKH=122;
-function muhtarKart(){
- const o=G.ozet;if(!o?.hedef||G.must.some(m=>m.konuk==='muhtar'&&m.konusma))return;
- const n=G.sn,v=Math.min(o.servis||0,o.hedef),ok=v>=o.hedef;
+const muhtarVar=()=>!!G.ozet?.hedef&&!G.must.some(m=>m.konuk==='muhtar'&&m.konusma);
+function havaSimge(x,y){
+ const t=havaTur(),k=t==='elektrik'?.74:t==='cuma'?.52:.62;g.save();g.translate(x,y);g.scale(k,k);olc=k;
+ if(t==='elektrik'){boya(P2('M9,-25L-18,5L-5,5L-10,25L18,-6L5,-6Z'),'#f9d36b',{g:0,w:2.2});cizgi('M-20,-16L20,18',5.6);cizgi('M-20,-16L20,18',2.7,'#ff6b52')}
+ else ikon(METIN_OLAY.hava[t].ikon,0,0);
+ g.restore();olc=1;
+}
+// y: şeridin orta çizgisi. Kutucuğun sağ kenarını verir.
+function muhtarKutu(y){
+ const o=G.ozet,n=G.sn,v=Math.min(o.servis||0,o.hedef),ok=v>=o.hedef,h=havaTur(),son=G.t>AYAR.gunSuresi,x=h?568:532,w=146;
  if(MK.o!==o)MK={o,t0:n,v,tv:-9};
  if(v!==MK.v){MK.v=v;MK.tv=n}
- const y0=94,ip=17+Math.round(SY*.12),i=az?1:cl((n-MK.t0)/.5),iner=1-(1-i)**3,vur=az?0:Math.max(0,1-(n-MK.tv)/.45);
- const sal=az?0:Math.sin(n*1.5)*.011+Math.sin((n-MK.t0)*9)*.07*Math.max(0,1-(n-MK.t0)/1.6);
- g.save();g.beginPath();g.rect(480,y0-2,270,260);g.clip();g.translate(613,y0-(1-iner)*(MKH+ip+12));g.rotate(sal);
- for(const s of[-1,1]){cizgi(`M${s*30},0L${s*30},${ip}`,4.2);cizgi(`M${s*30},0L${s*30},${ip}`,1.8,'#e9cf9f')}
- const x=-MKG/2,y=ip;kagit(x,y,MKG,MKH,12,'#fff8e8');
- g.save();g.clip(kutu(x,y,MKG,MKH,12));leke(20,y+92,54,26,'#efd3a6',.34);R(x,y,MKG,27,0,ok?'#8ccab0':'#e98568');leke(-14,y+9,44,12,'#fff6e2',.3);g.restore();
- cizgi(`M${x},${y+27}L${-x},${y+27}`,2);kontur(kutu(x,y,MKG,MKH,12));
- for(const s of[-1,1])boya(kutu(s*30-5,y-5,10,9,3),'#f6cf6a',{g:0,w:1.8});
- Y('Muhtar',0,y+16,20,ok?INK:'#fffaf0');
- // portre
- const X=x+25,Y0=y+53,c=elips(X,Y0,19,19);g.fillStyle='#cfe6e2';g.fill(c);g.save();g.clip(c);kisi({tip:'muhtar',px:X,py:Y0+62,po:.37,sab:9,kal:9,gir:1,cik:0,ruh:ok?1:0,f:2});g.restore();olc=1;kontur(c,2);
- const b=1+vur*.22;g.save();g.translate(21,Y0);g.scale(b,b);sigdir(v+'/'+o.hedef,0,0,28,45,ok?'#2f7d68':INK,'center');g.restore();
- // müşteriler: beşerli iki sıra
- const ust=Math.min(5,Math.ceil(o.hedef/2)),tek=o.hedef<=5;
- for(let k=0;k<o.hedef;k++){
-  const sr1=tek||k<ust,m=tek?o.hedef:sr1?ust:o.hedef-ust,j=sr1?k:k-ust,dolu=k<v,son=k===v-1?1+vur*.6:1;
-  g.save();g.translate((j-(m-1)/2)*18.5,y+(tek?98:sr1?88:108));g.scale(son,son);
-  const r=dolu?(ok?'#6fbd9f':'#f0a24e'):'#f3e3c8',kn=dolu?INK:'#b99b7d';
-  boya(P2('M-7,8Q-7,0 0,0Q7,0 7,8Z'),r,{g:0,w:1.6,r:kn});boya(elips(0,-4,4.3,4.3),r,{g:0,w:1.6,r:kn});g.restore()}
- if(ok){const s=az?1:cl((n-MK.tv)/.22),q=az?1:lerp(1.7,1,s);g.save();g.translate(MKG/2-9,y+MKH-8);g.scale(q,q);g.globalAlpha=s;boya(elips(0,0,16,16),'#f6cf6a',{d:3,w:2.3});cizgi('M-7,0l5,6 9,-11',4.4,'#2f7d68');g.restore()}
+ if(son){Y('Son',424,y-11,21,'#fff6e4','left');Y('müşteriler',424,y+11,21,'#fff6e4','left')}
+ else{sigdir(G.gun+'. gün',424,y,28,98,'#fff6e4','left');if(h)havaSimge(543,y)}
+ const i=az?1:cl((n-MK.t0)/.3),e=1-(1-i)**3,vur=az?0:Math.max(0,1-(n-MK.tv)/.4),k=.8+.2*e;
+ g.save();g.globalAlpha=e;g.translate(x+w/2,y);g.scale(k,k);g.translate(-x-w/2,-y);
+ serit(x,w,ok?'#d3eedd':'#fffaf0');
+ const X=x+29,c=elips(X,y,20,20);g.fillStyle='#bfe0da';g.fill(c);
+ g.save();g.clip(c);if(e===1)kisi({tip:'muhtar',px:X,py:y+61,po:.37,sab:9,kal:9,gir:1,cik:0,ruh:ok?1:0,f:2});g.restore();olc=1;kontur(c,2);
+ g.save();g.translate(x+97,y-8);g.scale(1+vur*.2,1+vur*.2);Y(v+'/'+o.hedef,0,0,27,ok?'#2f7d68':INK);g.restore();
+ cubuk(x+57,y+9,78,12,v/o.hedef,ok?'#6fbd9f':'#f0a24e');
+ if(ok){const s=az?1:cl((n-MK.tv)/.22),q=lerp(1.7,1,s),A=g.globalAlpha;g.translate(x+w-5,US+4);g.scale(q,q);g.globalAlpha=A*s;boya(elips(0,0,13,13),'#f6cf6a',{g:0,w:2.2});cizgi('M-6,0l4.5,5 7.5,-9',4,'#2f7d68')}
  g.restore();olc=1;
 }
 

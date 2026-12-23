@@ -71,7 +71,7 @@ function sepetUcan(){
 }
 function sahneDukkan(){serBg('dukkan');cam();hediyeler(false);G.must.forEach(kisi);serBg('tezgah');bahsisKavanozu(...KAV(),G.ozet.bahsis);hediyeler(true);const A=askiY(),B=sepetY();
  g.save();askiYerine();for(let i=0;i<G.aski.length-ucan.filter(q=>q.aski&&G.sn-q.t0<.34).length;i++)if(!(d&&d.ne==='mal'&&d.kay==='aski'&&i===G.aski.length-1))poset(1112+(i%3)*56,206+(i/3|0)*84);g.restore();
- muhtarKart();G.must.forEach(balon);G.must.forEach(soruDugme);
+ G.must.forEach(balon);G.must.forEach(soruDugme);
  for(const p of G.par)if(p.tur==='bozuk'&&p.t>0)boya(elips(p.x,p.y,10,10),'#f9d36b',{g:0,w:2});
  sepetler();sepetUcan();sadakaIpucu();
  if(!G.raf.length)Y('Tezgâh boş. Fırına geçip siparişi hazırla.',610,B+24,26,'#8a5243','center',600);
@@ -137,8 +137,9 @@ function ust(){const dk=360+cl(G.t/AYAR.gunSuresi)*360|0,o=US+UH/2+1;
  boya(elips(280,o,14,14),'#f9d36b',{d:3,w:2.2});Y('₺',280,o,17,'#9a5a30');sigdir(G.para<1000?tl(G.para):Math.floor(G.para)+'',345,o,27,84,G.harcaSn?'#c9584a':INK,'center');
  const pi=G.goz.flat(),mx=Math.max(0,...pi.map(u=>u.b));
  if(G.gor==='firin')biletler();
- else{sigdir(gunYazi(),424,o,28,mx>=.9?236:440,'#fff6e4','left');
-  if(mx>=.9){const s=1+.04*Math.sin(G.sn*7);g.save();g.translate(776,o);g.scale(s,s);boya(kutu(-96,-20,192,40,13),mx>1.32?'#d9604e':'#ffe08a',{g:0,w:2.2});Y(mx>1.32?'Yanıyor!':'Pişti, çıkar',0,0,25,mx>1.32?'#fff':INK);g.restore()}}
+ else{const mv=muhtarVar();if(mv)muhtarKutu(o);else sigdir(gunYazi(),424,o,28,mx>=.9?236:440,'#fff6e4','left');
+  // Muhtarın kutucuğu varken uyarı biraz daralır ve sağa yanaşır.
+  if(mx>=.9){const s=1+.04*Math.sin(G.sn*7),w=mv?160:192;g.save();g.translate(mv?810:776,o);g.scale(s,s);boya(kutu(-w/2,-20,w,40,13),mx>1.32?'#d9604e':'#ffe08a',{g:0,w:2.2});Y(mx>1.32?'Yanıyor!':'Pişti, çıkar',0,0,mv?24:25,mx>1.32?'#fff':INK);g.restore()}}
  ustDugmeler(902,false);
  const[x,,w]=BT.gec,X=x+w/2;serit(x,w,'#e98568');Y(G.gor==='firin'?'Dükkân':'Fırın',X+15,o,29,'#fffaf0');
  g.save();g.translate(x+34,o);if(G.gor==='firin')g.rotate(Math.PI);cizgi('M-10,-4L0,6L10,-4',4.6,'#fffaf0');g.restore()}
