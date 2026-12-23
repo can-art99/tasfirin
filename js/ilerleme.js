@@ -6,9 +6,12 @@ const acikMi=t=>!!G.sahip[t];
 const gunuGeldi=t=>G.gun>=KALEM[t].acilis;
 const aciklar=()=>URUNLER.filter(acikMi);
 const alinabilir=()=>Object.keys(KALEM).filter(t=>KALEM[t].bedel&&!acikMi(t)&&gunuGeldi(t));
-const kilitYazi=t=>KALEM[t].ile||(gunuGeldi(t)?KALEM[t].bedel+' ₺':KALEM[t].acilis+'. gün');
-const tezgahImza=()=>Object.keys(KALEM).map(t=>acikMi(t)?1:gunuGeldi(t)?2:0).join('');
-function kalemAc(t){G.sahip[t]=1;for(const y of [].concat(KALEM[t].yaninda||[]))G.sahip[y]=1;G.yeniSor.push(t);delete bg.firin}
+// Tezgâhtaki yeri: 0 günü gelmedi ve yeri boş, 1 kutusu tezgâhta, 2 günü geldi ve alınmayı bekliyor.
+const yeri=t=>acikMi(t)?1:KALEM[t].bedel&&gunuGeldi(t)?2:0;
+const tezgahImza=()=>Object.keys(KALEM).map(yeri).join('');
+// Yeni açılanlar burada bekler, oyuncu fırına baktığında yerlerine konur (pastel.js, yeniKutular).
+let YENI=[];
+function kalemAc(t){for(const y of [t].concat(KALEM[t].yaninda||[])){if(!acikMi(y))YENI.push({tur:y});G.sahip[y]=1}G.yeniSor.push(t);delete bg.firin}
 function kalemAl(t){
   const a=KALEM[t];if(acikMi(t)||!gunuGeldi(t)||!a.bedel||G.para<a.bedel)return;
   G.para-=a.bedel;kalemAc(t);bildir('Tezgâhta hazır',a.baslik,t);Ses.cal('para');sakla();
@@ -118,7 +121,7 @@ function yaridanAc(a){
 }
 function sifirla(){
   Object.assign(G,{ekran:'giris',gun:1,para:60,gonul:50,sahip:{somun:1,jilet:1},yeniSor:[],hediye:[],hediyeBekle:0,veresiye:[],borc:0,hikaye:0,bakkal:0,tanis:[],yarin:'',dun:{},sohbet:[],sb:null,ozetKart:null,top:{},bas:{},gorev:null,an:null,raf:[],aski:[],must:[],goz:[[],[],[]],tez:null,par:[],yazi:[],dok:[],bildirim:[],panel:null,yigin:[]});
-  G.kurek={x:KX,t:0,u:[],kilit:false};
+  YENI=[];G.kurek={x:KX,t:0,u:[],kilit:false};
   try{localStorage.removeItem(KAYIT)}catch(e){}
   delete bg.firin;
 }

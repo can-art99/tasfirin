@@ -2,9 +2,10 @@
 // Çizimle dokunma alanları aynı ölçüleri kullanır.
 const KASALAR = ['somun','simit','pide','acma','pogaca'].map(tip=>({tip}));
 // Aletler sabit bir sıraya bağlı değil: hangisi alınırsa hamura o uygulanır.
+// Açıldıkları sırada dizilirler: sıra soldan sağa dolar, gelen kutu ötekilerin yerini değiştirmez.
 const ALETLER = [
-  {tur:'susam',ad:'Susam'},{tur:'corek',ad:'Çörekotu'},
-  {tur:'yumurta',ad:'Yumurta'},{tur:'jilet',ad:'Jilet'},
+  {tur:'jilet',ad:'Jilet'},{tur:'susam',ad:'Susam'},
+  {tur:'corek',ad:'Çörekotu'},{tur:'yumurta',ad:'Yumurta'},
   {tur:'peynir',ad:'Peynir'}
 ];
 const TH={x:492,y:369,o:3.06}, RAF={}, GERI=[], BITTI=[], COP=[], KOVA=[];

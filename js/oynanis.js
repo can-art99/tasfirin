@@ -6,7 +6,7 @@ window.claude?.hot?.snapshot?.(kayit);window.claude?.hot?.ready?.(yukle);
 function gunBasla(){Object.assign(G,{ekran:'oyun',gor:'dukkan',t:0,raf:[],must:[],goz:[[],[],[]],tez:null,yakit:66,isi:62,par:[],yazi:[],dok:[],alet:null,sonraki:.6,ozet:{sat:0,aski:0,kayip:0,yanik:0,kazanc:0,gider:0,bahsis:0,az:0,fazla:0,yanlis:0,soru:0},marti:null});
  G.kurek={x:KX,t:0,u:[],kilit:false};G.gel=0;
  if(G.an){try{yaridanAc(G.an)}catch(e){G.raf=[];G.must=[]}G.an=null}else{borclar();olayKur()}
- // Bir kilidin durumu değiştiyse tezgâh yeniden çizilir.
+ // Bir kutunun durumu değiştiyse tezgâh yeniden çizilir.
  if(KASALAR.imza!==tezgahImza())delete bg.firin}
 const pisme=b=>b<.7?['Çiğ',.1]:b<.9?['Az pişmiş',.7]:b<=1.32?['Nar gibi',1]:b<=1.65?['Fazla pişmiş',.6]:['Yanık',.05];
 const boyu=u=>u.tip==='somun'?lerp(76,54,u.p??1):AYAR.urun[u.tip].boy;
@@ -126,12 +126,12 @@ cv.addEventListener('pointerdown',e=>{
   return}
  const k=G.kurek,kp=kurekP(k);
  const u=G.tez,kasa=KASALAR.find(a=>kutuda(p,a));
- if(kasa&&!acikMi(kasa.tip)){yaz(gunuGeldi(kasa.tip)?'Defterden aç: '+KALEM[kasa.tip].bedel+' ₺':KALEM[kasa.tip].acilis+'. günde gelecek',kasa.x+kasa.w/2+80,kasa.y+kasa.h/2);Ses.cal('olmadi');return}
+ if(kasa&&!acikMi(kasa.tip)){if(yeri(kasa.tip)!==2)return;yaz('Defterden aç: '+KALEM[kasa.tip].bedel+' ₺',kasa.x+kasa.w/2+80,kasa.y+kasa.h/2);Ses.cal('olmadi');return}
  if(kasa){if(u&&(u.gecmis.length||u.p>(u.tip==='pide'?1:.02))){yaz('Önce tezgâhtakini küreğe koy',TH.x,TH.y);Ses.cal('olmadi');return}
   d.ne='hamur';d.tip=kasa.tip;Ses.cal('hamur');return}
  if(ic(p,...GERI)){d.ne='geri';return}
  const kap=ALETLER.find(b=>kutuda(p,b));
- if(kap&&!acikMi(kap.tur)){const a=KALEM[kap.tur];yaz(a.ile?a.ile+' gelecek':gunuGeldi(kap.tur)?'Defterden aç: '+a.bedel+' ₺':a.acilis+'. günde gelecek',kap.x+kap.w/2+40,kap.y+kap.h/2);Ses.cal('olmadi');return}
+ if(kap&&!acikMi(kap.tur)){if(yeri(kap.tur)!==2)return;yaz('Defterden aç: '+KALEM[kap.tur].bedel+' ₺',kap.x+kap.w/2+40,kap.y+kap.h/2);Ses.cal('olmadi');return}
  if(kap){d.ne='alet';d.alet=kap.tur;d.kaptan=true;d.artik=0;hazirla(u);Ses.cal('tikla');return}
  if(u&&u.p>=1&&ic(p,...BITTI)){d.ne='bitti';return}
  // Bitti dendiyse tahtanın neresinden tutulursa tutulsun hamur kalkar.
