@@ -7,6 +7,7 @@ Yenilikler
 • Yanan ürün tezgâhta "Yanık" etiketiyle duruyor. Dokununca çöpe gidiyor, yer açılıyor. Koyu ama yanmamış olanı istersen çöpe sürükleyebilirsin.
 • Poğaça kolaylaştı: peynir yetince Katla'ya bas ya da hamuru üstten aşağı çek. Katladıktan sonra Geri al yeniden açıyor.
 • Az peynirli ve bol peynirli poğaça siparişleri geldi. Bir kez gezdirmek az, iki kez gezdirmek bol. Sepette de peynirin azı bolu yazıyor.
+• Yalnız bu test sürümünde: girişteki "Kır pidesini dene" düğmesi her şeyin açık olduğu 14. günü başlatır. Kendi kaydına dokunmaz. Ana ekrana dönünce kendi oyunun geri gelir.
 
 Lütfen dene
 • İstediğin hamuru bantta kolay buluyor musun, bant hızlı mı yavaş mı?
