@@ -1,19 +1,22 @@
-/* ============ HAMUR BANDI: hamurlar soldaki bantta döner, oyuncu istediğini alıp tahtaya koyar ============
-   Yerler "göz" ile ölçülür: bir göz iki hamurun arasıdır, 0 bandın görünen üst kenarıdır.
+/* ============ HAMUR BANDI: hamurlar tezgâhın altındaki bantta soldan sağa döner, oyuncu istediğini alıp tahtaya koyar ============
+   Yerler "göz" ile ölçülür: bir göz iki hamurun arasıdır, 0 ekranın sol kenarıdır.
    Hız ayarlar.js içindeki AYAR.bant.gecis değeridir. */
 Object.assign(BANT,{oge:[],faz:0,sira:0,ust:0,son:{},yeni:[],sn:0,degis:0});
-const BU=31,BA=21; // üstteki ve alttaki ahşap ağzın boyu
-const gozBoy=()=>104+DY*.1,gozSayi=()=>(BANT.h-BU-BA)/gozBoy(),gozY=y=>BANT.y+BU+y*gozBoy();
-const bantta=p=>ic(p,BANT.x,BANT.y,BANT.w,BANT.h);
+const AGZ=30,RAY=9; // sağdaki ahşap ağzın eni, bandın üstündeki ve altındaki rayın boyu
+const gozBoy=()=>126+DY*.08,gozSayi=()=>(BANT.w-AGZ)/gozBoy(),gozX=y=>BANT.x+y*gozBoy();
+const bantta=p=>ic(p,BANT.x-20,BANT.y-4,BANT.w+20,BANT.h+30);
+// Kır pidesi gibi başka hamurdan yapılan ürün bantta ayrıca geçmez, siparişi o hamuru getirir.
+const HAMURLAR=Object.keys(AYAR.urun).filter(t=>!AYAR.urun[t].gerek),hamuru=t=>AYAR.urun[t].gerek||t;
 // İki hamurun arasına basılırsa yakın olan alınır.
-const bantTut=p=>bantta(p)?BANT.oge.find(o=>Math.abs(gozY(o.y)-p.y)<=gozBoy()/2):null;
+const bantTut=p=>bantta(p)?BANT.oge.find(o=>Math.abs(gozX(o.y)-p.x)<=gozBoy()/2):null;
 
-/* Bekleyen müşterilerin istediği ama daha başlanmamış ürünler, en az vakti kalan önde. */
+/* Bekleyen müşterilerin istediği ama daha başlanmamış ürünlerin hamurları, en az vakti kalan önde. */
 function eksikler(){
   const el=[G.tez,...G.kurek.u,...G.goz.flat(),...G.raf].filter(u=>u&&!yanik(u)),l=[];
   for(const m of G.must.filter(m=>!m.cik&&!(m.fakir&&G.aski.length)).sort((a,b)=>a.kal-b.kal))for(const t of m.s){
-    const i=el.findIndex(u=>u.tip===t&&(u===G.tez||miktarPuani(m.istek,u)>=.52));
-    if(i<0)l.push(t);else el.splice(i,1);
+    // Tahtadaki işlenmemiş pide hamuru kır pidesi de olabilir. Dilimleme sonradan yapılır, burada aranmaz.
+    const i=el.findIndex(u=>u===G.tez?u.tip===t||u.tip===hamuru(t)&&!u.gecmis.length:u.tip===t&&(m.istek?.tur==='dilim'||miktarPuani(m.istek,u)>=.52));
+    if(i<0)l.push(hamuru(t));else el.splice(i,1);
   }
   return l;
 }
@@ -26,7 +29,7 @@ function bantSec(){
   BANT.ust=0;
   // Günü gelen ama alınmamış ürün fiyat etiketiyle arada bir geçer, bantta aynı anda bir tane olur.
   const bekler=BANT.oge.some(o=>!acikMi(o.tip)),puan=t=>(BANT.sira+1-(BANT.son[t]??-3))*(l.includes(t)?1.7:1)*(acikMi(t)?1:.5)+rnd(.9);
-  return sec(URUNLER.filter(t=>yeri(t)===1||yeri(t)===2&&!bekler).map(t=>[puan(t),t]).sort((a,b)=>b[0]-a[0])[0][1]);
+  return sec(HAMURLAR.filter(t=>yeri(t)===1||yeri(t)===2&&!bekler).map(t=>[puan(t),t]).sort((a,b)=>b[0]-a[0])[0][1]);
 }
 // Yeni açılan ürün hemen bantta görünür.
 function bantaYeni(t){const o=G.ekran==='oyun'&&BANT.oge.find(o=>o.tip===t);if(o)o.yeni=1;else BANT.yeni.push(t)}
@@ -40,7 +43,7 @@ function bantAdim(dt){
   if(d?.ne==='hamur'&&bantta(d))return;
   BANT.sn+=dt;if(az)return azDoldur(dt);
   const v=dt/AYAR.bant.gecis;BANT.faz+=v;for(const o of BANT.oge)o.y+=v;
-  // Alınmayan hamur aşağıdan girer, sonra yeniden döner. Parası yalnız tahtaya konunca düşer.
+  // Alınmayan hamur sağdaki ağza girer, sonra yeniden döner. Parası yalnız tahtaya konunca düşer.
   const n=gozSayi()+.5;BANT.oge=BANT.oge.filter(o=>o.y<n);
   if(BANT.faz>=1){BANT.faz-=1;BANT.oge.unshift({...bantSec(),y:BANT.faz-.5})}
 }
@@ -70,19 +73,18 @@ function hamurOrnek(tip,X,Y0,w,h){
   else if(tip==='pogaca')urun({tip:'pogaca',p:1,b:0,sus:[]},X,Y0,o*1.12,1);
   else urun(HAMPIDE,X,Y0,o,1);
 }
-// Bandın duran parçaları tezgâhla birlikte bir kez boyanır.
+// Bandın duran parçaları tezgâhla birlikte bir kez boyanır. Sol ucu ekranın dışına taşar.
 function bantGovde(){
-  const {x,y,w,h}=BANT;
-  R(x+4,y+6,w,h,16,'#59372c33');boya(kutu(x,y,w,h,16),'#cf9a73',{d:6});
-  const p=kutu(x+10,y+12,w-20,h-24,4);boya(p,'#fff6e4',{d:6,w:1.9});
-  g.save();g.clip(p);for(let i=0;i<w*h*.0022;i++)E(x+10+sr()*(w-20),y+12+sr()*(h-24),.5+sr(),.5+sr()*.6,'#e6cfa9');g.restore();
+  const {x,y,w,h}=BANT,a=x-30,e=w+30;
+  R(a,y+7,e+3,h,12,'#59372c33');boya(kutu(a,y,e,h,12),'#cf9a73',{d:6});
+  const p=kutu(a,y+RAY,e-14,h-2*RAY,3);boya(p,'#fff6e4',{d:6,w:1.9});
+  g.save();g.clip(p);for(let i=0;i<w*h*.0022;i++)E(x+sr()*w,y+RAY+sr()*(h-2*RAY),.5+sr(),.5+sr()*.6,'#e6cfa9');g.restore();
 }
-// Bandın iki ucu: hamurlar üstteki ağızdan çıkar, alttakine girer.
+// Bandın sağ ucu: alınmayan hamurlar bu ağızdan içeri girer.
 function bantAgiz(){
-  const {x,y,w,h}=BANT,X=x+w/2,sacak=(Y0,n)=>{for(let i=0;i<n;i++){const a=(w-22)/n;boya(P2(`M${x+11+i*a},${Y0}l0,7q${a/2},9 ${a},0l0,-7Z`),i%2?'#fff6e4':'#a3cfca',{g:0,w:1.6})}};
-  sacak(y+BU-3,7);
-  boya(kutu(x-3,y-1,w+6,BU,12),'#c98d5c',{d:5});kagit(X-44,y+3,88,23,7);Y('Hamur',X,y+15,19,INK);
-  boya(kutu(x-3,y+h-BA,w+6,BA+1,10),'#c98d5c',{d:5});cizgi(`M${x+14},${y+h-BA/2}L${x+w-14},${y+h-BA/2}`,1.2,'#8e5a3c');
+  const {x,y,w,h}=BANT,X=x+w-AGZ,n=5,a=(h-2*RAY)/n;
+  for(let i=0;i<n;i++)boya(P2(`M${X+4},${y+RAY+i*a}l-8,0q-9,${a/2} 0,${a}l8,0Z`),i%2?'#fff6e4':'#a3cfca',{g:0,w:1.6});
+  boya(kutu(X,y-4,AGZ+2,h+8,11),'#c98d5c',{d:5});cizgi(`M${X+AGZ/2+1},${y+12}l0,${h-24}`,1.2,'#8e5a3c');
 }
 // Her hamur etiketiyle bir kez kendi tuvaline çizilir, bant dönerken yalnız yeri değişir.
 let bantResim={},bantOlcu='';
@@ -92,21 +94,21 @@ function bantTuval(ad,w,h,ciz1){
   const c=document.createElement('canvas'),o=g,e=olc;c.width=Math.ceil(w*k);c.height=Math.ceil(h*k);g=c.getContext('2d');g.scale(k,k);olc=1;ciz1();g=o;olc=e;return bantResim[ad]=c;
 }
 function ogeCiz(o){
-  const w=BANT.w-20,h=gozBoy(),acik=acikMi(o.tip),b=h-34;
+  const w=gozBoy(),h=BANT.h-2*RAY,acik=acikMi(o.tip),b=h-29;
   g.drawImage(bantTuval(o.tip+acik+!!o.yeni,w,h,()=>{
-    if(!acik)g.globalAlpha=.5;hamurOrnek(o.tip,w/2,4+b/2,Math.min(w-16,b*1.62),b-6);g.globalAlpha=1;
-    const e=Math.min(w-10,104);boya(kutu(w/2-e/2,h-32,e,28,8),acik&&!o.yeni?'#fffaf0':'#f6cf6a',{g:0,w:1.9});
-    sigdir(acik?AYAR.urun[o.tip].baslik:KALEM[o.tip].bedel+' ₺',w/2,h-18,21,e-12,INK,'center');
-  }),BANT.x+10,gozY(o.y)-h/2,w,h);
+    if(!acik)g.globalAlpha=.5;hamurOrnek(o.tip,w/2,3+b/2,w-22,b-3);g.globalAlpha=1;
+    boya(kutu(w/2-48,h-28,96,25,8),acik&&!o.yeni?'#fffaf0':'#f6cf6a',{g:0,w:1.9});
+    sigdir(acik?AYAR.urun[o.tip].baslik:KALEM[o.tip].bedel+' ₺',w/2,h-15.5,20,84,INK,'center');
+  }),gozX(o.y)-w/2,BANT.y+RAY,w,h);
 }
 function bantCiz(){
-  const {x,y,w,h}=BANT,a=y+12,b=y+h-12;
-  g.save();g.beginPath();g.rect(x+11,a,w-22,b-a);g.clip();
+  const {x,y,w,h}=BANT,a=y+RAY,b=y+h-RAY;
+  g.save();g.beginPath();g.rect(x-20,a+1,w,b-a-2);g.clip();
   // Kenardaki kesik çizgiler ve dikişler hamurla birlikte kayar.
-  g.lineCap='butt';g.strokeStyle='#a3cfca';g.lineWidth=4;const G1=gozBoy()/6;g.setLineDash([G1*.62,G1*.38]);g.lineDashOffset=-gozY(BANT.faz)+a;
-  for(const q of [x+17,x+w-17]){g.beginPath();g.moveTo(q,a);g.lineTo(q,b);g.stroke()}g.setLineDash([]);
-  if(!az)for(let i=-1;i<gozSayi()+1;i++){const Y0=gozY(BANT.faz+i);cizgi(`M${x+24},${Y0}L${x+w-24},${Y0}`,1.3,'#d9bd93')}
+  g.lineCap='butt';g.strokeStyle='#a3cfca';g.lineWidth=3.5;const G1=gozBoy()/7;g.setLineDash([G1*.62,G1*.38]);g.lineDashOffset=-BANT.faz*gozBoy();
+  for(const q of [a+5,b-5]){g.beginPath();g.moveTo(x,q);g.lineTo(x+w,q);g.stroke()}g.setLineDash([]);
+  if(!az)for(let i=-1;i<gozSayi()+1;i++){const X=gozX(BANT.faz+i);cizgi(`M${X},${a+11}L${X},${b-11}`,1.3,'#d9bd93')}
   for(const o of BANT.oge)if(o!==d?.oge)ogeCiz(o);
   g.restore();
-  g.drawImage(bantTuval('agiz',w+12,h+12,()=>{g.translate(6-x,6-y);bantAgiz()}),x-6,y-6,w+12,h+12);
+  const X=x+w-AGZ-20;g.drawImage(bantTuval('agiz',AGZ+30,h+20,()=>{g.translate(-X,10-y);bantAgiz()}),X,y-10,AGZ+30,h+20);
 }
