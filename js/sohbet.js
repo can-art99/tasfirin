@@ -18,7 +18,42 @@ const SOHBET={
   sira:[[0,'Kedi sabah fırının önünde oturuyordu.'],[1,'Ekmek mi bekliyor?'],[0,'Yok. Sıra tutuyor, parayla satacak.']],
   aslan:[[0,'Takvimde bugün ne yazıyor?'],[2,'"Ekmek aslanın ağzında" yazıyor.'],[1,'Aslan hangi fırından almış?']],
   uclar:[[0,'Ekmeğin ucunu kim yedi?'],[1,'Hangi ucunu?'],[0,'Demek iki ucu da gitti.']],
-  biraktim:[[1,'Ben ekmeği bıraktım.'],[0,'Nereye bıraktın?'],[1,'Masanın üstüne. Akşam yine buldum.']]
+  biraktim:[[1,'Ben ekmeği bıraktım.'],[0,'Nereye bıraktın?'],[1,'Masanın üstüne. Akşam yine buldum.']],
+  kose:[[0,'Ekmeğin köşesi neden iki tane?'],[1,'Evde kavga çıkmasın diye.'],[0,'Biz üç kişiyiz. Şimdi anladım.']],
+  bayat:[[0,'Bayat ekmek mi yaşlı, dünkü ekmek mi?'],[1,'Dünkü ekmek daha genç. Bayat, onun emeklisi.'],[0,'Desene bizim yaşıt.']],
+  terazi:[[0,'Terazi bu sabah yarım kilo fazla gösterdi.'],[1,'Bozulmuştur.'],[0,'Yok. Üstünde kahvaltımı unutmuşum.']],
+  karpuz:[[0,'Sabah karpuza vurdum, ses gelmedi.'],[1,'Ham mıymış?'],[0,'Bilmem. Müsait değildi herhalde.']],
+  musait:[[0,'Dün bir yolcu "müsait bir yerde" dedi.'],[1,'İndirdin mi?'],[0,'Hâlâ arıyorum. Hiçbir yer müsait değil.']],
+  unlem:[[0,'Fırının tabelasında bir eksik var.'],[1,'"Taş Fırın" yazıyor, nesi eksik?'],[0,'Sonunda ünlem yok. O koku ünlem ister.']],
+  sifir:[[0,'Otuz yıl matematik anlattım, bir simidi bölemedim.'],[1,'Niye?'],[0,'Ortası sıfır. Sıfıra bölünmez.']],
+  gozluk:[[0,'Gözlüğümü bulamıyorum.'],[1,'Gözünde.'],[0,'Demek ondan bulamadığımı bu kadar net görüyorum.']],
+  bardak:[[2,'Gece bardaklar birbirine girmiş.'],[0,'Kırılan var mı?'],[2,'Bir tabak. Araya girmiş.']],
+  seker:[[0,'Ben artık çayı şekersiz içiyorum.'],[1,'Zor olmuyor mu?'],[0,'Yok. Şekeri ayrı yiyorum.']],
+  numara:[[0,'Rüyamda bir numara gördüm: otuz yedi.'],[1,'Bilet aldın mı?'],[0,'Aldım. Fırın sırasıymış.']],
+  selam:[[0,'Kedi bu sabah bana selam verdi.'],[1,'Sen ne yaptın?'],[0,'Almadım. Dünden kırgınım.']],
+  parcali:[[0,'Radyo yarın parçalı bulutlu dedi.'],[1,'Kaç parça?'],[0,'Söylemedi. Çaycı bilir, sekize böler.'],[2,'Bulut kesmiyoruz.']],
+  unuttum:[[0,'Fırına gittim, ne alacağımı unuttum.'],[1,'Ne aldın?'],[0,'Ekmek. Belki yerken hatırlarım.']],
+  kirinti:[[1,'Masada kırıntı var.'],[0,'Dokunma, kuşa ayırdım.'],[1,'Hangi kuşa?'],[0,'Daha haberi yok.']],
+  terlik:[[1,'Terliklerin teki siyah, teki kahverengi.'],[0,'Evde bir çift daha var, o da böyle.'],[2,'Demek bu sene moda.']]
+ },
+ // İki oturuş süren sohbetler: ikincisi hep bir sonraki oturuşta, aynı masada konuşulur.
+ devam:{
+  borc:[[[0,'Sana geçen hafta bir çay ısmarladım.'],[1,'Hiç hatırlamıyorum.'],[0,'Yazdım. Bir dahakine defteri getiririm.']],
+        [[0,'Defteri getirdim. Bak, burada yazıyor.'],[1,'Burada "iki çay" yazıyor. Benden sana.'],[0,'Ben bu defteri bakkaldan almıştım, bozuk çıktı.']]],
+  rovans:[[[0,'Bu eli alırsam tavlayı bırakıyorum.'],[1,'Ya alamazsan?'],[0,'O zaman mecbur devam.']],
+          [[1,'Geçen eli aldın, hani bırakacaktın?'],[0,'Bıraktım. Bu, bırakmanın rövanşı.'],[2,'Dokuzuncu rövanş.']]],
+  binen:[[[0,'Bir martı her sabah dolmuşa biniyor.'],[1,'Parasını veriyor mu?'],[0,'Arka sıradan uzatıyor.']],
+         [[0,'Martı bugün dolmuşa binmedi.'],[1,'Hasta mıymış?'],[0,'Ehliyet almış diyorlar.']]]
+ },
+ // Fırında yeni çıkan ürün, ilk günlerinde burada konuşulur.
+ urun:{
+  simit:[[0,'Fırın simide başlamış.'],[1,'Martılara haber veren oldu mu?'],[0,'Gerek kalmadı. Cam kenarını tutmuşlar.']],
+  pide:[[0,'Fırından pide çıkmış.'],[1,'Ramazan mı geldi?'],[0,'Yok. Pide erken davranmış.']],
+  acma:[[0,'Fırın açma yapmaya başlamış.'],[1,'Kapama da yapıyor mu?'],[0,'Onu akşam kepenkle yapıyor.']],
+  pogaca:[[0,'Fırında poğaça varmış, peyniri içinde.'],[1,'Niye içinde?'],[0,'Dışarısı soğuk.']],
+  kir:[[0,'Fırın kır pidesi çıkarmış.'],[1,'Burada kır ne gezer?'],[0,'Pencerede saksı var ya, ondan.']],
+  catal:[[0,'Bu sabah fırından çatal aldım.'],[1,'Kaşık da var mıymış?'],[0,'Sordum. Usta bana uzun uzun baktı.']],
+  tahinli:[[0,'Tahinli çöreğe ucundan başladım.'],[1,'Nereye kadar vardın?'],[0,'Ortasına. Dönüş yolunu bulamadım.']]
  },
  olay:{
   yagmur:[[[0,'Dizim sızlıyor, bugün yağar.'],[1,'Geçen de sızladı, güneş açtı.'],[0,'O öbür dizimdi.']],
@@ -40,7 +75,10 @@ const SOHBET={
  },
  son:['Bak, fırının ışığı yandı.','Fırın açıldı, hadi kalk.','Kokusu geldi bile.','Çayı bırak, ekmek çıkıyor.','Işık yandı. Usta iş başında.']
 };
-const MASA=[['amca','balikci'],['bakkal','amca'],['amca','muhtar'],['bakkal','balikci']];
+const MASA=[['amca','balikci'],['bakkal','amca'],['amca','muhtar'],['bakkal','balikci'],['kasap','manav'],['emekli','amca'],['dolmuscu','bakkal'],['emekli','balikci'],['manav','emekli'],['kasap','amca']];
+// Kimin ağzından olduğu belli sohbetlerin masası sabittir.
+const MASASI={olta:['amca','balikci'],yagmur1:['amca','balikci'],terazi:['kasap','manav'],karpuz:['manav','emekli'],musait:['dolmuscu','bakkal'],unlem:['emekli','amca'],sifir:['emekli','bakkal'],borc:['amca','balikci'],rovans:['bakkal','amca'],binen:['dolmuscu','emekli']};
+const URUN_YENI=15; // bu kadar satılana kadar yeni ürün sayılır
 const sohbetGunu=()=>G.gun>=2&&G.gun%2===0||/sohbet/.test(window.location?.search||'');
 
 function sohbetSec(){
@@ -48,17 +86,19 @@ function sohbetSec(){
  for(const k of[o.hava,o.konuk,o.martiT?'marti':''])(SOHBET.olay[k]||[]).forEach((s,i)=>l.push(['o:'+k+i,s]));
  const yeni=a=>{const b=a.filter(x=>!gor.includes(x[0]));return b.length?pick(b):a.length?pick(a):null};
  if(l.length&&Math.random()<.75)return yeni(l);
+ const v=gor.at(-1)?.match(/^v:(.+)0$/)?.[1];if(v&&SOHBET.devam[v])return ['v:'+v+'1',SOHBET.devam[v][1]];
+ const taze=URUNLER.find(t=>SOHBET.urun[t]&&acikMi(t)&&(G.top[t]||0)<URUN_YENI&&!gor.includes('u:'+t));
+ if(taze&&Math.random()<.75)return ['u:'+taze,SOHBET.urun[taze]];
  const k=q.yanik?'yanik':q.kayip?'kayip':q.aski?'aski':q.sat>4?'kusursuz':'';
  if(k&&!gor.includes('d:'+k)&&Math.random()<.5)return ['d:'+k,SOHBET.dun[k]];
- let a=Object.entries(SOHBET.genel).map(([k,s])=>['g:'+k,s]);
+ let a=Object.entries(SOHBET.genel).map(([k,s])=>['g:'+k,s]).concat(Object.entries(SOHBET.devam).map(([k,s])=>['v:'+k+'0',s[0]]));
  // Hepsi konuşulunca baştan başlar.
- if(a.every(x=>gor.includes(x[0])))G.sohbet=gor.filter(x=>x[0]!=='g');
+ if(a.every(x=>gor.includes(x[0])))G.sohbet=gor.filter(x=>x[0]!=='g'&&x[0]!=='v');
  return yeni(a.filter(x=>!G.sohbet.includes(x[0])));
 }
 function sohbetBasla(){
  const [id,s]=sohbetSec(),b=/^o:muhtar/.test(id)?MASA.filter(m=>!m.includes('muhtar')):MASA;
- // Balıktan söz eden konuşmada sağda balıkçı oturur.
- const masa=/olta|o:yagmur1/.test(id)?MASA[0]:pick(b);
+ const masa=MASASI[id.slice(2)]||MASASI[id.slice(2,-1)]||pick(b);
  if(!G.sohbet.includes(id))G.sohbet.push(id);
  G.sb={i:0,t0:G.sn,masa,l:[...s,[Math.random()<.5?0:1,pick(SOHBET.son)]]};
  G.ekran='sohbet';dugmeYerlestir();

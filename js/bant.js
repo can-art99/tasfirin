@@ -71,6 +71,8 @@ function hamurOrnek(tip,X,Y0,w,h){
     for(let q=0;q<n;q++)cizgi('M'+(X-l/2+13+a*(q+.5)-5)+','+(Y0+k*.26)+'q6,-3 9,'+(-k*.54),1.5,'#bc9071');
   }else if(tip==='acma')urun({tip:'acma',p:.5,b:0,sus:[]},X,Y0,Math.min(w/112,h/34),1);
   else if(tip==='pogaca')urun({tip:'pogaca',p:1,b:0,sus:[]},X,Y0,o*1.12,1);
+  else if(tip==='catal')urun({tip:'catal',p:1,b:0,sus:[]},X,Y0,Math.min(w/112,h/50),1);
+  else if(tip==='tahinli')urun({tip:'tahinli',p:1,b:0,sus:[],pey:[]},X,Y0,Math.min(h/86,w/100),1);
   else urun(HAMPIDE,X,Y0,o,1);
 }
 // Bandın duran parçaları tezgâhla birlikte bir kez boyanır. Sol ucu ekranın dışına taşar.
@@ -98,7 +100,7 @@ function ogeCiz(o){
   g.drawImage(bantTuval(o.tip+acik+!!o.yeni,w,h,()=>{
     if(!acik)g.globalAlpha=.5;hamurOrnek(o.tip,w/2,3+b/2,w-22,b-3);g.globalAlpha=1;
     boya(kutu(w/2-48,h-28,96,25,8),acik&&!o.yeni?'#fffaf0':'#f6cf6a',{g:0,w:1.9});
-    sigdir(acik?AYAR.urun[o.tip].baslik:KALEM[o.tip].bedel+' ₺',w/2,h-15.5,20,84,INK,'center');
+    sigdir(acik?AYAR.urun[o.tip].kisa||AYAR.urun[o.tip].baslik:KALEM[o.tip].bedel+' ₺',w/2,h-15.5,20,84,INK,'center');
   }),gozX(o.y)-w/2,BANT.y+RAY,w,h);
 }
 function bantCiz(){

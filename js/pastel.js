@@ -192,7 +192,7 @@ function kapCiz(b){
   R(x+4,y+6,w,h,14,'#6f353226');
   boya(kutu(x,y,w,h,14),'#c5d2cf',{d:5});
   const ic=kutu(x+8,y+8,w-16,h-16,9);
-  boya(ic,{susam:'#ebc887',corek:'#665763',yumurta:'#f6b93f',jilet:'#f4e6d2',peynir:'#d5e6e6',kiyma:'#e9c3ab'}[tur],{d:6,w:1.9});
+  boya(ic,{susam:'#ebc887',corek:'#665763',yumurta:'#f6b93f',jilet:'#f4e6d2',peynir:'#d5e6e6',kiyma:'#e9c3ab',tahin:TAHIN}[tur],{d:6,w:1.9});
   g.save();g.clip(ic);
   if(tur==='peynir'){
     sd=41;R(x+8,y+8,w-16,10,0,'#b9d0d0');
@@ -200,7 +200,8 @@ function kapCiz(b){
   }else if(tur==='kiyma'){
     sd=53;R(x+8,y+8,w-16,10,0,'#c98f78');
     for(let j=0;j<7;j++)for(let i=0;i<8;i++)kiymaParca(x+10+i*(w-20)/7+(j%2?5:-2)+sr()*4,y+16+j*(h-46)/6+sr()*4,sr()*T,(i*3+j)%6,1.7+sr()*.4);
-  }else if(tur==='yumurta'){
+  }else if(tur==='tahin')tahinKutu(x,y,w,h);
+  else if(tur==='yumurta'){
     leke(x+w*.3,y+h*.3,w*.3,h*.16,'#ffe9a6',.5);leke(x+w*.75,y+h*.55,w*.3,h*.2,'#dd8a24',.35);
     for(const [a,b2,r] of [[.2,.28,.8],[.42,.52,1.1],[.72,.3,.9]])cizgi(`M${x+w*a},${y+h*b2}q${13*r},${-9*r} ${25*r},0t${21*r},${3*r}`,2.6,'#ffe08f');
     for(const [a,b2,r] of [[.17,.55,3.4],[.23,.5,2],[.86,.24,2.8],[.62,.62,2.2]])E(x+w*a,y+h*b2,r,r,'#fff0b8');
@@ -256,8 +257,9 @@ function kepce(x,y,tur){
   const siyah=tur==='corek';
   g.save();g.translate(x+6,y-44);g.rotate(-.35);
   boya(kutu(16,-6,62,12,6),'#dda878',{d:3,w:2.1});boya(elips(0,0,25,17),'#eec58c',{d:4,w:2.2});
-  const p=elips(0,-2,18,11);g.fillStyle=siyah?'#4b414e':tur==='peynir'?'#efe6cf':tur==='kiyma'?'#a9583f':'#f1d59b';g.fill(p);kontur(p,1.6);
+  const p=elips(0,-2,18,11);g.fillStyle=siyah?'#4b414e':tur==='peynir'?'#efe6cf':tur==='kiyma'?'#a9583f':tur==='tahin'?TAHIN:'#f1d59b';g.fill(p);kontur(p,1.6);
   if(tur==='peynir'||tur==='kiyma'){const parca=tur==='kiyma'?kiymaParca:peynirParca;for(const [a,b,v] of [[-9,-4,0],[8,-5,1],[0,-9,2],[-3,1,3],[9,2,0],[-11,2,1],[2,-3,2]])parca(a,b,v+a,v,1.7);g.restore();return}
+  if(tur==='tahin'){cizgi('M-10,-4q6,-5 14,-2M-4,2q7,2 12,-1',2.2,'#e9c48d');boya(P2('M-15,8C-17,15 -16,24 -12,27C-8,24 -9,15 -7,10Z'),TAHIN,{g:0,w:1.8});g.restore();return}
   for(let i=0;i<46;i++){const a=i*2.4,r=Math.sqrt(i/46);E(Math.cos(a)*r*15.5,-2+Math.sin(a)*r*8.6,2,1.1,siyah?(i%2?'#2f2833':'#6b5e70'):(i%2?'#fff1cd':'#e2b56f'),a)}g.restore();
 }
 function eldeki(){
@@ -316,6 +318,8 @@ function yonerge(u){
   if(!u)return 'Banttan hamur al';
   if(u.oto)return '';
   if(u.tip==='kir'&&u.p<1)return !peynirOlur(u)?'Kenarları ortada buluştur':u.pey.length>=6?'Yetince kenarından ortaya çek ya da Katla\'ya bas':'Kıymayı hamurun üstünde gezdir';
+  if(u.tip==='tahinli'&&u.p<1)return !peynirOlur(u)?'Parmağını daire çizerek gezdir, sar':u.pey.length>=6?G.alet?'Yetince Sar\'a bas':'Yetince parmağınla daire çiz ya da Sar\'a bas':(d?.alet||G.alet)==='tahin'?'Hamurun üstünde gezdir':'Tahini kutudan hamura sür';
+  if(u.tip==='catal'&&u.p<1)return u.p<CATAL_FITIL?'Sağa sola yuvarla, uzasın':'Sağ ucunu tut, öbür ucun yanına getir';
   if(u.p<1)return u.tip==='somun'?'Parmağınla sağa sola yuvarla':u.tip==='pogaca'?(!peynirOlur(u)?'Aşağı çek, peynirin üstüne katla':u.pey.length>=6?'Yetince üstten aşağı çek ya da Katla\'ya bas':(d?.alet||G.alet)==='peynir'?'Hamurun üstünde gezdir':'Peyniri kutudan hamura sürükle'):u.tip==='acma'?(u.p<BURMA?'Ucundan tut, yukarı aşağı burarak çevir':'Uçları çekip birleştir'):'Parmağını daire çizerek gezdir';
   if(u.bitti)return 'Hamuru tut, küreğe sürükle';
   const al=d?.ne==='alet'?d.alet:G.alet;
@@ -326,7 +330,8 @@ function yonerge(u){
   if(u.tip==='kir'&&!u.ciz.length)return 'Jileti üstünden kaydır, çizik at';
   if(u.tip==='somun'&&!u.ciz.length)return 'Jileti hamura sürükle, çizik at';
   if(u.tip==='simit'&&!u.sus.length&&acikMi('susam'))return 'Susamı hamura sürükle';
-  if((u.tip==='acma'||katlanir(u))&&!u.yum.length&&acikMi('yumurta'))return 'Fırçayla yumurta sür';
+  if((u.tip==='acma'||u.tip==='catal'||katlanir(u))&&!u.yum.length&&acikMi('yumurta'))return 'Fırçayla yumurta sür';
+  if(u.tip==='catal'&&!u.sus.length&&acikMi('corek'))return 'Çörekotunu hamura sürükle';
   return 'İşin bitince Bitti\'ye bas';
 }
 function islemPaneli(u){
@@ -349,7 +354,7 @@ function islemPaneli(u){
   if(katlaVar(u)&&d?.ne!=='mal'&&d?.ne!=='sekil'){
     const [x,y,w,h]=BITTI,X=x+w/2,Y0=y+h/2-2;
     boya(kutu(x,y+5,w,h-5,17),'#b9574a',{g:0});boya(kutu(x,y,w,h-5,17),'#e98568',{d:5,w:2.4});
-    cizgi(`M${X-49},${Y0+6}C${X-47},${Y0-12} ${X-29},${Y0-12} ${X-28},${Y0+4}M${X-35},${Y0-1}l7,7 7,-7`,4,'#fffaf0');Y('Katla',X+21,Y0+1,26,'#fffaf0');
+    cizgi(`M${X-49},${Y0+6}C${X-47},${Y0-12} ${X-29},${Y0-12} ${X-28},${Y0+4}M${X-35},${Y0-1}l7,7 7,-7`,4,'#fffaf0');Y(u.tip==='tahinli'?'Sar':'Katla',X+21,Y0+1,26,'#fffaf0');
   }
   // Bitti denince hamurdan küreğe doğru oklar akar.
   if(u?.bitti&&!d){const t=G.sn*2.6;for(let i=0;i<3;i++){g.save();g.globalAlpha=.3+.7*Math.max(0,Math.sin(t-i*.8));cizgi(`M${SAG-64+i*19},${TH.y-15}l12,15 -12,15`,7.5,INK);cizgi(`M${SAG-64+i*19},${TH.y-15}l12,15 -12,15`,4.4,'#f3a06f');g.restore()}}
@@ -366,6 +371,7 @@ function bilet(m,i){
   serit(x,w,m.fakir?'#ffe4d6':'#fffaf4');
   if(oran<.25)kontur(kutu(x,US,w,UH,14),4,'#d9604e');
   if(m.soru)Y('Soru soruyor',x+w/2,30,25,'#c9584a');
+  else if(m.gizli){soruKutu(x+36,31);Y(METIN_SOZ.huy.bilet[m.tip],x+68,31,20,INK,'left')}
   else if(m.istek||m.fakir){
     urun(ornekUrun(m,m.s[0]),x+35,30,.42*URUN_OLCU[m.s[0]],1,false);
     const satir=m.fakir?['Askıdan']:m.istek.ad.split(' ');

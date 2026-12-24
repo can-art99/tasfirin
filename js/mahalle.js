@@ -1,5 +1,5 @@
 /* ============ MAHALLE: bahşiş, hediyeler, Evet/Hayır konuşmaları, veresiye ============ */
-const KISI_AD={teyze:'Teyze',amca:'Amca',ogrenci:'Öğrenci',kurye:'Kurye',esnaf:'Esnaf',hemsire:'Hemşire',balikci:'Balıkçı',ogretmen:'Öğretmen',muzisyen:'Müzisyen',nine:'Nine',bakkal:'Bakkal',kasap:'Kasap',manav:'Manav'};
+const KISI_AD={teyze:'Teyze',amca:'Amca',ogrenci:'Öğrenci',kurye:'Kurye',esnaf:'Esnaf',hemsire:'Hemşire',balikci:'Balıkçı',ogretmen:'Öğretmen',muzisyen:'Müzisyen',nine:'Nine',bakkal:'Bakkal',kasap:'Kasap',manav:'Manav',turist:'Turist',mudavim:'Postacı',dolmuscu:'Dolmuşçu',kararsiz:'Kararsız',aile:'Aile',emekli:'Emekli Öğretmen'};
 
 /* ---- sadaka kutusu: bahşişler burada birikir. Dokununca biriken paradan askıya bir ekmek asılır,
    dokunulmayan para gün sonunda dükkâna kalır. Gönlü elle asılan ekmekten az artırır. ---- */
@@ -24,7 +24,8 @@ function sadakaIpucu(){
 const KAV=()=>[985,452+SY];
 function bahsisBirak(m){
   const hiz=m.kal/m.sab;
-  if(m.esnaf&&!m.veresiye&&m.kalite>=.6){const n=Math.max(3,Math.round(m.ucret*.2));G.ozet.bahsis+=n;yaz('+'+n+' ₺ bahşiş',XM(m)+40,300+SY,'#c9f0dc');for(let i=0;i<3;i++)G.par.push({tur:'bozuk',x0:XM(m),y0:330+SY,x:XM(m),y:330+SY,t:-i*.16,o:1});return}
+  const pay=m.esnaf?.2:m.huy?huyBahsis(m):0;
+  if(pay&&!m.veresiye&&m.kalite>=.6){const n=Math.max(3,Math.round(m.ucret*pay));G.ozet.bahsis+=n;yaz('+'+n+' ₺ bahşiş',XM(m)+40,300+SY,'#c9f0dc');for(let i=0;i<3;i++)G.par.push({tur:'bozuk',x0:XM(m),y0:330+SY,x:XM(m),y:330+SY,t:-i*.16,o:1});return}
   if(m.fakir||m.veresiye||m.kalite<.8||hiz<.45)return;
   const n=Math.max(1,Math.round(m.ucret*(.08+.22*(hiz-.45)/.55)*(.6+G.gonul/100)*havaBahsis()));
   G.ozet.bahsis+=n;yaz('+'+n+' ₺ bahşiş',XM(m)+40,300+SY,'#c9f0dc');

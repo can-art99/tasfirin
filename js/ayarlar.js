@@ -10,7 +10,9 @@ const AYAR={gunSuresi:170,bant:{gecis:3},muzikSesi:.3,maxMusteri:2,gozYeri:1,ham
     acma:{ad:'açma',baslik:'Açma',fiyat:34,sure:16,boy:82,acilis:8,bedel:400,yaninda:'yumurta'},
     pogaca:{ad:'poğaça',baslik:'Poğaça',fiyat:40,sure:15,boy:66,acilis:11,bedel:550,yaninda:['yumurta','peynir']},
     // kendi hamur kutusu yok: pide hamuruna kıyma konunca olur, bu yüzden önce pide gerekir
-    kir:{ad:'kır pidesi',baslik:'Kır pidesi',fiyat:48,sure:19,boy:52,acilis:14,bedel:700,yaninda:['yumurta','kiyma'],gerek:'pide'}},
+    kir:{ad:'kır pidesi',baslik:'Kır pidesi',fiyat:48,sure:19,boy:52,acilis:14,bedel:700,yaninda:['yumurta','kiyma'],gerek:'pide'},
+    catal:{ad:'çatal',baslik:'Çatal',fiyat:52,sure:15,boy:50,acilis:17,bedel:850,yaninda:['yumurta','corek']},
+    tahinli:{ad:'tahinli çörek',baslik:'Tahinli çörek',kisa:'Tahinli',fiyat:60,sure:18,boy:82,acilis:20,bedel:1000,yaninda:['yumurta','tahin']}},
   // hamurBedeli un ve mayadır. Su ile elektrik yedi günde bir fatura olarak gelir, yetmezse kalanı sonraki haftaya geçer.
   fatura:{gun:7,su:35,elektrik:55},
   // bedeli 0 olan günü gelince hediye edilir. gider: serpmede her tutamın, yumurtada sürülen her birimin ücreti. enCok: bir ürüne en fazla yazılan tutar
@@ -20,7 +22,8 @@ const AYAR={gunSuresi:170,bant:{gecis:3},muzikSesi:.3,maxMusteri:2,gozYeri:1,ham
     corek:{baslik:'Çörekotu',acilis:5,bedel:100,gider:.03,enCok:3},
     yumurta:{baslik:'Yumurta',acilis:6,gider:.003,enCok:2.5,ile:'Pide ile'},
     peynir:{baslik:'Peynir',acilis:11,gider:.125,enCok:4,ile:'Poğaça ile'},
-    kiyma:{baslik:'Kıyma',acilis:14,gider:.2,enCok:6,ile:'Kır pidesi ile',satan:'kir'}},
+    kiyma:{baslik:'Kıyma',acilis:14,gider:.2,enCok:6,ile:'Kır pidesi ile',satan:'kir'},
+    tahin:{baslik:'Tahin',acilis:20,gider:.22,enCok:6,ile:'Tahinli çörek ile'}},
   goz:[{x:912,k:1.3},{x:1032,k:1},{x:1152,k:.76}]};
 
 /* ============ SES DOSYALARI ============
