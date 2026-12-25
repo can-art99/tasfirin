@@ -267,6 +267,7 @@ function aletUstu(b){
 function malzeme(){
   const al=d?.ne==='alet'&&Math.hypot(d.x-d.bx,d.y-d.by)>=6?d.alet:null;
   for(const b of ALETLER)if(al!==b.tur&&acikMi(b.tur)&&!YENI.some(q=>q.tur===b.tur))aletUstu(b);
+  bedavaEtiket();
   const a=ALETLER.find(b=>b.tur===(al||G.alet));
   if(a){
     const p=kutu(a.x-3,a.y-3,a.w+6,a.h+6,17);

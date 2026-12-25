@@ -172,6 +172,7 @@ function ornekIzler(){
 
 /* ---- malzeme ücreti: döktükçe ve sürdükçe azar azar düşer, para bitince iş durmaz ---- */
 function harca(u,n,tur){
+  if(bedavaMi(tur))return; // çiftlikten gelen malzeme
   // Bir üründe tutar enCok'a varınca fazlası para düşürmez.
   if(u){const m=u.mal||(u.mal={});n=Math.min(n,Math.max(0,AYAR.alet[tur].enCok-(m[tur]||0)));m[tur]=(m[tur]||0)+n}
   const a=Math.min(n,G.para);if(!a)return;G.para-=a;G.ozet.gider+=a;G.harcaSn=.25;
