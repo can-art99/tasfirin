@@ -114,6 +114,8 @@ function benzerSoz(a,b){const [x,y]=sozUc(a),[p,q]=sozUc(b);return x===p||y===q}
 function sozSec(m,liste,s='',ek=''){
  const oteki=G.must.filter(q=>q!==m).flatMap(q=>[q.soz,q.asil]).filter(Boolean);
  let a=[...new Set(liste)].map(k=>[k,sozYaz(k,s,ek)]);
+ // Sipariş hiçbir cümleyle balona sığmıyorsa yalnız ürünler söylenir.
+ if(s&&!a.some(q=>sozSigar(q[1],18)))return sozYaz('%s.',s);
  const ele=f=>{const b=a.filter(q=>f(q[1]));if(b.length)a=b};
  ele(y=>!oteki.includes(y));ele(y=>sozSigar(y,18));ele(y=>sozSigar(y));ele(y=>!oteki.some(o=>benzerSoz(o,y)));
  a=a.map(q=>[...q,(SOZ_SON[q[0]]||0)+Math.random()*.5]).sort((p,q)=>p[2]-q[2]);

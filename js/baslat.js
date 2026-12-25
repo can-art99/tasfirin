@@ -26,7 +26,7 @@ document.addEventListener('visibilitychange',()=>{
  else if(Ses.acik)Ses.devam();
 });
 // Yükleme: önce yazı tipi, sonra her karede bir arka plan. Resim en az iki buçuk saniye görünür.
-const ISLER=['sokak','firin','dukkan','tezgah'].map(n=>()=>{if(!bg[n])kat(n,KATLAR[n])}).concat(()=>TIP.concat('dede','cocuk',...ESNAF,...KONUK).forEach(kisiGovde));
+const ISLER=['sokak','firin','dukkan','tezgah'].map(n=>()=>{if(!bg[n])kat(n,KATLAR[n])}).concat(()=>TIP.concat('dede','cocuk',...ESNAF,...KONUK,...Object.keys(HUY)).forEach(kisiGovde));
 const isSayisi=ISLER.length;let yuvaZaman=0;
 function yukAdim(dt){
  YUK.t+=dt;yuvaZaman-=dt;

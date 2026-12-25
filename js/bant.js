@@ -97,11 +97,11 @@ function bantTuval(ad,w,h,ciz1){
 }
 function ogeCiz(o){
   const w=gozBoy(),h=BANT.h-2*RAY,acik=acikMi(o.tip),b=h-29;
-  g.drawImage(bantTuval(o.tip+acik+!!o.yeni,w,h,()=>{
+  const c=bantTuval(o.tip+acik+!!o.yeni,w,h,()=>{
     if(!acik)g.globalAlpha=.5;hamurOrnek(o.tip,w/2,3+b/2,w-22,b-3);g.globalAlpha=1;
     boya(kutu(w/2-48,h-28,96,25,8),acik&&!o.yeni?'#fffaf0':'#f6cf6a',{g:0,w:1.9});
     sigdir(acik?AYAR.urun[o.tip].kisa||AYAR.urun[o.tip].baslik:KALEM[o.tip].bedel+' ₺',w/2,h-15.5,20,84,INK,'center');
-  }),gozX(o.y)-w/2,BANT.y+RAY,w,h);
+  });g.drawImage(c,gozX(o.y)-w/2,BANT.y+RAY,c.width/S/dpr,c.height/S/dpr);
 }
 function bantCiz(){
   const {x,y,w,h}=BANT,a=y+RAY,b=y+h-RAY;

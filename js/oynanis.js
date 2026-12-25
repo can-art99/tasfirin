@@ -25,7 +25,7 @@ function gelsin(){const yer=[0,1].find(i=>!G.must.some(m=>m.yer===i));if(yer===u
  if(konukGelsin(yer))return;
  G.gel++;const fakir=G.gel%5===4,d=G.gun;let s;
  const secim=siparisSec(fakir),istek=secim.istek;s=secim.s;
- const kul=G.must.map(m=>m.tip),es=fakir?null:esnafSec(kul),huy=fakir||es||secim.tanit?null:huyluSec(kul),tip=fakir?pick(['dede','cocuk']):es||huy||pick(TIP.filter(t=>!kul.includes(t)));
+ const kul=G.must.map(m=>m.tip),es=fakir||secim.tanit&&istek?null:esnafSec(kul),huy=fakir||es||secim.tanit?null:huyluSec(kul),tip=fakir?pick(['dede','cocuk']):es||huy||pick(TIP.filter(t=>!kul.includes(t)));
  const sab=Math.max(48,92-d*6)+s.length*10;
  const m={tip,yer,fakir,s,istek,tanit:secim.tanit,soz:'',sab,kal:sab,gir:0,cik:0,ruh:0,f:rnd(9)};
  if(es)esnafHazirla(m);else if(huy)huyluHazirla(m);else m.soz=siparisSoz(m);

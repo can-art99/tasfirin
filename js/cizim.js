@@ -230,7 +230,7 @@ function balon(m){
  if(kon){l.forEach((s,i)=>Y(s,x,y+28+i*27,size,INK,'center',600));g.save();g.globalAlpha=.55+.45*Math.sin(G.sn*4);Y(METIN.dokun+' ▸',b-18,e-16,19,'#9a6048','right',700);g.restore();return}
  l.forEach((s,i)=>Y(s,x,y+33+(i-(l.length-1)/2)*dy,size,INK,'center',600));
  if(!m.cik){
-   m.s.forEach((t,i)=>m.gizli?soruKutu(a+38,e-23,.86):urun(ornekUrun(m,t),a+36+i*49,e-21,.42*URUN_OLCU[t],1,false));
+   m.s.forEach((t,i)=>m.gizli?soruKutu(a+38,e-23,.86):urun(ornekUrun(m,t),a+36+i*49,e-23,.4*URUN_OLCU[t],1,false));
    const bx=a+23+m.s.length*49;
    cubuk(bx,e-28,b-19-bx,13,m.kal/m.sab)
  }

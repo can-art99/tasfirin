@@ -1,6 +1,6 @@
 /* ---- arka planlar (bir kez çizilir, sonra resim olarak kullanılır) ---- */
 const pick2=a=>a[sr()*a.length|0];
-function kat(ad,f){const c=document.createElement('canvas');c.width=Math.ceil((W+2*ex)*S*dpr);c.height=Math.ceil((H+2*ey)*S*dpr);const o=g;g=c.getContext('2d');g.scale(S*dpr,S*dpr);g.translate(ex,ey);sd=7;olc=1;f();g=o;bg[ad]=c}
+function kat(ad,f){const c=document.createElement('canvas');c.width=Math.round((W+2*ex)*S*dpr);c.height=Math.round((H+2*ey)*S*dpr);const o=g;g=c.getContext('2d');g.scale(S*dpr,S*dpr);g.translate(ex,ey);sd=7;olc=1;f();g=o;bg[ad]=c}
 const leke=(x,y,a,b,c,al)=>{g.save();g.globalAlpha=al;g.fillStyle=doku(c);g.beginPath();g.ellipse(x,y,a,b,0,0,T);g.fill();g.restore()};
 function cini(y0,y1,x0=-ex,x1=W+ex){const b=54;R(x0,y0,x1-x0,y1-y0,0,'#f3eedd');for(let y=y1-b,r=0;y>y0-b;y-=b,r++)for(let x=x0-((x0%b)+b)%b,c=0;x<x1;x+=b,c++){const p=kd(x+1.8,y+1.8,b-3.6,b-3.6,4,.8),t=(r+c)%2;g.fillStyle=t?mix('#a5cfcb','#b3dbd6',sr()):mix('#b6dcd6','#bcdfdc',sr());g.fill(p);g.save();g.clip(p);
   g.fillStyle=tonlama(x,y,b,b,['#ffffff39','#ffffff03','#5d928e25']);g.fill(p);
@@ -144,5 +144,7 @@ function acikDefter(x,y){
 }
 // Her arka plan ilk gerektiğinde çizilir. Yükleme ekranı hepsini sırayla hazırlar.
 const KATLAR={yukleme:()=>arkaYukleme(),sokak:()=>arkaSokak(),firin:arkaFirin,dukkan:arkaDukkan,tezgah:onTezgah,defter:()=>arkaDefter()};
-function arkalar(){bg={};kisiBuf={};for(const k in DOKU)delete DOKU[k]}
-const serBg=n=>{if(!bg[n])kat(n,KATLAR[n]);g.drawImage(bg[n],-ex,-ey,W+2*ex,H+2*ey)};
+// Büyük tuvallerin belleği hemen geri verilir. iPhone kendisi bırakana kadar beklenirse sınır dolup ekran boş kalabilir.
+const katSil=(...l)=>{for(const n of l)if(bg[n]){bg[n].width=bg[n].height=0;delete bg[n]}};
+function arkalar(){katSil(...Object.keys(bg));for(const k in kisiBuf)kisiBuf[k].width=0;kisiBuf={};for(const k in DOKU)delete DOKU[k]}
+const serBg=n=>{if(n!=='yukleme')katSil('yukleme');if(n==='dukkan')katSil('kahve','kahveOrta','kahveBacak','kahveOn');if(!bg[n])kat(n,KATLAR[n]);g.drawImage(bg[n],-ex,-ey,W+2*ex,H+2*ey)};

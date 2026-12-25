@@ -75,7 +75,7 @@ function satir(x,y,w,h,q){
  const a=x+26+r,bw=104,sw=w-r-bw-52;
  sigdir(q.ad,a,O-h*.27,25,sw,INK);sigdir(q.alt,a,O-h*.27+25,20,sw,'#8d6a5c','left',600);bar(a,O+h*.5-32,sw,q.var,q.hedef);
  if(q.tamam){const c=x+w-14-bw/2;cizgi(`M${c-16},${O}l11,12 21,-25`,10);cizgi(`M${c-16},${O}l11,12 21,-25`,5.4,'#7fc2a4')}
- else if(q.hazir)dgm('Al '+q.odul+'₺',x+w-12-bw,O-29,bw,58,q.al,{b:22,r:14});
+ else if(q.hazir)dgm('Al '+q.odul+' ₺',x+w-12-bw,O-29,bw,58,q.al,{b:22,r:14});
  else{Y(q.odul+' ₺',x+w-12-bw/2,O-9,26,'#9a5a30');Y('ödül',x+w-12-bw/2,O+16,18,'#a78673','center',600)}}
 function ikon(ad,x,y,o=1){
  g.save();g.translate(x,y);g.scale(o,o);const e=olc;olc=o;
@@ -151,5 +151,5 @@ function ilerlemeSayfa(){
 /* ---- üstten inen bildirim ---- */
 function bildirimCiz(){
  const b=G.bildirim[0];if(!b||G.ekran==='yukleme'||G.ekran==='sohbet')return;
- const a=cl((3.4-b.o)*4)*cl(b.o*4);g.font='800 28px "Baloo 2",sans-serif';const w=Math.max(250,g.measureText(b.alt).width+122),duk=G.ekran==='oyun'&&G.gor==='dukkan',x=G.ekran==='ozet'?14:(duk?658:640)-w/2,y=lerp(-90,G.ekran==='ozet'?12:duk?2:86,a*(2-a));
+ const a=cl((3.4-b.o)*4)*cl(b.o*4);g.font='800 28px "Baloo 2",sans-serif';const w=Math.max(250,g.measureText(b.alt).width+122),duk=G.ekran==='oyun'&&G.gor==='dukkan',fir=G.ekran==='oyun'&&!duk&&!G.panel,x=G.ekran==='ozet'||fir?14:(duk?658:640)-w/2,y=lerp(-90,G.ekran==='ozet'?12:duk||fir?2:86,a*(2-a)); // fırında kutuların ve biletlerin üstüne gelmez
  kagit(x,y,w,74,18,'#fff3cf');ikon(b.ikon,x+44,y+36,.86);Y(b.ust,x+82,y+23,20,'#9a6048','left',600);Y(b.alt,x+82,y+50,28,INK,'left')}

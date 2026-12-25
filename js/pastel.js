@@ -58,46 +58,13 @@ function taneCiz(liste,f){
     const [hx,hy]=n(-a*.2,0);E(hx-.12,hy-.16,a*.42,b*.3,z.siyah?'#8d8194':mix(renk,'#fffbe9',.62),z.d);
   }
 }
-// İz çevresindeki hamurun eğimini bir kez hesapla. Parmağın bastığı yer
-// çöker, yanlar kabarır. Kesişimde iki gölgeyi üst üste boyama.
-const kabartma=new WeakMap();
-function pideKabartma(u){
-  const once=kabartma.get(u);
-  if(once&&once.son===u.iz.at(-1))return once.tuval;
-  const k=3,w=96*k,h=66*k,r=10*k;
-  const tuval=document.createElement('canvas');tuval.width=w;tuval.height=h;
-  const ctx=tuval.getContext('2d'),boya=ctx.createImageData(w,h);
-  const uzak=new Float32Array(w*h).fill(r*r);
-  for(const yol of u.iz)for(let j=1;j<yol.length;j++){
-    const a=yol[j-1],b=yol[j],x=a[0]*k+w/2,y=a[1]*k+h/2;
-    const dx=(b[0]-a[0])*k,dy=(b[1]-a[1])*k,l=dx*dx+dy*dy||1;
-    const i0=Math.max(0,Math.floor(x+Math.min(0,dx)-r)),i1=Math.min(w,x+Math.max(0,dx)+r);
-    const j0=Math.max(0,Math.floor(y+Math.min(0,dy)-r)),j1=Math.min(h,y+Math.max(0,dy)+r);
-    for(let v=j0;v<j1;v++)for(let f=i0;f<i1;f++){
-      const X=f-x,Y=v-y,t=cl((X*dx+Y*dy)/l),i=v*w+f;
-      uzak[i]=Math.min(uzak[i],(X-dx*t)**2+(Y-dy*t)**2);
-    }
-  }
-  const yuk=new Float32Array(w*h);
-  for(let i=0;i<yuk.length;i++)yuk[i]=1-Math.exp(-uzak[i]/(k*k*10.8));
-  for(let i=w+1;i<yuk.length-w-1;i++){
-    const t=yuk[i],egim=(yuk[i+w]-yuk[i-w])+.44*(yuk[i+1]-yuk[i-1]);
-    const isik=egim*1.72-.62*(1-t)**1.45+.11*Math.sin(t*Math.PI);
-    boya.data[i*4]=isik<0?135:255;boya.data[i*4+1]=isik<0?66:254;
-    boya.data[i*4+2]=isik<0?36:228;boya.data[i*4+3]=Math.min(135,Math.abs(isik)*209);
-  }
-  ctx.putImageData(boya,0,0);kabartma.set(u,{son:u.iz.at(-1),tuval});
-  return tuval;
-}
-
+// Tezgâhtaki hamura sürülen yumurta ekranın kendi inceliğinde çizilir, yoksa büyütülünce bulanır.
+const iriDoku=()=>Math.max(3,Math.min(7,Math.ceil(TH.o*S*dpr)));
 // Tüm izler üç gölge katmanında birlikte çizilir, kesişimlerde kenar kapanmaz.
 function oluklar(u,yol,renk,kenar){
   const canli=d?.ne==='tirnak'&&G.tez===u?d.yol:null;
   const detay=olc>1.4;
-  if(detay&&u.iz.length){
-    g.save();g.clip(yol);g.drawImage(pideKabartma(u),-48,-33,96,66);g.restore();
-  }
-  const izler=detay?(canli?[canli]:[]):u.iz;
+  const izler=canli?u.iz.concat([canli]):u.iz;
   if(!izler.length)return;
   const p=new Path2D();
   for(const pts of izler){
@@ -115,8 +82,8 @@ function oluklar(u,yol,renk,kenar){
   const isik=mix(renk,'#fff8df',cl(.77-u.b*.22,.1,.8));
   const golge=mix(kenar,'#833e2c',.16);
   if(detay){
-    kat(.85,8.5,'#fff6d561');kat(-.58,7.1,'#b56e3e36');
-    kat(-.8,5.5,'#91482340');kat(-.95,3.6,'#963f1a4d');
+    // Tezgâhta iz büyük görünür: altında ışıklı dudağı, içinde iki düz gölge.
+    kat(1.2,6.4,mix(renk,'#fffef6',.85));kat(0,5.9,mix(renk,'#dcb185',.5));kat(-1,3.5,mix(renk,'#c79468',.62));
   }else{
   kat(1.55,6.2,isik);
   kat(-.55,5.85,mix(renk,kenar,.56));
@@ -269,18 +236,14 @@ function eldeki(){
 /* Sürülen yumurta kendi tuvalinde birikir: üst üste binen fırça izleri koyulaşmaz, eski izler yeniden çizilmez. */
 const YUMT=new WeakMap();
 function yumurtaTuval(u){
-  const k=3;let t=YUMT.get(u);
-  if(!t||u.yum.length<t.iz.length||t.iz.some((y,i)=>u.yum[i]!==y)){
-    const c=document.createElement('canvas');c.width=120*k;c.height=90*k;const q=c.getContext('2d');q.scale(k,k);q.translate(60,45);q.lineCap=q.lineJoin='round';t={c,q,iz:[],n:[]};YUMT.set(u,t);
+  const k=iriDoku();let t=YUMT.get(u);
+  if(!t||t.k<k||u.yum.length<t.iz.length||t.iz.some((y,i)=>u.yum[i]!==y)){
+    const c=document.createElement('canvas');c.width=120*k;c.height=90*k;const q=c.getContext('2d');q.scale(k,k);q.translate(60,45);q.lineCap=q.lineJoin='round';t={c,q,k,iz:[],n:[]};YUMT.set(u,t);
   }
   const q=t.q;
   u.yum.forEach((y,i)=>{
     let n=t.n[i]||0;if(n===y.length)return;
-    for(let j=n;j<y.length;j++){
-      const a=y[Math.max(0,j-1)],b=y[j],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/l,ny=(b[0]-a[0])/l;
-      const cek=(d,w,c)=>{q.strokeStyle=c;q.lineWidth=w;q.beginPath();q.moveTo(a[0]+nx*d,a[1]+ny*d);q.lineTo(b[0]+nx*d+.01,b[1]+ny*d);q.stroke()};
-      cek(0,FIRCA*2,'#f5b43a');if(j)for(const [d,w,c] of [[-5.4,1.3,'#ffd77e'],[-2.6,.9,'#e0962a'],[.4,1.5,'#ffe09a'],[3.2,.9,'#e0962a'],[5.8,1.1,'#ffd77e']])cek(d,w,c);
-    }
+    q.strokeStyle='#f5b43a';q.lineWidth=FIRCA*2;q.beginPath();q.moveTo(...y[Math.max(0,n-1)]);for(let j=n;j<y.length;j++)q.lineTo(y[j][0]+.01,y[j][1]);q.stroke();
     t.iz[i]=y;t.n[i]=y.length;
   });
   return t.c;
