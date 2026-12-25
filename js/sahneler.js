@@ -95,7 +95,7 @@ function dukkanCop(){
  ic1(()=>{copGovde(0,0);if(CD.k<=.05)copKapagi(0,-100,CD.k)});
 }
 function yanikIpucu(){if(!G.top.cop&&G.raf.some(yanik)&&!d)ipucu('Yanık satılmaz. Dokun, çöpe gitsin.',612,sepetY()-(G.raf.length<7?72:112))}
-function sahneDukkan(){serBg('dukkan');cam();hediyeler(false);G.must.forEach(kisi);serBg('tezgah');bahsisKavanozu(...KAV(),G.ozet.bahsis);hediyeler(true);const A=askiY(),B=sepetY();
+function sahneDukkan(){serBg('dukkan');cam();hediyeler(false);G.must.forEach(kisi);serBg('tezgah');kasaTutar();bahsisKavanozu(...KAV(),G.ozet.bahsis);hediyeler(true);const A=askiY(),B=sepetY();
  g.save();askiYerine();for(let i=0;i<G.aski.length-ucan.filter(q=>q.aski&&G.sn-q.t0<.34).length;i++)if(!(d&&d.ne==='mal'&&d.kay==='aski'&&i===G.aski.length-1))poset(1112+(i%3)*56,206+(i/3|0)*84);g.restore();
  G.must.forEach(balon);G.must.forEach(soruDugme);
  for(const p of G.par)if(p.tur==='bozuk'&&p.t>0)boya(elips(p.x,p.y,10,10),'#f9d36b',{g:0,w:2});

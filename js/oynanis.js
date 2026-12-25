@@ -1,6 +1,6 @@
 /* ============ DURUM ============ */
 const G=window.oyun={ekran:'yukleme',gor:'firin',gun:1,para:60,gonul:50,t:0,raf:[],aski:[],must:[],goz:[[],[],[]],tez:null,kurek:{x:KX,t:0,u:[],kilit:false},yakit:62,isi:62,par:[],yazi:[],dok:[],ozet:null,alet:null,sonraki:2,kayma:0,ders:0};
-Object.assign(G,{top:{},bas:{},gorev:null,an:null,ses:{efekt:1,muzik:1,titre:1},bildirim:[],panel:null,yigin:[],sakSure:0,sahip:{somun:1,jilet:1},yeniSor:[],hediye:[],hediyeBekle:0,veresiye:[],borc:0,hikaye:0,bakkal:0,tanis:[],yarin:'',dun:{},marti:null,sohbet:[],sadaka:0,mud:null,sb:null,ozetKart:null,kavSalla:0});
+Object.assign(G,{top:{},bas:{},gorev:null,an:null,ses:{efekt:1,muzik:1,titre:1},bildirim:[],panel:null,yigin:[],sakSure:0,sahip:{somun:1,jilet:1},yeniSor:[],hediye:[],hediyeBekle:0,veresiye:[],borc:0,hikaye:0,bakkal:0,tanis:[],yarin:'',dun:{},marti:null,sohbet:[],sadaka:0,mud:null,sonSatis:0,sb:null,ozetKart:null,kavSalla:0});
 try{yukle(JSON.parse(localStorage.getItem(KAYIT)))}catch(e){}
 window.claude?.hot?.snapshot?.(kayit);window.claude?.hot?.ready?.(yukle);
 function gunBasla(){Object.assign(G,{ekran:'oyun',gor:'dukkan',t:0,raf:[],must:[],goz:[[],[],[]],tez:null,yakit:66,isi:62,par:[],yazi:[],dok:[],alet:null,sonraki:.6,ozet:{sat:0,aski:0,kayip:0,yanik:0,kazanc:0,gider:0,bahsis:0,az:0,fazla:0,yanlis:0,soru:0},marti:null});
@@ -39,7 +39,7 @@ function ver(m,u){ // ürünü müşteriye ver
  if(u.b<.9)G.ozet.az++;if(u.b>1.32)G.ozet.fazla++;if(tercih<.52)G.ozet.yanlis++;
  if(p===1)say('nar');if(m.istek&&tercih>.7)say('istek');
  if(m.fakir){G.gonul=cl(G.gonul+8,0,100);yaz('+8 gönül',XM(m),250+SY,'#ffd977');m.ucret=0;say('fakir')}
- else{const u2=Math.round(AYAR.urun[u.tip].fiyat*(.35+.65*k)*(m.indirim||1)*((u.tip==='pide'||u.tip==='kir')&&yumurtaOrani(u)>.6||(ICTE.includes(m.istek?.tur)&&m.istek.bol||m.istek?.tur==='dilim')&&tercih>.7?1.1:1));m.ucret=(m.ucret||0)+u2;if(!m.veresiye){G.para+=u2;G.ozet.kazanc+=u2;say('kazanc',u2)}G.ozet.sat++;say('sat');say(u.tip);yaz((m.veresiye?'Deftere ':'+')+u2+' ₺',XM(m),250+SY,'#ffe08a');G.gonul=cl(G.gonul+(k>.85?1.5:k<.6?-2:0),0,100)}
+ else{const u2=Math.round(AYAR.urun[u.tip].fiyat*(.35+.65*k)*(m.indirim||1)*((u.tip==='pide'||u.tip==='kir')&&yumurtaOrani(u)>.6||(ICTE.includes(m.istek?.tur)&&m.istek.bol||m.istek?.tur==='dilim')&&tercih>.7?1.1:1));m.ucret=(m.ucret||0)+u2;if(!m.veresiye){G.sonSatis=m.ucret;G.para+=u2;G.ozet.kazanc+=u2;say('kazanc',u2)}G.ozet.sat++;say('sat');say(u.tip);yaz((m.veresiye?'Deftere ':'+')+u2+' ₺',XM(m),250+SY,'#ffe08a');G.gonul=cl(G.gonul+(k>.85?1.5:k<.6?-2:0),0,100)}
  m.kalite=Math.min(m.kalite??1,k);Ses.cal('para');
  if(!m.s.length){siradaki();say('musteri');m.cik=.01;m.ruh=tercih<.52?-1:1;const hs=m.huy&&huyTesekkur(m,u.tip);m.soz=hs?hs:!m.fakir&&m.tesekkur&&tercih>=.52&&m.kalite>.6?m.tesekkur:!m.fakir&&tercih<.52?sikayet(m,u):!m.fakir&&icsiz?sozSec(m,IC[u.tip]==='tahin'?METIN_SOZ.tahinsiz:METIN_SOZ.peynirsiz):teslimSoz(m);
   bahsisBirak(m);olayServis(m);if(m.veresiye)G.veresiye.push({tip:m.tip,n:Math.round(m.ucret*1.1)});if(m.fakir)hediyeGetir(m)}

@@ -28,7 +28,7 @@ function gunIpucu(o){
 }
 function ozet(){
   const o=G.ozet,q=DY/2,t=az?9:G.sn-(G.ozetSn||0),kart=G.ozetKart,X=kart?256:330,w=626,M=X+w/2,B=sepetY(),gider=Math.round(o.gider);
-  serBg('dukkan');cam();hediyeler(false);serBg('tezgah');hediyeler(true);
+  serBg('dukkan');cam();hediyeler(false);serBg('tezgah');kasaTutar();hediyeler(true);
   g.fillStyle='rgba(44,32,62,.56)';g.fillRect(-ex,-ey,W+2*ex,H+2*ey);
   // lambanın ışığı
   const l=g.createRadialGradient(M,60+q,30,M,200+q,620);l.addColorStop(0,'rgba(255,214,140,.5)');l.addColorStop(1,'rgba(255,190,110,0)');g.fillStyle=l;g.fillRect(-ex,-ey,W+2*ex,H+2*ey);

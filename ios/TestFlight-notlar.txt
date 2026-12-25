@@ -1,14 +1,15 @@
-Yenilikler
-• İki yeni ürün. Çatal (17. gün, 850 ₺): hamuru yuvarlayıp uzat, sağ ucunu öbür ucun yanına getir. Tahinli çörek (20. gün, 1000 ₺): tahini sür, daire çizerek ya da Sar'a basarak sar.
-• Huyu olan müşteriler geldi. Turist ürünün adını bilmez, tarif eder. Postacı ilk gelişinde söyler, sonra "her zamankinden" der. Dolmuşçu çok aceleci ama bahşişi bol. Kararsız bir kez fikir değiştirir. Kalabalık aile üç ürün ister, sabırlıdır.
-• Turist ile postacının istediğini ilk seferde bilirsen fazladan bahşiş bırakırlar.
-• Kıraathanede yeni sohbetler var. Bazıları bir sonraki oturuşta devam ediyor, bazıları fırında yeni çıkan ürünü konuşuyor. Masaya kasap, manav, dolmuşçu ve emekli öğretmen de oturuyor.
-• Defterdeki Ürünler artık iki sayfa, yandaki okla geçiliyor.
-• Kır pidesini deneme düğmesi kalktı.
+Düzeltmeler
+• Kasanın ekranı artık son satışın tutarını gösteriyor.
+• Pidenin parmak izleri ve sürülen yumurta tezgâhta net görünüyor.
+• iPhone Plus ve Pro Max'te arka planlar daha keskin.
+• Fırındayken gelen bildirimler artık malzeme kutularını kapatmıyor, sol üstte çıkıyor.
+• Uzun siparişlerin yazısı balondan taşmıyor.
+• Susam ve çörekotu açılınca onu isteyen ilk müşteri artık mutlaka geliyor.
+• İlerlemeyi sıfırlamak sadaka sayacını da sıfırlıyor.
+• Uzun oturumda bellek kullanımı azaldı.
 
 Lütfen dene
-• Turistin tariflerinden ürünü çıkarabiliyor musun, çok mu kolay çok mu zor?
-• Postacının siparişi aklında kalıyor mu?
+• Oynarken takılma, ısınma ya da boş ekran oluyor mu? Olursa hangi ekranda?
+• Pide izleri ve yumurta nasıl görünüyor?
+• Turistin tarifleri ve postacının "her zamankinden"i nasıl gidiyor?
 • Dolmuşçuya yetişebiliyor musun?
-• Kararsızın fikir değiştirmesi eğlenceli mi, can sıkıcı mı?
-• Çatalı kıvırmak ve tahinli çöreği sarmak rahat mı, fiyatları uygun mu?

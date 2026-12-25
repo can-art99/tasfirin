@@ -102,7 +102,7 @@ function arkaDukkan(){
  Y('Askıda',1168,133,31,'#fff7e8');Y('ekmek',1168,161,31,'#fff7e8');for(let i=0;i<6;i++){const x=1112+(i%3)*56,y=206+(i/3|0)*84;boya(kutu(x-3.5,y-12,7,17,3),'#f6cf6a',{g:0,w:1.6});boya(elips(x,y+5,5.5,5),'#f6cf6a',{g:0,w:1.6})}
  g.restore();ustSerit()}
 function onTezgah(){const a=SY;tahtalar(-ex,402+a,W+2*ex,H+ey-402-a,4+Math.round((DY-SY)/45),'#dfa98e','#e8bb9e');boya(P2(`M${-ex-9},${386+a}L${W+ex+9},${386+a}L${W+ex+9},${414+a}L${-ex-9},${414+a}Z`),'#f0c99e',{d:5});
- ortu(sepetY());acikDefter(270,434+a);yazarKasa(ADA.sol?112:94,sepetY()+68);
+ ortu(sepetY());acikDefter(270,434+a);yazarKasa(...kasaYer());
 }
 // Sepetlerin altındaki çizgili keten örtü, önü dantelli
 function ortu(B){
@@ -115,6 +115,12 @@ function ortu(B){
  g.restore();kontur(p,2.2);
 }
 // Eski usul yazarkasa
+const kasaYer=()=>[ADA.sol?112:94,sepetY()+68];
+// Kasanın göstergesi son satışın tutarıdır. Kasa arka planla bir kez çizilir, rakamlar her karede üstüne konur.
+function kasaTutar(){
+ const [x,y]=kasaYer(),l=[...String(Math.min(999,G.sonSatis||0)),'₺'],n=l.length,w=n>3?14:17,a=n>3?15.4:20;g.save();g.translate(x,y);
+ l.forEach((s,i)=>{const X=(i-(n-1)/2)*a;boya(kutu(X-w/2,-110,w,19,2),'#fffaf0',{g:0,w:1.3});Y(s,X,-99.5,n>3?15:16,INK)});g.restore();
+}
 function yazarKasa(x,y){
  g.save();g.translate(x,y);yerGolge(6,1,76,10);
  // çekmece ve gövde
@@ -124,7 +130,6 @@ function yazarKasa(x,y){
  for(let j=0;j<3;j++)for(let i=0;i<6;i++){const X=(i-2.5)*(14.5+j*.8)-4,Y0=-66+j*12;R(X-4.6,Y0-2,9.6,8,3,'#35635f');boya(elips(X,Y0,4.9,3.9),i===5?'#e8856a':j===2&&i===0?'#f6cf6a':'#fffaf0',{g:0,w:1.4})}
  // gösterge kutusu
  boya(P2('M-44,-78L-44,-106Q-42,-120 -26,-121L26,-121Q42,-120 44,-106L44,-78Z'),'#5fa19b',{d:7,w:2.4});boya(kutu(-34,-113,68,25,4),'#3a2f3a',{g:0,w:2});
- for(let i=0;i<3;i++){boya(kutu(-29+i*20,-110,17,19,2),'#fffaf0',{g:0,w:1.3});Y(['7','5','₺'][i],-20.5+i*20,-99.5,16,INK)}
  cizgi('M-46,-82L46,-82',3.4,'#e9bd5a');boya(P2('M-14,-121Q0,-135 14,-121Z'),'#e9bd5a',{g:0,w:1.9});
  // kol
  cizgi('M58,-52L76,-56L78,-76',7);cizgi('M58,-52L76,-56L78,-76',3.2,'#e9bd5a');boya(elips(78,-82,6.5,7.5),'#e8856a',{g:0,w:2});
