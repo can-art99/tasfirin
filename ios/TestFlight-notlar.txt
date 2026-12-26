@@ -1,15 +1,10 @@
-Düzeltmeler
-• Kasanın ekranı artık son satışın tutarını gösteriyor.
-• Pidenin parmak izleri ve sürülen yumurta tezgâhta net görünüyor.
-• iPhone Plus ve Pro Max'te arka planlar daha keskin.
-• Fırındayken gelen bildirimler artık malzeme kutularını kapatmıyor, sol üstte çıkıyor.
-• Uzun siparişlerin yazısı balondan taşmıyor.
-• Susam ve çörekotu açılınca onu isteyen ilk müşteri artık mutlaka geliyor.
-• İlerlemeyi sıfırlamak sadaka sayacını da sıfırlıyor.
-• Uzun oturumda bellek kullanımı azaldı.
+Yenilikler
+• Gün sonunda tezgâhta kalan ürünler artık sessizce kaybolmuyor. Tahtadaki "Çiftliğe gönder" düğmesine basınca çiftçi gelip alıyor.
+• Ürün başına 1 gönül geliyor, günde en çok 5. Yanıklar gitmiyor.
+• Çiftçi bazen yumurta ya da peynir hediye ediyor. Ertesi gün o kutuda "Bedava" yazıyor, kullandıkça para düşmüyor.
 
 Lütfen dene
-• Oynarken takılma, ısınma ya da boş ekran oluyor mu? Olursa hangi ekranda?
-• Pide izleri ve yumurta nasıl görünüyor?
-• Turistin tarifleri ve postacının "her zamankinden"i nasıl gidiyor?
-• Dolmuşçuya yetişebiliyor musun?
+• Günü tezgâhta birkaç ürün bırakarak bitir, düğme rahat görülüyor mu?
+• Çiftçinin gelişi uzun mu, kısa mı?
+• Gönül çok mu kolay doluyor?
+• Oynarken takılma, ısınma ya da boş ekran oluyor mu?
