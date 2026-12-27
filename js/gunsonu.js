@@ -27,7 +27,7 @@ function gunIpucu(o){
   return o.bahsis?'Tertemiz bir gün. Eline sağlık usta!':'Hızlı verirsen kavanoza bahşiş düşer.';
 }
 function ozet(){
-  const o=G.ozet,q=DY/2,t=az?9:G.sn-(G.ozetSn||0),kart=G.ozetKart,X=kart?256:330,w=626,M=X+w/2,B=sepetY(),gider=Math.round(o.gider);
+  const o=G.ozet,q=DY/2,t=az?9:G.sn-(G.ozetSn||0),kart=G.ozetKart,X=kart?256:296,w=626,M=X+w/2,B=sepetY(),gider=Math.round(o.gider);
   serBg('dukkan');cam();hediyeler(false);serBg('tezgah');kasaTutar();hediyeler(true);
   g.fillStyle='rgba(44,32,62,.56)';g.fillRect(-ex,-ey,W+2*ex,H+2*ey);
   // lambanın ışığı

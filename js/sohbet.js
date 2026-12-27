@@ -100,14 +100,15 @@ function sohbetBasla(){
  const [id,s]=sohbetSec(),b=/^o:muhtar/.test(id)?MASA.filter(m=>!m.includes('muhtar')):MASA;
  const masa=MASASI[id.slice(2)]||MASASI[id.slice(2,-1)]||pick(b);
  if(!G.sohbet.includes(id))G.sohbet.push(id);
- G.sb={i:0,t0:G.sn,masa,l:[...s,[Math.random()<.5?0:1,pick(SOHBET.son)]]};
+ G.sb={i:0,t0:G.sn,yz:G.sn,masa,l:[...s,[Math.random()<.5?0:1,pick(SOHBET.son)]]};
  G.ekran='sohbet';dugmeYerlestir();sohbetMiril();
 }
 function sohbetMiril(){const k=G.sb,[kim,s]=k.l[k.i];Ses.miril(k.masa[kim],kim?.35:-.35,s.length)}
 function sohbetDokun(p){
  const k=G.sb;Ses.basla();
+ if(!ic(p,...SBGEC)&&harfSay(k)<k.l[k.i][1].length){k.yz=-99;return} // ilk dokunuş sözü tamamlar
  if(ic(p,...SBGEC)||k.i>=k.l.length-1){Ses.cal('tikla');G.sb=null;G.ekran='oyun';sakla();return}
- k.i++;k.t0=G.sn;Ses.cal('konusma');sohbetMiril();
+ k.i++;k.t0=k.yz=G.sn;Ses.cal('konusma');sohbetMiril();
 }
 const SBGEC=[1108,14,150,58];
 
@@ -303,7 +304,7 @@ function sohbetBalon(x,s,sonMu){
  const w=430,l=sar(s,29,w-56),h=58+l.length*34,a=cl((G.sn-G.sb.t0)*6),yan=x<300,bx=yan?214:cl(x-w/2,352,488),y=yan?H-556:Math.max(16,H-452-h);
  g.save();g.globalAlpha=a;g.translate(0,(1-a)*8);
  kagit(bx,y,w,h,20,'#fffaf0');const k=P2(yan?`M${bx+2},${y+h-52}L${bx-17},${y+h-30}L${bx+2},${y+h-24}`:`M${x-15},${y+h-2}L${x},${y+h+19}L${x+15},${y+h-2}`);g.fillStyle='#fffaf0';g.fill(k);kontur(k,2.4);yan?R(bx+1.6,y+h-50,5,25,0,'#fffaf0'):R(x-13,y+h-6,26,5,0,'#fffaf0');
- l.forEach((q,i)=>Y(q,bx+w/2,y+31+i*34,29,INK,'center',600));
+ yazan(l,G.sb,bx+w/2,i=>y+31+i*34,29);
  Y((sonMu?METIN.ac:METIN.dokun)+' ▸',bx+w-20,y+h-18,19,'#9a6048','right',700);g.restore();
 }
 function sohbetCiz(){

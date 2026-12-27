@@ -203,10 +203,7 @@ function vapur(x,y){g.save();g.translate(x,y+Math.sin(G.sn*1.2)*1.5);const w=1.8
 const anaYazi=()=>G.an?'Devam et':'Dükkânı aç';
 function giris(){
   serBg('sokak');genis(sokakCanli);
-  // Düğme gökyüzünde durur, önünden geçenleri kapatmaz.
-  const bx=916,bw=292,bh=80,by=218+DY*.55;BT.ana.splice(0,4,bx,by,bw,bh);
-  kagit(bx+16,by-44,bw-32,62,13,'#fff6e4');sigdir(G.an?G.gun+'. gün  ·  '+saatYaz(G.an.t)+'  ·  '+Math.floor(G.para)+' ₺':G.gun>1?G.gun+'. gün  ·  '+Math.floor(G.para)+' ₺':'İlk gün',bx+bw/2,by-23,24,bw-56,INK,'center');
-  dugme(anaYazi(),36);ustDugmeler(1118,true);
+  girisDugme();
 }
 function sokakCanli(){
   const y0=yerS(),n=G.sn,cy=y0-186,yol=W+ex-700;

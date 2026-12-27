@@ -218,6 +218,12 @@ function kisi(m){const k=KISI[m.tip],cz=m.tip==='cocuk',hal=kisiHal(m),x0=(m.px?
  if(kiz&&!az)for(const s of[-1,1]){const t=(n*.9+(s+1)*.2)%1;g.save();g.globalAlpha*=(1-t)*.85;for(const[a,b,c]of[[0,0,7],[8,-5,6],[7,5,5]])E(s*(k.w+16+t*20+a),-186-t*14+b,c*(.6+t*.6),c*(.6+t*.6),'#fff6ea');g.restore()}
  g.restore()}
 function kagit(x,y,w,h,r,c='#fffaf0'){g.globalAlpha=.16;R(x+3,y+5,w,h,r,'#4a1f35');g.globalAlpha=1;const p=kutu(x,y,w,h,r);g.fillStyle=c;g.fill(p);kontur(p)}
+// Söz harf harf açılır. Satırların yeri baştan bellidir, yazı kaymaz.
+const HARF_HIZ=38;
+const harfSay=m=>az||m.yz===undefined?1e9:Math.max(0,(G.sn-m.yz)*HARF_HIZ|0);
+function yazan(l,m,x,yer,b){
+ let n=harfSay(m);
+ l.forEach((s,i)=>{if(n<=0)return;if(n>=s.length)Y(s,x,yer(i),b,INK,'center',600);else{g.font='600 '+b+'px "Baloo 2",sans-serif';Y(s.slice(0,n),x-g.measureText(s).width/2,yer(i),b,INK,'left',600)}n-=s.length})}
 function balon(m){
  if(m.gir<.87||m.cik>.95)return;
  const kon=!!m.konusma&&!m.cik,x=XM(m),w=kon?390:266,a=x-w/2,b=x+w/2,y=94+Math.round(SY*.72);
@@ -228,8 +234,8 @@ function balon(m){
  g.save();g.translate(2,5);g.fillStyle='#48233329';g.fill(p);g.restore();
  g.fillStyle='#fffaf4';g.fill(p);kontur(p);
  const dy=Math.min(26,50/Math.max(1,l.length-1));
- if(kon){l.forEach((s,i)=>Y(s,x,y+28+i*27,size,INK,'center',600));g.save();g.globalAlpha=.55+.45*Math.sin(G.sn*4);Y(METIN.dokun+' ▸',b-18,e-16,19,'#9a6048','right',700);g.restore();return}
- l.forEach((s,i)=>Y(s,x,y+33+(i-(l.length-1)/2)*dy,size,INK,'center',600));
+ if(kon){yazan(l,m,x,i=>y+28+i*27,size);g.save();g.globalAlpha=.55+.45*Math.sin(G.sn*4);Y(METIN.dokun+' ▸',b-18,e-16,19,'#9a6048','right',700);g.restore();return}
+ yazan(l,m,x,i=>y+33+(i-(l.length-1)/2)*dy,size);
  if(!m.cik){
    m.s.forEach((t,i)=>m.gizli?soruKutu(a+38,e-23,.86):urun(ornekUrun(m,t),a+36+i*49,e-23,.4*URUN_OLCU[t],1,false));
    const bx=a+23+m.s.length*49;

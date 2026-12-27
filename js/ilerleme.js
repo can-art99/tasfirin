@@ -79,7 +79,7 @@ const gorevler=()=>{gorevTazele();return G.gorev.l.map((i,j)=>{const q=GOREV[i],
 const basarim=b=>{const t=G.bas[b.id]||0,son=t>=b.b.length,hedef=b.b[Math.min(t,b.b.length-1)];return {t,son,hedef,var:Math.min(hedef,Math.floor(G.top[b.k]||0)),hazir:!son&&(G.top[b.k]||0)>=hedef}};
 const hazirSayi=()=>BASARIM.filter(b=>basarim(b).hazir).length+gorevler().filter(q=>q.bitti&&!q.alindi).length+alinabilir().filter(t=>G.para>=KALEM[t].bedel).length;
 const basamak=t=>['I','II','III'][Math.min(2,t)];
-const bildir=(ust,alt,ikon='yildiz')=>G.bildirim.push({ust,alt,ikon,o:3.4});
+const bildir=(ust,alt,ikon='yildiz',git)=>G.bildirim.push({ust,alt,ikon,git,o:git?5:3.4,sure:git?5:3.4});
 
 // Oyunda olan her iş buradan sayılır.
 function say(k,n=1){
@@ -106,7 +106,7 @@ function ac(q){
   return u;
 }
 const anlik=()=>({t:G.t,gel:G.gel,ozet:G.ozet,yakit:G.yakit,isi:G.isi,sonraki:G.sonraki,must:G.must,raf:G.raf.map(paket),goz:G.goz.map(z=>z.map(paket)),kurek:G.kurek.u.map(paket),tez:G.tez&&paket(G.tez)});
-const kayit=()=>({v:3,sahip:G.sahip,yeniSor:G.yeniSor,hediye:G.hediye,hediyeBekle:G.hediyeBekle,veresiye:G.veresiye,borc:G.borc,hikaye:G.hikaye,bakkal:G.bakkal,tanis:G.tanis,yarin:G.yarin,dun:G.dun,sohbet:G.sohbet,sadaka:G.sadaka,mud:G.mud,sonSatis:G.sonSatis,bedava:G.bedava,yuk:G.yuk,gun:G.gun,para:G.para,gonul:G.gonul,top:G.top,bas:G.bas,gorev:G.gorev,ses:G.ses,aski:G.aski.map(paket),an:G.ekran==='oyun'||G.ekran==='sohbet'?anlik():G.an});
+const kayit=()=>({v:3,sahip:G.sahip,yeniSor:G.yeniSor,hediye:G.hediye,hediyeBekle:G.hediyeBekle,veresiye:G.veresiye,borc:G.borc,hikaye:G.hikaye,bakkal:G.bakkal,tanis:G.tanis,yarin:G.yarin,dun:G.dun,sohbet:G.sohbet,sadaka:G.sadaka,mud:G.mud,sonSatis:G.sonSatis,bedava:G.bedava,yuk:G.yuk,yukG:G.yukG,yen:G.yen,gun:G.gun,para:G.para,gonul:G.gonul,top:G.top,bas:G.bas,gorev:G.gorev,ses:G.ses,aski:G.aski.map(paket),an:G.ekran==='oyun'||G.ekran==='sohbet'?anlik():G.an});
 function sakla(){try{localStorage.setItem(KAYIT,JSON.stringify(kayit(),(k,v)=>typeof v==='number'?Math.round(v*100)/100:v))}catch(e){}}
 // Eski kayıtta günle açılmış olanlar oyuncuda kalır.
 function eskiSahip(q){
@@ -118,21 +118,21 @@ function eskiSahip(q){
 function yukle(q){
   if(!q||!q.gun)return;
   Object.assign(G,{gun:q.gun,para:q.para??60,gonul:q.gonul??50,top:q.top||{gun:q.gun-1},bas:q.bas||{},gorev:q.gorev||null,ses:{...G.ses,...q.ses},an:q.an||null});
-  Object.assign(G,{sahip:q.sahip||eskiSahip(q),yeniSor:q.yeniSor||[],hediye:q.hediye||[],hediyeBekle:q.hediyeBekle||0,veresiye:q.veresiye||[],borc:q.borc||0,hikaye:q.hikaye??1,bakkal:q.bakkal||0,tanis:q.tanis||[],yarin:q.yarin||'',dun:q.dun||{},sohbet:q.sohbet||[],sadaka:q.sadaka||0,mud:q.mud||null,sonSatis:q.sonSatis||0,bedava:q.bedava||null,yuk:q.yuk||{}});
+  Object.assign(G,{sahip:q.sahip||eskiSahip(q),yeniSor:q.yeniSor||[],hediye:q.hediye||[],hediyeBekle:q.hediyeBekle||0,veresiye:q.veresiye||[],borc:q.borc||0,hikaye:q.hikaye??1,bakkal:q.bakkal||0,tanis:q.tanis||[],yarin:q.yarin||'',dun:q.dun||{},sohbet:q.sohbet||[],sadaka:q.sadaka||0,mud:q.mud||null,sonSatis:q.sonSatis||0,bedava:q.bedava||null,yuk:q.yuk||{},yukG:q.yukG||{},yen:q.yen||{gor:0,al:0}});
   if(G.sahip.pogaca)G.sahip.peynir=1;if(G.sahip.kir)G.sahip.kiyma=1;if(G.sahip.tahinli)G.sahip.tahin=1;
   try{G.aski=(q.aski||[]).map(ac)}catch(e){G.aski=[]}
 }
 // Yarıda kalan günü kaldığı saatten açar.
 function yaridanAc(a){
   const k=a.kurek.map(ac);
-  Object.assign(G,{t:a.t,gel:a.gel,ozet:{...G.ozet,...a.ozet},yakit:a.yakit,isi:a.isi,sonraki:a.sonraki,must:a.must,raf:a.raf.map(ac),goz:a.goz.map(z=>z.map(ac)),tez:a.tez?ac(a.tez):null});
+  Object.assign(G,{t:a.t,gel:a.gel,ozet:{...G.ozet,...a.ozet},yakit:a.yakit,isi:a.isi,sonraki:a.sonraki,must:a.must.map(m=>({...m,yzS:m.soz,yz:undefined})),raf:a.raf.map(ac),goz:a.goz.map(z=>z.map(ac)),tez:a.tez?ac(a.tez):null});
   if(katlanir(G.tez)&&G.tez.p<1)G.tez.p=G.tez.p<KATLA?0:.99; // yarım katlanmış hamur kapanır
   G.goz.forEach(dizili);G.kurek.u=k;dizili(k);
   // Eski kayıtta yan yana aynı sözle bekleyen iki müşteri varsa ikincisi başka söz söyler.
   const [m,n]=G.must;if(n&&m.soz===n.soz&&!n.cik&&!n.soru&&!n.konusma)n.soz=siparisSoz(n);
 }
 function sifirla(){
-  Object.assign(G,{ekran:'giris',gun:1,para:60,gonul:50,sahip:{somun:1,jilet:1},yeniSor:[],hediye:[],hediyeBekle:0,veresiye:[],borc:0,hikaye:0,bakkal:0,tanis:[],yarin:'',dun:{},sohbet:[],sadaka:0,mud:null,sonSatis:0,bedava:null,yuk:{},cift:null,sb:null,ozetKart:null,top:{},bas:{},gorev:null,an:null,raf:[],aski:[],must:[],goz:[[],[],[]],tez:null,par:[],yazi:[],dok:[],bildirim:[],panel:null,yigin:[]});
+  Object.assign(G,{ekran:'giris',gun:1,para:60,gonul:50,sahip:{somun:1,jilet:1},yeniSor:[],hediye:[],hediyeBekle:0,veresiye:[],borc:0,hikaye:0,bakkal:0,tanis:[],yarin:'',dun:{},sohbet:[],sadaka:0,mud:null,sonSatis:0,bedava:null,yuk:{},yukG:{},cift:null,sb:null,ozetKart:null,top:{},bas:{},gorev:null,an:null,raf:[],aski:[],must:[],goz:[[],[],[]],tez:null,par:[],yazi:[],dok:[],bildirim:[],panel:null,yigin:[]});
   YENI=[];BANT.yeni=[];G.kurek={x:KX,t:0,u:[],kilit:false};
   try{localStorage.removeItem(KAYIT)}catch(e){}
   delete bg.firin;delete bg.dukkan;

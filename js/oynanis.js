@@ -56,7 +56,7 @@ function yerel(e){
  if(r&&r.width&&r.height){x=(x-r.left)*innerWidth/r.width;y=(y-r.top)*innerHeight/r.height}
  if(rot)[x,y]=[y,innerWidth-x];return{x:(x-ox)/S,y:(y-oy)/S}}
 const ic=(p,x,y,w,h)=>p.x>x&&p.x<x+w&&p.y>y&&p.y<y+h;
-const BT={gec:[1050,7,216,62],defter:[900,8,66,66],dur:[978,8,66,66],ana:[70,392,300,92]};
+const BT={gec:[1050,7,216,62],defter:[900,8,66,66],dur:[978,8,66,66],ana:[70,392,300,92],mag:[934,8,172,66],zarf:[0,0,0,0],haber:[0,0,0,0]};
 const sepetX=i=>sepetYer(i)[0],sepetY=()=>500+SY+(DY-SY)*.45,askiY=()=>SY*.6,askiX=()=>ADA.sag?-28:0;
 // Ada sağdaysa askı panosu küçülüp pencereyle adanın arasına girer.
 function askiYerine(){g.translate(0,askiY());if(ADA.sag){g.translate(1046,96);g.scale(.79,.79);g.translate(-1070,-96)}}
@@ -112,6 +112,8 @@ cv.addEventListener('pointerdown',e=>{
  if(G.panel){panelBas(p,e);return}
  if(G.ekran==='hikaye'){hikayeDokun(p);return}
  if(G.ekran==='sohbet'){sohbetDokun(p);return}
+ if(haberDokun(p))return;
+ for(const[b,e]of[['mag',{giris:1,ozet:1}],['zarf',{giris:1}]])if(e[G.ekran]&&ic(p,...BT[b])){Ses.cal('tikla');b==='mag'?magazaAc():panelAc('yenilik');return}
  if(G.ekran!=='yukleme')for(const b of ['defter','dur'])if(ic(p,...BT[b])){Ses.basla();Ses.cal('tikla');panelAc(b==='defter'?'defter':G.ekran==='oyun'?'durdur':'ayar');return}
  if(G.ekran==='ozet'&&ciftGec())return;
  if(G.ekran==='ozet'&&!G.cift&&ciftKalan().length&&ic(p,...CIF)){Ses.basla();ciftGonder();return}
@@ -124,7 +126,7 @@ cv.addEventListener('pointerdown',e=>{
  if(ic(p,...BT.gec)){G.gor=G.gor==='firin'?'dukkan':'firin';G.kayma=1;G.yazi=[];KES=null;Ses.cal('tikla');return}
  if(G.gor==='dukkan'){
   if(kesBas(p))return;
-  {const k=konusan();if(k){konusmaIlerle(k);return}}
+  {const k=konusan();if(k){if(!sozTamam(k))konusmaIlerle(k);return}}
   for(const m of G.must)if(m.soru&&m.gir>=.87&&!m.cik)for(const i of [0,1])if(ic(p,...soruAlan(m,i))){cevapla(m,!i);return}
   for(let i=0;i<G.raf.length;i++)if(sepetTuttu(p,i)){d.ne='mal';d.u=G.raf[i];d.kay='raf';d.i=i;Ses.cal('tikla');return}
   if(kutuTuttu(p)){sadakaVer();d=null;return}
@@ -249,6 +251,7 @@ function guncel(dt){
  Ses.sokakSesi(G.ekran==='giris'||G.ekran==='hikaye'&&G.hk?.i!==1?1:0);
  if(G.ekran!=='sohbet')G.bildirim=G.bildirim.filter((b,i)=>i>0||(b.o-=dt)>0);
  Ses.kahveSesi(G.ekran==='sohbet'?G.panel?.3:1:0);
+ muzikAyar();yenilikBak();
  if(G.panel){Ses.atesSesi(0);return}
  G.kayma=Math.max(0,G.kayma-dt*5);G.harcaSn=Math.max(0,(G.harcaSn||0)-dt);
  G.yazi=G.yazi.filter(y=>(y.o-=dt)>0);
@@ -275,6 +278,7 @@ function guncel(dt){
  const kap=G.t>AYAR.gunSuresi;G.sonraki-=dt;
  if(!kap&&G.sonraki<=0&&!konusan()&&G.must.length<(G.gun===1&&G.t<24?1:AYAR.maxMusteri)){gelsin();G.sonraki=rnd(4,8)*havaAra()}
  for(const m of G.must){m.gir=Math.min(1,m.gir+dt*1.6);if(m.cik){m.cik+=dt*(m.yavas?.34:.62);continue}
+  soylet(m);
   if(m.konusma)continue;
   if(m.huy)huyAdim(m);
   const ilk=G.gun===1&&G.gel<3?.45:1;m.kal-=dt*ilk*(1.3-G.gonul/170);

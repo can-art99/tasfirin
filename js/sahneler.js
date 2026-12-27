@@ -172,7 +172,8 @@ function ust(){const dk=360+cl(G.t/AYAR.gunSuresi)*720|0,o=US+UH/2+1;
  g.save();g.translate(x+34,o);if(G.gor==='firin')g.rotate(Math.PI);cizgi('M-10,-4L0,6L10,-4',4.6,'#fffaf0');g.restore()}
 // Defter ve durdur (oyun dışında ayarlar) düğmeleri
 function ustDugmeler(x0,disari){
- BT.defter[0]=x0;BT.dur[0]=x0+(disari?78:74);if(!disari)return seritDugme();
+ BT.defter.splice(0,4,x0,8,66,66);BT.dur.splice(0,4,x0+(disari?78:74),8,66,66);if(!disari)return seritDugme();
+ BT.mag.splice(0,4,934,8,172,66);{const[x,y,w,h]=BT.mag;kagit(x,y,w,h-8,16,'#fff3cf');g.save();g.translate(x+34,y+29);magazaIkon();g.restore();Y('Mağaza',x+106,y+30,25,INK);if(magazaYeni())nokta(x+w-4,y+6)}
  {const[x,y,w,h]=BT.defter,n=hazirSayi();kagit(x,y,w,h-8,16);g.save();g.translate(x+w/2,y+29);defterIkon();g.restore();if(n){boya(elips(x+w-5,y+7,13,13),'#d9604e',{g:0,w:2});Y(n+'',x+w-5,y+7,18,'#fffaf0')}}
  {const[x,y,w,h]=BT.dur;kagit(x,y,w,h-8,16);g.save();g.translate(x+w/2,y+29);if(disari)disliIkon();else for(const s of[-1,1])boya(kutu(s*8-5,-14,10,28,3),'#8fc0bb',{g:0,w:2.1});g.restore()}}
 function seritDugme(){

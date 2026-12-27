@@ -1,5 +1,5 @@
 /* ============ YÜKSELTMELER ============ */
-if(!G.yuk)G.yuk={};
+if(!G.yuk)G.yuk={};if(!G.yukG)G.yukG={};
 const yukVar=id=>!!G.yuk[id],yukAcik=id=>G.gun>AYAR.yukselt[id].gun,paraYaz=n=>String(Math.floor(n)).replace(/\B(?=(\d{3})+$)/g,'.');
 const gozYeri=()=>yukVar('goz')?AYAR.yukselt.goz.yer:AYAR.gozYeri,askiYeri=()=>yukVar('aski')?AYAR.yukselt.aski.yer:AYAR.askiYeri;
 const askiNokta=i=>[1112+(i%3)*56,yukVar('aski')?187+(i/3|0)*60:206+(i/3|0)*84];
@@ -9,7 +9,7 @@ const CAN_ESIK=1.1;
 function canCal(){Ses.cal('hazir');setTimeout(()=>{if(G.ekran==='oyun'&&!G.panel)Ses.cal('hazir')},260);if(G.gor==='firin')yaz('Yanmadan çıkar!',KX,fy(150),'#ffe08a')}
 function yukAl(id){const u=AYAR.yukselt[id];if(yukVar(id)||!yukAcik(id)||G.para<u.bedel)return;G.para-=u.bedel;G.yuk[id]=1;Ses.cal('para');if(id==='aski')katSil('dukkan');sakla()}
 // Bir yükseltmenin günü gelince sabah bir kez haber verilir.
-function yukHaber(){for(const id in AYAR.yukselt)if(!yukVar(id)&&G.gun===AYAR.yukselt[id].gun+1)bildir(AYAR.yukselt[id].ad+' açıldı','Ayarlar, Mağaza','yildiz')}
+function yukHaber(){for(const id in AYAR.yukselt)if(!yukVar(id)&&G.gun===AYAR.yukselt[id].gun+1)bildir(AYAR.yukselt[id].ad+' açıldı','Dokun, mağazaya git','yildiz','magaza')}
 
 /* ============ MAĞAZA ============ */
 // Gerçek paralı bölüm, App Store satın alması bağlanana kadar yalnız denemede görünür.
@@ -38,7 +38,9 @@ const benim=u=>parcalar(u).every(q=>MG.sahip.has(q.id));
 const deger=u=>u.d||u.id;
 const takili=u=>!u.hepsi&&parcalar(u).every(q=>q.tur==='sus'?TAK.sus.includes(deger(q)):TAK[q.tur]===deger(q));
 const gorunumTaze=()=>katSil('firin','dukkan','tezgah');
-function magazaAc(){if(!tlAcik())MG.sekme='yukselt';panelAc('magaza')}
+// Alınabilecek ve henüz bakılmamış yükseltme varsa düğmede nokta çıkar.
+const magazaYeni=()=>Object.keys(AYAR.yukselt).some(id=>yukAcik(id)&&!yukVar(id)&&!G.yukG[id]&&G.para>=AYAR.yukselt[id].bedel);
+function magazaAc(){for(const id in AYAR.yukselt)if(yukAcik(id)&&G.para>=AYAR.yukselt[id].bedel)G.yukG[id]=1;if(!tlAcik())MG.sekme='yukselt';panelAc('magaza')}
 function tak(u){for(const q of parcalar(u)){const v=deger(q);if(q.tur==='sus'){if(!TAK.sus.includes(v))TAK.sus=[...TAK.sus,v].slice(-2)}else TAK[q.tur]=v}gorunumTaze()}
 function cikar(u){for(const q of parcalar(u))if(q.tur==='sus')TAK.sus=TAK.sus.filter(v=>v!==deger(q));else TAK[q.tur]=null;gorunumTaze()}
 function onizle(u){
@@ -93,12 +95,13 @@ function kartCiz(u,x,y,w,h){
  const f=s?(a?'Takılı':'Senin'):tlYaz(u.fiyat),fw=s?78:104;sigdir(u.ad,x+14,y+h-24,23,w-fw-36,INK);
  boya(kutu(x+w-fw-10,y+h-43,fw,34,11),s?(a?'#9bd4be':'#e3eedd'):'#f6cf6a',{g:0,w:1.9});Y(f,x+w-fw/2-10,y+h-25,19,INK);
  alan(x,y,w,h,()=>u.hepsi?(s?0:MG.onay=u):onizle(u))}
+function canIkon(x,y,o){const e=olc;g.save();g.translate(x,y);g.scale(o,o);olc=o;cizgi('M0,-34L0,-24',4);boya(elips(0,20,6,6),'#c98a2e',{g:0,w:1.8});boya(P2('M-28,18C-18,10 -22,-22 0,-26C22,-22 18,10 28,18Z'),'#f0c465',{d:5,w:2.3});g.restore();olc=e}
 function yukseltCiz(x,y,w,h){
  Y('Oyunda kazandığın parayla alınır',x+34,y+34,24,'#8a5a48','left',600);boya(elips(x+w-150,y+34,14,14),'#f9d36b',{d:3,w:2.1});Y('₺',x+w-150,y+34,17,'#9a5a30');Y(paraYaz(G.para),x+w-126,y+35,27,INK,'left');
  const a=16,cw=(w-48-a)/2,kh=Math.min(190,(h-66-20-a)/2);
  Object.entries(AYAR.yukselt).forEach(([id,q],i)=>{const u={...q,id,ikon:YUK_IKON[id]},acik=yukAcik(id),X=x+24+(i%2)*(cw+a),Y0=y+64+(i>>1)*(kh+a),s=yukVar(id),t=kh-32;boya(kutu(X,Y0,cw,kh,16),s?'#e6f3e6':acik?'#fff6e4':'#efe6d8',{d:4,w:2.2});boya(kutu(X+16,Y0+16,t,t,14),acik||s?'#fbe3bd':'#e2d6c4',{g:0,w:1.9});
   g.save();if(!acik&&!s)g.globalAlpha=.45;
-  if(u.ikon==='can'){g.save();g.translate(X+16+t/2,Y0+16+t/2);g.scale(1.5,1.5);olc=1.5;cizgi('M0,-34L0,-24',4);boya(elips(0,20,6,6),'#c98a2e',{g:0,w:1.8});boya(P2('M-28,18C-18,10 -22,-22 0,-26C22,-22 18,10 28,18Z'),'#f0c465',{d:5,w:2.3});g.restore();olc=1}
+  if(u.ikon==='can')canIkon(X+16+t/2,Y0+16+t/2,1.5);
   else if(u.id==='goz'){ikon('somun',X+16+t/2,Y0+16+t*.34,t/92);ikon('somun',X+16+t/2,Y0+16+t*.7,t/92)}else ikon(u.ikon,X+16+t/2,Y0+16+t/2,t/84);
   g.restore();
   const tx=X+t+36;sigdir(u.ad,tx,Y0+34,29,cw-t-52,INK);sigdir(u.alt,tx,Y0+66,21,cw-t-52,'#8d6a5c','left',600);
