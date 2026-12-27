@@ -12,9 +12,15 @@ def dene(f, *a, **k):
     except Hata as e:
         if " 404" in str(e): return {}
         raise
-# Uygulamanın satışa açık olduğu ülkeler. Henüz seçilmediyse önce uygulamanın sayfasında seçilmeli.
-av = call("GET", f"/apps/{app}/appAvailabilityV2")["data"]["id"]
-ulke = [x["relationships"]["territory"]["data"]["id"] for x in call("GET", f"/v2/appAvailabilities/{av}/territoryAvailabilities", limit=200, include="territory")["data"] if x["attributes"]["available"]]
+# Uygulamanın satışa açık olduğu ülkeler. Uygulamada henüz seçilmediyse bütün ülkeler: ürün zaten yalnızca uygulamanın olduğu ülkede satılır.
+try:
+    av = call("GET", f"/apps/{app}/appAvailabilityV2")["data"]["id"]
+    ulke = [x["relationships"]["territory"]["data"]["id"] for x in call("GET", f"/v2/appAvailabilities/{av}/territoryAvailabilities", limit=200, include="territory")["data"] if x["attributes"]["available"]]
+except Hata as e:
+    if " 404" not in str(e): raise
+    ulke = []
+if not ulke: ulke = [x["id"] for x in call("GET", "/territories", limit=200)["data"]]; print("Uygulamanın ülkeleri seçilmemiş, bütün ülkeler kullanılıyor")
+print("Ülke sayısı", len(ulke))
 var = {x["attributes"]["productId"]: x for x in call("GET", f"/apps/{app}/inAppPurchasesV2", limit=200)["data"]}
 for u in URUN:
     kod, ad, acik, tl = u["kod"], u["ad"], u["acik"], u["tl"]; pid = f"{BUNDLE}.{kod}"; tur = BOLUM[u["tur"]]
