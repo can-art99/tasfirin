@@ -1,10 +1,13 @@
 Yenilikler
-• Ayarlar'a Mağaza geldi. Dört yükseltme oyun parasıyla alınır: fırın çanı (15. gün bitince), geniş askı (20), büyük odun (25), ikili göz (30).
-• Gün uzadı: dükkân artık 06:00'dan 18:00'e kadar açık.
-• Tahinli çöreğe sürülen yumurta kenardan taşmıyor.
-• Uygulamayı arka plana alıp dönünce ilk dokunuşta ses geri geliyor.
+• Yeni giriş ekranı: Defter ve Mağaza altta, gönül ve para üstte.
+• "Fırında yeni ne var?" penceresi ve içinde 100 ₺ hediye. Zarfa dokununca yeniden açılır.
+• Gün sonunda da Mağaza düğmesi var.
+• Sözler harf harf yazılıyor, müşteriler ve kahvedekiler hafifçe mırıldanıyor.
+• Kahvede müzik yerine çay kaşığı, zar ve soba sesi var.
+• Düğme, odun, ateş, zil, satış, bahşiş ve kapı sesleri yenilendi.
+• Müzik girişte açık, çalışırken kısık. Ekranlar yumuşak geçiyor.
 
 Lütfen dene
-• Arka plana alıp dön, ses geliyor mu?
-• Günün süresi nasıl: uygun mu, uzun mu?
-• 15. günü geçtiysen Mağaza'dan fırın çanını al, yanmadan önce uyarıyor mu?
+• Müzik, mırıltı ve efektlerin dengesi nasıl?
+• Yazının akış hızı iyi mi?
+• Uygulamayı arka plana alıp dön, ses geliyor mu?

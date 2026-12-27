@@ -187,7 +187,7 @@ function birak(e){if(!d||e.pointerId!==d.id)return;const k=d,p=yerel(e),tik=Math
  if(k.ne==='sekil'){if(tik&&k.bosta&&G.alet)G.alet=null;return}
  if(k.ne==='katla'){if(t&&katlaVar(t)&&ic(p,...BITTI))hamurKatla(t);return}
  if(k.ne==='alet'){aletBitir(t,k,tik);return}
- if(k.ne==='bitti'&&t&&ic(p,...BITTI)){t.bitti=!t.bitti;G.alet=null;Ses.cal(t.bitti?'hazir':'tikla');return}
+ if(k.ne==='bitti'&&t&&ic(p,...BITTI)){t.bitti=!t.bitti;G.alet=null;Ses.cal('tikla');return}
  if(k.ne==='geri'&&G.tez&&ic(p,...GERI)){if(G.tez.gecmis.length){geriAl(G.tez);Ses.cal('tikla')}return}
  if(k.ne==='hamur'){if(tik||p.y<BANT.y&&p.x<SAG+14){
   // El sürülmemiş hamur değiştirilirse eskisi banda döner, ikinci kez para düşmez.
