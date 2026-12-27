@@ -38,7 +38,7 @@ const SES_DOSYA={tikla:'ses/tikla.m4a',hamur:'ses/hamur.m4a',cizik:'ses/cizik.m4
   ates:'ses/ates.m4a',   // fırın ateşi, döngüde çalar
   sokak:'ses/sokak.m4a', // giriş ekranında martı ve dalga, döngüde çalar
   kahve:'ses/kahve.m4a', // kıraathane: çay kaşığı, zar ve taş, çaydanlık, soba, döngüde çalar
-  miril1:null,miril2:null, // masadakilerin mırıltısı, sesi henüz seçilmedi
+  miril1:'ses/miril1.m4a',miril2:'ses/miril2.m4a', // söz açılınca kısa mırıltı, her dosyada 3,2 saniye arayla sekiz parça
   muzik:'ses/muzik.m4a'  // arka plan müziği, döngüde çalar
 };
 // Her sesin kendi düzeyi (1 tam ses). Sık çalanlar biraz kısık.

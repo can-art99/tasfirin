@@ -25,6 +25,7 @@ M4A dosyaları. Aşağıda ayrıca belirtilenler dışında Erol Can'ın üretti
 | `konusma` | Konuşma balonu ilerleyince |
 | `kepenk` | Hikâyede kepenk kalkınca |
 | `kahve` | Kıraathanede: çay kaşığı, zar ve taş, çaydanlık, soba, döngü |
+| `miril1`, `miril2` | Kıraathanede söz açılınca kısa mırıltı, 3,2 saniye arayla sekiz parça (kodla üretildi) |
 | `sokak` | Giriş ekranında martı ve dalga, döngü |
 
 ## Hazır kayıtlardan kurgulananlar
