@@ -24,7 +24,7 @@ function hediyeKutu(){boya(kutu(-20,-8,40,26,3),'#e2604c',{d:3,w:2.1});boya(kutu
 /* ---- giriş ekranı: üstte durum, altta düğmeler ---- */
 function girisDugme(){
  const sx=W-76,pw=172,px=sx-86-pw,hx=px-136,kose=(x,f)=>{kagit(x,10,62,54,16);g.save();g.translate(x+31,37);f();g.restore()};
- kagit(hx,10,124,54,16);ikon('kalp',hx+32,37,.62);Y(Math.round(G.gonul)+'',hx+78,38,28,INK);
+ kagit(hx,10,124,54,16);ikon('kalp',hx+32,37,.62);BT.gonul.splice(0,4,hx-4,6,132,62);Y(Math.round(G.gonul)+'',hx+78,38,28,INK);
  kagit(px,10,pw,54,16);boya(elips(px+30,37,15,15),'#f9d36b',{d:3,w:2.1});Y('₺',px+30,37,18,'#9a5a30');sigdir(paraYaz(G.para),px+100,38,28,120,INK,'center');
  kose(sx,disliIkon);BT.dur.splice(0,4,sx-4,6,70,64);kose(sx-74,zarfIkon);BT.zarf.splice(0,4,sx-78,6,70,64);if(yenilikOkunmadi())nokta(sx-15,15);
  const n=hazirSayi();
@@ -67,6 +67,7 @@ function sozTamam(m){if(harfSay(m)>=m.soz.length)return false;m.yz=undefined;ret
 
 /* ---- müzik düzeyi ---- */
 function muzikAyar(){
+ Ses.ezgiBak();
  const M=AYAR.muzikYer,e=G.ekran;if(e==='yukleme'||e==='sohbet')return;
  let k=e==='oyun'?M[G.gor]:M[e]||1;if(e==='oyun'&&konusan())k*=M.konusan;Ses.muzikYeri(k)}
 

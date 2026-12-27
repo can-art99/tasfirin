@@ -26,7 +26,7 @@ const Ses={ac:null,acik:true,buf:{},son:{},
  },
  // iPhone uygulama arkadayken sesi keser, dönünce eski ses hattı çalışıyor görünüp susabilir. İlk dokunuşta hat baştan kurulur, yüklü sesler kalır.
  yenile(){
-  this.tazele=false;const eski=this.ac;this.ac=null;this.m=this.mz=this.ates=this.sk=this.kv=this.mr=null;this.kvde=false;this.son={};this.acik=true;
+  this.tazele=false;const eski=this.ac;this.ac=null;this.m=this.mz=this.ates=this.sk=this.kv=this.mr=null;this.kvde=false;this.mzBek=0;this.son={};this.acik=true;
   try{eski?.close?.()?.catch(()=>{})}catch(_){}
  },
  kur(){
@@ -50,6 +50,9 @@ const Ses={ac:null,acik:true,buf:{},son:{},
  kahveSesi(v){
   if(!this.ac||!this.kv)return;const t=this.ac.currentTime;
   try{this.kv.gain.setTargetAtTime(v*SES_DUZEY.kahve,t,.5);if(this.kvde!==!!v){this.kvde=!!v;if(!v)this.sus();this.duzey(.4)}}catch(_){}},
+ // Gün sonu ezgisi çalarken müzik susar, ezgi bitince yavaşça döner.
+ ezgi(k,sn){this.cal(k);if(!this.ac||!this.buf[k]||!G.ses.efekt)return;this.mzBek=this.ac.currentTime+sn;this.duzey(.12)},
+ ezgiBak(){if(this.mzBek&&this.ac&&this.ac.currentTime>this.mzBek){this.mzBek=0;this.duzey(.9)}},
  // Ekrana göre müzik düzeyi, geçişi yavaştır.
  muzikYeri(k){if(!this.mz||this.mzK===k)return;this.mzK=k;this.duzey(.7)},
  // Konuşan kişi sözü okunurken mırıldanır. Her kişinin sesi ve kalınlığı aynı kalır.
@@ -91,7 +94,7 @@ const Ses={ac:null,acik:true,buf:{},son:{},
  // Ayarlardaki ses düzeyi
  duzey(gec=.08){
   if(!this.m)return;const t=this.ac.currentTime;
-  try{this.m.gain.setTargetAtTime(.9*G.ses.efekt,t,.05);this.mz.gain.setTargetAtTime(this.kvde?0:AYAR.muzikSesi*G.ses.muzik*(this.mzK||1),t,gec)}catch(hata){this.devreDisi(hata)}
+  try{this.m.gain.setTargetAtTime(.9*G.ses.efekt,t,.05);this.mz.gain.setTargetAtTime(this.kvde||this.mzBek?0:AYAR.muzikSesi*G.ses.muzik*(this.mzK||1),t,gec)}catch(hata){this.devreDisi(hata)}
  }
 };
 

@@ -77,7 +77,11 @@ function gorevTazele(){
 const kalanSure=()=>{const t=new Date(),s=86400-(t.getHours()*3600+t.getMinutes()*60+t.getSeconds());return [s/3600,s/60%60,s%60].map(v=>String(v|0).padStart(2,'0')).join(':')};
 const gorevler=()=>{gorevTazele();return G.gorev.l.map((i,j)=>{const q=GOREV[i],n=Math.min(q.n,G.gorev.say[q.k]||0);return {...q,j,var:n,bitti:n>=q.n,alindi:G.gorev.al.includes(j)}})};
 const basarim=b=>{const t=G.bas[b.id]||0,son=t>=b.b.length,hedef=b.b[Math.min(t,b.b.length-1)];return {t,son,hedef,var:Math.min(hedef,Math.floor(G.top[b.k]||0)),hazir:!son&&(G.top[b.k]||0)>=hedef}};
-const hazirSayi=()=>BASARIM.filter(b=>basarim(b).hazir).length+gorevler().filter(q=>q.bitti&&!q.alindi).length+alinabilir().filter(t=>G.para>=KALEM[t].bedel).length;
+const hazirSayi=()=>BASARIM.filter(b=>basarim(b).hazir).length+gorevler().filter(q=>q.bitti&&!q.alindi).length+alinabilir().filter(t=>G.para>=KALEM[t].bedel).length+(isHediyesi()?1:0);
+// Günün dört işi de bitince defterde küçük bir hediye çıkar, günde bir kez alınır.
+const IS_HEDIYE=50,isHediyesi=()=>!G.gorev?.hep&&gorevler().every(q=>q.bitti);
+function isHediyeAl(){if(!isHediyesi())return;G.gorev.hep=1;isHediyeSn=G.sn;odulAl(IS_HEDIYE)}
+let isHediyeSn=-9;
 const basamak=t=>['I','II','III'][Math.min(2,t)];
 const bildir=(ust,alt,ikon='yildiz',git)=>G.bildirim.push({ust,alt,ikon,git,o:git?5:3.4,sure:git?5:3.4});
 
@@ -87,7 +91,7 @@ function say(k,n=1){
   const once=G.top[k]||0,son=G.top[k]=once+n;
   for(const b of BASARIM)if(b.k===k)b.b.forEach((h,i)=>{if(once<h&&son>=h){bildir('Başarım kazanıldı',b.ad+' '+basamak(i));Ses.cal('hazir')}});
   const g0n=G.gorev.say[k]||0,g1=G.gorev.say[k]=g0n+n;
-  G.gorev.l.forEach(i=>{const q=GOREV[i];if(q.k===k&&g0n<q.n&&g1>=q.n){bildir('Görev tamam',q.ad);Ses.cal('hazir')}});
+  G.gorev.l.forEach(i=>{const q=GOREV[i];if(q.k===k&&g0n<q.n&&g1>=q.n){bildir('Görev tamam',q.ad);Ses.cal('hazir');if(isHediyesi())bildir('Bütün işler bitti','Defterde hediyen var')}});
 }
 function odulAl(n){G.para+=n;Ses.cal('para');sakla()}
 function basarimAl(b){const q=basarim(b);if(!q.hazir)return;G.bas[b.id]=q.t+1;odulAl(ODUL[q.t])}
