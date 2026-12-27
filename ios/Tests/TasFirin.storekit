@@ -1,0 +1,552 @@
+{
+  "appPolicies": {
+    "eula": "",
+    "policies": [
+      {
+        "locale": "en_US",
+        "policyText": "",
+        "policyURL": ""
+      }
+    ]
+  },
+  "identifier": "54415346",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "99.99",
+      "familyShareable": false,
+      "internalID": "7A100000",
+      "localizations": [
+        {
+          "description": "Dükkân, fırın ve tezgâh birlikte değişir",
+          "displayName": "İznik paketi",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.paket.iznik",
+      "referenceName": "İznik paketi",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "99.99",
+      "familyShareable": false,
+      "internalID": "7A100001",
+      "localizations": [
+        {
+          "description": "Dükkân, fırın ve tezgâh birlikte değişir",
+          "displayName": "Köy paketi",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.paket.koy",
+      "referenceName": "Köy paketi",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "99.99",
+      "familyShareable": false,
+      "internalID": "7A100002",
+      "localizations": [
+        {
+          "description": "Dükkân, fırın ve tezgâh birlikte değişir",
+          "displayName": "Ramazan paketi",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.paket.ramazan",
+      "referenceName": "Ramazan paketi",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "99.99",
+      "familyShareable": false,
+      "internalID": "7A100003",
+      "localizations": [
+        {
+          "description": "Dükkân, fırın ve tezgâh birlikte değişir",
+          "displayName": "Sahil paketi",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.paket.sahil",
+      "referenceName": "Sahil paketi",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "299.99",
+      "familyShareable": false,
+      "internalID": "7A100004",
+      "localizations": [
+        {
+          "description": "Mağazadaki bütün görünümler bir arada",
+          "displayName": "Hepsi bir arada",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.paket.hepsi",
+      "referenceName": "Hepsi bir arada",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "49.99",
+      "familyShareable": false,
+      "internalID": "7A100005",
+      "localizations": [
+        {
+          "description": "Dükkânın duvarı, tezgâhı ve örtüsü değişir",
+          "displayName": "İznik Çinisi görünümü",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.tema.iznik",
+      "referenceName": "İznik Çinisi görünümü",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "49.99",
+      "familyShareable": false,
+      "internalID": "7A100006",
+      "localizations": [
+        {
+          "description": "Dükkânın duvarı, tezgâhı ve örtüsü değişir",
+          "displayName": "Köy Evi görünümü",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.tema.koy",
+      "referenceName": "Köy Evi görünümü",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "49.99",
+      "familyShareable": false,
+      "internalID": "7A100007",
+      "localizations": [
+        {
+          "description": "Dükkânın duvarı, tezgâhı ve örtüsü değişir",
+          "displayName": "Ramazan Akşamı görünümü",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.tema.ramazan",
+      "referenceName": "Ramazan Akşamı görünümü",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "49.99",
+      "familyShareable": false,
+      "internalID": "7A100008",
+      "localizations": [
+        {
+          "description": "Dükkânın duvarı, tezgâhı ve örtüsü değişir",
+          "displayName": "Sahil Kasabası görünümü",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.tema.sahil",
+      "referenceName": "Sahil Kasabası görünümü",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "39.99",
+      "familyShareable": false,
+      "internalID": "7A100009",
+      "localizations": [
+        {
+          "description": "Fırının taşları ve kemeri değişir",
+          "displayName": "Çinili fırın",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.firin.cini",
+      "referenceName": "Çinili fırın",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "39.99",
+      "familyShareable": false,
+      "internalID": "7A10000A",
+      "localizations": [
+        {
+          "description": "Fırının taşları ve kemeri değişir",
+          "displayName": "Taş köy fırını",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.firin.tas",
+      "referenceName": "Taş köy fırını",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "39.99",
+      "familyShareable": false,
+      "internalID": "7A10000B",
+      "localizations": [
+        {
+          "description": "Fırının taşları ve kemeri değişir",
+          "displayName": "Bakır fırın",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.firin.bakir",
+      "referenceName": "Bakır fırın",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "39.99",
+      "familyShareable": false,
+      "internalID": "7A10000C",
+      "localizations": [
+        {
+          "description": "Fırının taşları ve kemeri değişir",
+          "displayName": "Kara tuğla fırın",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.firin.kara",
+      "referenceName": "Kara tuğla fırın",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "39.99",
+      "familyShareable": false,
+      "internalID": "7A10000D",
+      "localizations": [
+        {
+          "description": "Fırının taşları ve kemeri değişir",
+          "displayName": "Beyaz tuğla fırın",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.firin.sahil",
+      "referenceName": "Beyaz tuğla fırın",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "7A10000E",
+      "localizations": [
+        {
+          "description": "Fırın küreğinin görünümü değişir",
+          "displayName": "Oymalı ceviz kürek",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.kurek.ceviz",
+      "referenceName": "Oymalı ceviz kürek",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "7A10000F",
+      "localizations": [
+        {
+          "description": "Fırın küreğinin görünümü değişir",
+          "displayName": "Delikli metal kürek",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.kurek.metal",
+      "referenceName": "Delikli metal kürek",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "7A100010",
+      "localizations": [
+        {
+          "description": "Fırın küreğinin görünümü değişir",
+          "displayName": "Boyalı kürek",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.kurek.boyali",
+      "referenceName": "Boyalı kürek",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "7A100011",
+      "localizations": [
+        {
+          "description": "Fırın küreğinin görünümü değişir",
+          "displayName": "Yuvarlak kürek",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.kurek.yuvarlak",
+      "referenceName": "Yuvarlak kürek",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "7A100012",
+      "localizations": [
+        {
+          "description": "Tezgâhtaki yazarkasa değişir",
+          "displayName": "Pirinç antika kasa",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.kasa.pirinc",
+      "referenceName": "Pirinç antika kasa",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "7A100013",
+      "localizations": [
+        {
+          "description": "Tezgâhtaki yazarkasa değişir",
+          "displayName": "Ahşap çekmeceli kasa",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.kasa.ahsap",
+      "referenceName": "Ahşap çekmeceli kasa",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "7A100014",
+      "localizations": [
+        {
+          "description": "Tezgâhtaki yazarkasa değişir",
+          "displayName": "Pastel retro kasa",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.kasa.pastel",
+      "referenceName": "Pastel retro kasa",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "7A100015",
+      "localizations": [
+        {
+          "description": "Ürünlerin durduğu sepetler değişir",
+          "displayName": "Kareli hasır sepet",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.sepet.hasir",
+      "referenceName": "Kareli hasır sepet",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "7A100016",
+      "localizations": [
+        {
+          "description": "Ürünlerin durduğu sepetler değişir",
+          "displayName": "Bakır tepsi",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.sepet.tepsi",
+      "referenceName": "Bakır tepsi",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "7A100017",
+      "localizations": [
+        {
+          "description": "Ürünlerin durduğu sepetler değişir",
+          "displayName": "Ahşap kasa sepet",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.sepet.kasa",
+      "referenceName": "Ahşap kasa sepet",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "7A100018",
+      "localizations": [
+        {
+          "description": "Ürünlerin durduğu sepetler değişir",
+          "displayName": "Çinili tabak",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.sepet.tabak",
+      "referenceName": "Çinili tabak",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "19.99",
+      "familyShareable": false,
+      "internalID": "7A100019",
+      "localizations": [
+        {
+          "description": "Tezgâhın köşesine konan süs",
+          "displayName": "Eski radyo",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.sus.radyo",
+      "referenceName": "Eski radyo",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "19.99",
+      "familyShareable": false,
+      "internalID": "7A10001A",
+      "localizations": [
+        {
+          "description": "Tezgâhın köşesine konan süs",
+          "displayName": "Semaver",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.sus.semaver",
+      "referenceName": "Semaver",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "19.99",
+      "familyShareable": false,
+      "internalID": "7A10001B",
+      "localizations": [
+        {
+          "description": "Tezgâhın köşesine konan süs",
+          "displayName": "Gramofon",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.sus.gramofon",
+      "referenceName": "Gramofon",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "19.99",
+      "familyShareable": false,
+      "internalID": "7A10001C",
+      "localizations": [
+        {
+          "description": "Tezgâhın köşesine konan süs",
+          "displayName": "Çiçekli vazo",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.sus.vazo",
+      "referenceName": "Çiçekli vazo",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "19.99",
+      "familyShareable": false,
+      "internalID": "7A10001D",
+      "localizations": [
+        {
+          "description": "Tezgâhın köşesine konan süs",
+          "displayName": "Minyatür vapur",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.sus.vapur",
+      "referenceName": "Minyatür vapur",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "19.99",
+      "familyShareable": false,
+      "internalID": "7A10001E",
+      "localizations": [
+        {
+          "description": "Tezgâhın köşesine konan süs",
+          "displayName": "Kar küresi",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.sus.kure",
+      "referenceName": "Kar küresi",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "39.99",
+      "familyShareable": false,
+      "internalID": "7A10001F",
+      "localizations": [
+        {
+          "description": "Kasanın yanında oturan dükkân kedisi",
+          "displayName": "Sarman kedi",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.kedi.sarman",
+      "referenceName": "Sarman kedi",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "39.99",
+      "familyShareable": false,
+      "internalID": "7A100020",
+      "localizations": [
+        {
+          "description": "Kasanın yanında oturan dükkân kedisi",
+          "displayName": "Tekir kedi",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.kedi.tekir",
+      "referenceName": "Tekir kedi",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "39.99",
+      "familyShareable": false,
+      "internalID": "7A100021",
+      "localizations": [
+        {
+          "description": "Kasanın yanında oturan dükkân kedisi",
+          "displayName": "Van kedisi",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.kedi.van",
+      "referenceName": "Van kedisi",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "39.99",
+      "familyShareable": false,
+      "internalID": "7A100022",
+      "localizations": [
+        {
+          "description": "Kasanın yanında oturan dükkân kedisi",
+          "displayName": "Kara kedi",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.tasfirin.kedi.kara",
+      "referenceName": "Kara kedi",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "tr",
+    "_storefront": "TUR",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

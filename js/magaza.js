@@ -12,10 +12,10 @@ function yukAl(id){const u=AYAR.yukselt[id];if(yukVar(id)||!yukAcik(id)||G.para<
 function yukHaber(){for(const id in AYAR.yukselt)if(!yukVar(id)&&G.gun===AYAR.yukselt[id].gun+1)bildir(AYAR.yukselt[id].ad+' açıldı','Dokun, mağazaya git','yildiz','magaza')}
 
 /* ============ MAĞAZA ============ */
-// Gerçek paralı bölüm, App Store satın alması bağlanana kadar yalnız denemede görünür.
-const tlAcik=()=>!!window.MAGAZA_TEST;
+// Gerçek paralı bölüm yalnız iPhone uygulamasında (App Store köprüsü varsa) ve deneme sayfasında görünür.
+const tlAcik=()=>!!(window.MAGAZA_TEST||Satis.kopru());
 // Görünüm sekmesi gerçek parayla (TL), Yükseltmeler oyun parasıyla (₺) satılır.
-// Fiyatlar örnektir. Uygulamada App Store'un verdiği fiyat yazılacak.
+// Buradaki fiyatlar ürünler açılırken kullanılır. Uygulamada App Store'un verdiği fiyat yazar.
 const SATILIK=[
  {id:'p-iznik',tur:'paket',ad:'İznik paketi',fiyat:99.99,parca:['iznik','f-cini','k-boyali','s-tabak']},
  {id:'p-koy',tur:'paket',ad:'Köy paketi',fiyat:99.99,parca:['koy','f-tas','k-ceviz','s-hasir']},
@@ -34,15 +34,46 @@ const YUK_IKON={goz:'somun',odun:'odun',can:'can',aski:'poset'};
 const MG={sekme:'gorunum',bolum:'paket',sahip:new Set(),on:null,onay:null,gor:null,sahne:'dukkan'};
 const urunBul=id=>SATILIK.find(u=>u.id===id),tlYaz=n=>n.toFixed(2).replace('.',',')+' TL';
 const parcalar=u=>u.hepsi?SATILIK.filter(q=>q.tur!=='paket'):u.parca?u.parca.map(urunBul):[u];
+/* ---- App Store: iPhone'da ios/TasFirin/Magaza.swift ile konuşur. Ödeme ve kart Apple'dadır, oyun yalnız neyin alındığını öğrenir. ---- */
+const Satis={
+ fiyat:{},alinan:[],durum:'bekle',isle:null,not:'',nt:-1e9,
+ kopru:()=>window.webkit?.messageHandlers?.satis,
+ kod:u=>'com.canart99.tasfirin.'+(u.tur==='paket'?'paket.'+u.id.slice(2):u.tur+'.'+deger(u)),
+ gonder(is,kod=''){this.kopru()?.postMessage({is,kod})},
+ soyle(t){this.not=t;this.nt=performance.now()},
+ yazi(){return this.isle?METIN_SATIS.acilis:performance.now()-this.nt<6000?this.not:''},
+ yaz(u){if(!this.kopru())return tlYaz(u.fiyat);const f=this.fiyat[this.kod(u)];return f?f.replace(/^₺\s?(.+)$/,'$1 TL'):this.durum==='bekle'?'...':'Kapalı'},
+ basla(){if(!this.kopru())return;this.oku();this.gonder('ac')},
+ tazele(){if(this.kopru()&&this.durum!=='hazir'){this.durum='bekle';this.gonder('urunler')}},
+ al(u){if(this.isle)return;if(!this.kopru())return satinAl(u);const k=this.kod(u);
+  if(!this.fiyat[k]){this.soyle(this.durum==='bekle'?METIN_SATIS.bekle:METIN_SATIS.yok);this.tazele();return}
+  this.isle=k;this.gonder('al',k)},
+ geri(){if(this.isle)return;if(!this.kopru())return this.soyle(METIN_SATIS.geri);this.isle='geri';this.gonder('geri')},
+ // iPhone'dan gelenler
+ urunler(l){for(const[k,f]of l)this.fiyat[k]=f;this.durum=l.length?'hazir':'yok'},
+ hak(l){this.alinan=l;MG.sahip=new Set(SATILIK.filter(u=>l.includes(this.kod(u))).flatMap(u=>[u.id,...parcalar(u).map(q=>q.id)]));
+  // İade edilen ya da bu hesapta olmayan parça dükkândan kalkar.
+  const var_=(tur,v)=>SATILIK.some(u=>u.tur===tur&&deger(u)===v&&MG.sahip.has(u.id));let degisti=false;
+  for(const k of['tema','firin','kurek','kasa','sepet','kedi'])if(TAK[k]&&!var_(k,TAK[k])){TAK[k]=null;degisti=true}
+  const s=TAK.sus.filter(v=>var_('sus',v));if(s.length!==TAK.sus.length){TAK.sus=s;degisti=true}
+  if(degisti)gorunumTaze();this.sakla()},
+ sonuc(kod,d){this.isle=null;
+  if(d==='oldu'){const u=SATILIK.find(q=>this.kod(q)===kod);MG.onay=null;Ses.cal('para');this.soyle(METIN_SATIS.oldu);if(u&&!u.hepsi)tak(u)}
+  else this.soyle(METIN_SATIS[d]??METIN_SATIS.hata)},
+ // Takılanlar ve son bilinen haklar, oyun kaydından ayrı durur. İlerleme sıfırlansa da kaybolmaz.
+ sakla(){if(this.kopru())try{localStorage.setItem(GORUNUM_KAYIT,JSON.stringify({tak:TAK,hak:this.alinan}))}catch(e){}},
+ oku(){try{const q=JSON.parse(localStorage.getItem(GORUNUM_KAYIT));if(!q)return;Object.assign(TAK,q.tak);TAK.sus=q.tak?.sus||[];this.hak(q.hak||[])}catch(e){}}};
+const GORUNUM_KAYIT='tasfirin-gorunum';
+const METIN_SATIS={acilis:'App Store açılıyor...',bekle:'Fiyatlar geliyor, bir an bekle',yok:'App Store\'a ulaşılamadı, internetini kontrol et',oldu:'Hayrını gör, senin oldu',vazgecti:'',bekliyor:'Onay bekleniyor, gelince kendiliğinden açılır',geri:'Satın aldıkların geri geldi',geriyok:'Bu hesapta satın alım bulunamadı',hata:'Satın alma tamamlanamadı, biraz sonra dene'};
 const benim=u=>parcalar(u).every(q=>MG.sahip.has(q.id));
 const deger=u=>u.d||u.id;
 const takili=u=>!u.hepsi&&parcalar(u).every(q=>q.tur==='sus'?TAK.sus.includes(deger(q)):TAK[q.tur]===deger(q));
 const gorunumTaze=()=>katSil('firin','dukkan','tezgah');
 // Alınabilecek ve henüz bakılmamış yükseltme varsa düğmede nokta çıkar.
 const magazaYeni=()=>Object.keys(AYAR.yukselt).some(id=>yukAcik(id)&&!yukVar(id)&&!G.yukG[id]&&G.para>=AYAR.yukselt[id].bedel);
-function magazaAc(){for(const id in AYAR.yukselt)if(yukAcik(id)&&G.para>=AYAR.yukselt[id].bedel)G.yukG[id]=1;if(!tlAcik())MG.sekme='yukselt';panelAc('magaza')}
-function tak(u){for(const q of parcalar(u)){const v=deger(q);if(q.tur==='sus'){if(!TAK.sus.includes(v))TAK.sus=[...TAK.sus,v].slice(-2)}else TAK[q.tur]=v}gorunumTaze()}
-function cikar(u){for(const q of parcalar(u))if(q.tur==='sus')TAK.sus=TAK.sus.filter(v=>v!==deger(q));else TAK[q.tur]=null;gorunumTaze()}
+function magazaAc(){for(const id in AYAR.yukselt)if(yukAcik(id)&&G.para>=AYAR.yukselt[id].bedel)G.yukG[id]=1;Satis.tazele();if(!tlAcik())MG.sekme='yukselt';panelAc('magaza')}
+function tak(u){for(const q of parcalar(u)){const v=deger(q);if(q.tur==='sus'){if(!TAK.sus.includes(v))TAK.sus=[...TAK.sus,v].slice(-2)}else TAK[q.tur]=v}gorunumTaze();Satis.sakla()}
+function cikar(u){for(const q of parcalar(u))if(q.tur==='sus')TAK.sus=TAK.sus.filter(v=>v!==deger(q));else TAK[q.tur]=null;gorunumTaze();Satis.sakla()}
 function onizle(u){
  const o={};for(const q of parcalar(u)){const v=deger(q);if(q.tur==='sus')o.sus=TAK.sus.includes(v)?TAK.sus:[...TAK.sus,v].slice(-2);else o[q.tur]=v}
  ONIZ=o;MG.on=u;MG.sahne=u.tur==='firin'||u.tur==='kurek'?'firin':'dukkan';gorunumTaze()}
@@ -79,12 +110,14 @@ function magazaCiz(){
  if(tlAcik())[['gorunum','Görünüm'],['yukselt','Yükseltmeler']].forEach(([id,s],i)=>{const X=x+346+i*226,a=MG.sekme===id;boya(kutu(X,y+14,214,52,15),a?'#e98568':'#fff6e4',{d:4,w:2.2});Y(s,X+107,y+41,26,a?'#fffaf0':INK);alan(X,y+8,214,64,()=>MG.sekme=id)});
  const kx=x+w-82;dgm('',kx,y+12,62,58,()=>panelKapat(),{r:16});cizgi(`M${kx+22},${y+29}l18,18m0,-18l-18,18`,6,'#fffaf0');
  if(MG.sekme==='yukselt')yukseltCiz(x,y+80,w,h-80);else gorunumCiz(x,y+80,w,h-80);
- if(MG.onay)onayCiz()}
+ satisYazi();if(MG.onay)onayCiz()}
+// Satın almanın durumu, altta kısa bir şeritte
+function satisYazi(){const n=Satis.yazi();if(!n||MG.onay)return;g.font='700 22px "Baloo 2",sans-serif';const w=g.measureText(n).width+48;boya(kutu(W/2-w/2,H-60,w,44,14),'#3d5c5b',{g:0,w:2.2});Y(n,W/2,H-38,22,'#fffaf0','center',700)}
 function gorunumCiz(x,y,w,h){
  const ar=6,ch=Math.min(58,(h-28-46-ar*8)/8);
  BOLUM.forEach(([id,s],i)=>{const Y0=y+14+i*(ch+ar),a=MG.bolum===id;boya(kutu(x+20,Y0,206,ch,13),a?'#8fc9bd':'#fff3dd',{g:a?1:0,d:4,w:a?2.3:1.6});sigdir(s,x+40,Y0+ch/2+1,25,170,INK);
   if(SATILIK.some(u=>u.tur===id&&id!=='paket'&&takili(u)))tikliRozet(x+206,Y0+ch/2);alan(x+20,Y0-3,206,ch+6,()=>MG.bolum=id)});
- Y('Satın alımları geri yükle',x+123,y+h-30,17,'#8a5a48','center',700);alan(x+20,y+h-52,206,44,()=>bildir('Geri yüklendi','Aldığın parçalar burada','yildiz'));
+ Y('Satın alımları geri yükle',x+123,y+h-30,17,'#8a5a48','center',700);alan(x+20,y+h-52,206,44,()=>Satis.geri());
  cizgi(`M${x+246},${y+12}L${x+246},${y+h-14}`,1.6,'#e7cfae');
  const l=SATILIK.filter(u=>u.tur===MG.bolum),X=x+262,B=w-262-20,a=14,cw=(B-a*2)/3,kh=Math.min(300,(h-28-a)/2),toplam=kh*2+a,Y0=y+Math.max(14,(h-toplam)/2);
  l.forEach((u,i)=>kartCiz(u,X+(i%3)*(cw+a),Y0+(i/3|0)*(kh+a),cw,kh));
@@ -92,8 +125,8 @@ function gorunumCiz(x,y,w,h){
 function kartCiz(u,x,y,w,h){
  const a=takili(u),s=benim(u),rh=h-58;boya(kutu(x,y,w,h,16),a?'#e6f3e6':'#fff6e4',{d:4,w:a?3:2.2});
  g.save();g.clip(kutu(x+8,y+8,w-16,rh-8,11));mini(u.id,x+8,y+8,w-16,rh-8,(b,c)=>urunMini(u,b,c));g.restore();kontur(kutu(x+8,y+8,w-16,rh-8,11),1.9);
- const f=s?(a?'Takılı':'Senin'):tlYaz(u.fiyat),fw=s?78:104;sigdir(u.ad,x+14,y+h-24,23,w-fw-36,INK);
- boya(kutu(x+w-fw-10,y+h-43,fw,34,11),s?(a?'#9bd4be':'#e3eedd'):'#f6cf6a',{g:0,w:1.9});Y(f,x+w-fw/2-10,y+h-25,19,INK);
+ const f=s?(a?'Takılı':'Senin'):Satis.yaz(u),fw=s?78:104;sigdir(u.ad,x+14,y+h-24,23,w-fw-36,INK);
+ boya(kutu(x+w-fw-10,y+h-43,fw,34,11),s?(a?'#9bd4be':'#e3eedd'):'#f6cf6a',{g:0,w:1.9});sigdir(f,x+w-fw/2-10,y+h-25,19,fw-12,INK,'center');
  alan(x,y,w,h,()=>u.hepsi?(s?0:MG.onay=u):onizle(u))}
 function canIkon(x,y,o){const e=olc;g.save();g.translate(x,y);g.scale(o,o);olc=o;cizgi('M0,-34L0,-24',4);boya(elips(0,20,6,6),'#c98a2e',{g:0,w:1.8});boya(P2('M-28,18C-18,10 -22,-22 0,-26C22,-22 18,10 28,18Z'),'#f0c465',{d:5,w:2.3});g.restore();olc=e}
 function yukseltCiz(x,y,w,h){
@@ -113,20 +146,23 @@ function onayCiz(){
  kagit(x,y,w,h,26);kontur(kutu(x+10,y+10,w-20,h-20,18),1.8,'#e7cfae');Y(u.ad,W/2,y+52,36,INK);
  const rw=236,rh=146;g.save();g.clip(kutu(x+34,y+88,rw,rh,12));mini('o-'+u.id,x+34,y+88,rw,rh,(b,c)=>urunMini(u,b,c));g.restore();kontur(kutu(x+34,y+88,rw,rh,12),2.1);
  const tx=x+34+rw+24,l=u.hepsi?['4 dükkân, 5 fırın, 4 kürek','3 kasa, 4 sepet','6 masa süsü, 4 kedi']:u.tur==='paket'?parcalar(u).map(q=>q.ad):[BOLUM.find(b=>b[0]===u.tur)[1]];
- l.forEach((s,i)=>sigdir(s,tx,y+104+i*27,21,w-rw-90,'#7a5546','left',600));if(l.length<5)Y(tlYaz(u.fiyat),tx,y+218,34,'#b9574a','left');else Y(tlYaz(u.fiyat),x+w-34,y+218,30,'#b9574a','right');
- Y('Test: gerçek para alınmaz',W/2,y+262,21,'#4f8f78','center',700);
- dgm('Vazgeç',x+34,y+h-100,266,70,()=>MG.onay=null,{b:27,...KREM});dgm('Satın al',x+w-300,y+h-100,266,70,()=>satinAl(u),{b:28})}
+ l.forEach((s,i)=>sigdir(s,tx,y+104+i*27,21,w-rw-90,'#7a5546','left',600));if(l.length<5)Y(Satis.yaz(u),tx,y+218,34,'#b9574a','left');else Y(Satis.yaz(u),x+w-34,y+218,30,'#b9574a','right');
+ {const n=window.MAGAZA_TEST?'Test: gerçek para alınmaz':Satis.yazi()||'Bir kez ödenir, hep senin kalır';Y(n,W/2,y+262,21,'#4f8f78','center',700)}
+ dgm('Vazgeç',x+34,y+h-100,266,70,()=>MG.onay=null,{b:27,...KREM});dgm('Satın al',x+w-300,y+h-100,266,70,()=>Satis.al(u),{b:28,pasif:!!Satis.isle})}
 /* ---- önizleme: parça kendi dükkânının üstünde görünür ---- */
 const ORNRAF=['somun','simit','pide','pogaca','tahinli'];let ornRaf=null;
 function onizleCiz(){
- const u=MG.on,r=G.raf,F=MG.sahne==='firin';if(!r.length&&!F)G.raf=ornRaf||=ORNRAF.map(t=>({...yeniHamur(t),...ORN[t],p:1,b:1,adet:{susam:20,corek:0}}));
- g.save();try{F?sahneFirin():sahneDukkan()}finally{G.raf=r;g.restore();olc=1;g.globalAlpha=1}
+ const u=MG.on,r=G.raf,oz=G.ozet,F=MG.sahne==='firin';if(!oz)G.ozet={bahsis:0,sat:0,aski:0,kayip:0,kazanc:0,gider:0}; // giriş ekranında gün başlamamıştır
+ if(!r.length&&!F)G.raf=ornRaf||=ORNRAF.map(t=>({...yeniHamur(t),...ORN[t],p:1,b:1,adet:{susam:20,corek:0}}));
+ g.save();try{F?sahneFirin():sahneDukkan()}finally{G.raf=r;G.ozet=oz;g.restore();olc=1;g.globalAlpha=1}
  const l=SATILIK.filter(q=>q.tur===u.tur&&!q.hepsi),i=l.indexOf(u),git=n=>onizle(l[(i+n+l.length)%l.length]),s=benim(u),t=takili(u);
  dgm('Geri',14,8,132,60,()=>onizleBit(),{b:26,...KREM});
  for(const [X,n] of[[262,-1],[720,1]]){dgm('',X,8,62,60,()=>git(n),{...KREM});cizgi(n<0?`M${X+37},24l-13,12 13,12`:`M${X+25},24l13,12 -13,12`,5,INK)}
  kagit(334,10,376,55,14);sigdir(u.ad,522,38,27,350,INK,'center');
  if(u.tur==='paket')dgm(F?'Dükkânı gör':'Fırını gör',800,8,196,60,()=>{MG.sahne=F?'dukkan':'firin'},{b:24,...YESIL});
- if(!s)dgm('Satın al '+tlYaz(u.fiyat),W-262,8,248,60,()=>MG.onay=u,{b:23});
+ if(!s)dgm('Satın al '+Satis.yaz(u),W-262,8,248,60,()=>u.tur==='paket'||window.MAGAZA_TEST?MG.onay=u:Satis.al(u),{b:23,pasif:!!Satis.isle});
  else dgm(t?'Çıkar':'Kullan',W-262,8,248,60,()=>{if(t){cikar(u);onizleBit()}else tak(u)},{b:27,...(t?KREM:YESIL)});
- if(t)tikliRozet(700,14);
+ if(t)tikliRozet(700,14);satisYazi();
  if(MG.onay)onayCiz()}
+
+Satis.basla();

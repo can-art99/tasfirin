@@ -87,6 +87,7 @@ struct OyunGorunumu: UIViewRepresentable {
         ayar.mediaTypesRequiringUserActionForPlayback = []
         ayar.allowsInlineMediaPlayback = true
         ayar.userContentController.add(context.coordinator.titresim, name: "titre")
+        ayar.userContentController.add(context.coordinator, name: "satis")
         let web = WKWebView(frame: .zero, configuration: ayar)
         web.navigationDelegate = context.coordinator
         web.isOpaque = false
@@ -102,13 +103,15 @@ struct OyunGorunumu: UIViewRepresentable {
 
     func updateUIView(_ web: WKWebView, context: Context) {}
 
-    final class Koordinator: NSObject, WKNavigationDelegate {
+    final class Koordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler {
         weak var web: WKWebView?
         let titresim = Titresim()
+        private let magaza = Magaza()
         private var yonTakibi: NSKeyValueObservation?
 
         override init() {
             super.init()
+            magaza.hakDegisti = { [weak self] l in self?.oyuna("Satis.hak(l)", ["l": l]) }
             let merkez = NotificationCenter.default
             UIDevice.current.beginGeneratingDeviceOrientationNotifications()
             merkez.addObserver(forName: UIDevice.orientationDidChangeNotification, object: nil, queue: .main) { [weak self] _ in
@@ -119,6 +122,35 @@ struct OyunGorunumu: UIViewRepresentable {
                 guard let ham = not.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
                       AVAudioSession.InterruptionType(rawValue: ham) == .ended else { return }
                 self?.sesiUyandir()
+            }
+        }
+
+        /// Oyundaki mağaza düğmeleri. Cevap yine oyuna, Satis nesnesine gider.
+        func userContentController(_ denetci: WKUserContentController, didReceive ileti: WKScriptMessage) {
+            guard ileti.name == "satis", let istek = ileti.body as? [String: Any] else { return }
+            let kod = istek["kod"] as? String ?? ""
+            Task { @MainActor in
+                switch istek["is"] as? String {
+                case "ac":
+                    oyuna("Satis.hak(l)", ["l": await magaza.haklar()])
+                    oyuna("Satis.urunler(l)", ["l": await magaza.fiyatlar()])
+                case "urunler":
+                    oyuna("Satis.urunler(l)", ["l": await magaza.fiyatlar()])
+                case "al", "geri":
+                    let geri = istek["is"] as? String == "geri"
+                    guard geri || Magaza.kodlar.contains(kod) else { return }
+                    let sonuc = geri ? await magaza.geriYukle() : await magaza.al(kod)
+                    var haklar = await magaza.haklar()
+                    if sonuc == "oldu", !haklar.contains(kod) { haklar.append(kod) }
+                    oyuna("Satis.hak(l);Satis.sonuc(k,s)", ["l": haklar, "k": kod, "s": sonuc])
+                default: break
+                }
+            }
+        }
+
+        private func oyuna(_ js: String, _ veri: [String: Any]) {
+            web?.callAsyncJavaScript(js, arguments: veri, in: nil, in: .page) { sonuc in
+                if case .failure(let e) = sonuc { print("SATIS HATA", e) }
             }
         }
 
@@ -168,7 +200,7 @@ struct OyunGorunumu: UIViewRepresentable {
                 const yazi=await fetch('font/baloo-2-latin-wght-normal.woff2').then(async r=>r.status+'/'+(await r.arrayBuffer()).byteLength).catch(e=>String(e));
                 const giris=G.ekran;dukkanAc(false);G.gor='firin';for(let i=0;i<90;i++)oyun.adim(1/30);ciz();
                 const p=g0.getImageData(cv.width/2,cv.height/2,1,1).data;Ses.basla();await new Promise(r=>setTimeout(r,4000));const sesDurum={ac:Ses.ac?.state||'yok',yuklenen:Object.keys(Ses.buf).length,acik:Ses.acik};Titre.el=performance.now()/1000;Titre.cal('kurek');sakla();
-                return JSON.stringify({giris,ekran:G.ekran,en:innerWidth,boy:innerHeight,rot,H,ada:ADA,centik:centik(),yan:window.adaYani,aski:askiX(),bant:Math.round(BANT.x),tahta:Math.round(TH.sol),pay:getComputedStyle(document.getElementById('guvenli')).padding,yaziTipi:document.fonts.check('800 30px "Baloo 2"'),ses,sesDurum,yazi,piksel:[...p],kayit:(localStorage.getItem(KAYIT)||'').length,oncekiAcilis:once});
+                return JSON.stringify({giris,ekran:G.ekran,en:innerWidth,boy:innerHeight,rot,H,ada:ADA,centik:centik(),yan:window.adaYani,aski:askiX(),bant:Math.round(BANT.x),tahta:Math.round(TH.sol),pay:getComputedStyle(document.getElementById('guvenli')).padding,yaziTipi:document.fonts.check('800 30px "Baloo 2"'),ses,sesDurum,satis:[tlAcik(),Satis.durum,Object.keys(Satis.fiyat).length],yazi,piksel:[...p],kayit:(localStorage.getItem(KAYIT)||'').length,oncekiAcilis:once});
                 """
                 webView.callAsyncJavaScript(js, arguments: [:], in: nil, in: .page) { sonuc in
                     switch sonuc {

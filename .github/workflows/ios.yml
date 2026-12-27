@@ -37,6 +37,20 @@ jobs:
           diff -r ses "$app/ses"
           test -s "$app/Assets.car"
           plutil -p "$app/Info.plist"
+      - name: Satın almayı sahte mağazayla dene
+        timeout-minutes: 40
+        run: |
+          set +e -uo pipefail
+          # Sahte mağaza iOS 26.3-26.5 simülatörlerinde bozuk (Apple FB22237318): eskiden yeniye her iOS sürümünde denenir, birinde hepsi geçmeli
+          xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];[print(k.split('.')[-1],next(x['udid'] for x in d[k] if x['name'].startswith('iPhone'))) for k in sorted(d) if 'iOS' in k and any(x['name'].startswith('iPhone') for x in d[k])]" > "$RUNNER_TEMP/simler"
+          cat "$RUNNER_TEMP/simler"
+          while read -r surum id; do
+            echo "== $surum"
+            xcodebuild -project ios/TasFirin.xcodeproj -scheme TasFirin -destination "id=$id" -derivedDataPath "$RUNNER_TEMP/test" CODE_SIGN_IDENTITY=- test < /dev/null > "$RUNNER_TEMP/test.log" 2>&1; r=$?
+            grep -E "FIYAT|error:|Test Case|TEST " "$RUNNER_TEMP/test.log" | tail -40
+            [ $r = 0 ] && exit 0
+          done < "$RUNNER_TEMP/simler"
+          exit 1
       - name: Simülatörde aç ve ekran görüntüsü al
         continue-on-error: true
         timeout-minutes: 20

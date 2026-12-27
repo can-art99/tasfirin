@@ -20,6 +20,9 @@ targets:
       - path: ../ses
         type: folder
         buildPhase: resources
+      # Satılan görünümlerin kodları
+      - path: urunler.json
+        buildPhase: resources
     info:
       path: TasFirin/Info.plist
       properties:
@@ -46,10 +49,29 @@ targets:
         SWIFT_VERSION: "5.0"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_STYLE: Automatic
+  TasFirinTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: TasFirin
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.canart99.tasfirin.tests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_STYLE: Automatic
 schemes:
   TasFirin:
     build:
       targets:
         TasFirin: all
+        TasFirinTests: [test]
+    test:
+      targets: [TasFirinTests]
+    run:
+      config: Debug
+      storeKitConfiguration: Tests/TasFirin.storekit
     archive:
       config: Release

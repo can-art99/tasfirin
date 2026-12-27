@@ -67,7 +67,9 @@ function hediyeCiz(id,x,y,o=1){
   g.restore();olc=e;
 }
 const HEDIYE_YER={boncuk:()=>[46,150+askiY()],foto:()=>[132,146+askiY()],resim:()=>[ADA.sol?132:88,240+askiY()],saksi:()=>[1084,sepetY()+50],degirmen:()=>[1160,sepetY()+54],cezve:()=>[1218,sepetY()+50]};
-function hediyeler(tezgah){for(const id of G.hediye){if((HEDIYE_YER[id]()[1]>390+SY)!==tezgah)continue;hediyeCiz(id,...HEDIYE_YER[id](),id==='boncuk'?.95:1)}}
+// Satın alınan masa süsü takılıysa o köşedeki hediyenin yerini alır. Hediye Defter'de durur, süs çıkınca geri gelir.
+const susOrter=id=>{const n=(secili('sus')||[]).length;return n>1||n===1&&id!=='cezve'};
+function hediyeler(tezgah){for(const id of G.hediye){if((HEDIYE_YER[id]()[1]>390+SY)!==tezgah)continue;if(tezgah&&susOrter(id))continue;hediyeCiz(id,...HEDIYE_YER[id](),id==='boncuk'?.95:1)}}
 
 /* ---- nadir konuşmalar: günde en çok bir kez, her gün değil ---- */
 const SORU_OLASILIK=.05;
