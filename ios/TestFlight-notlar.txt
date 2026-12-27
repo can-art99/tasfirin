@@ -1,4 +1,5 @@
 Yenilikler
+• Ayarlar'a Mağaza geldi. Dört yükseltme oyun parasıyla alınır: fırın çanı (15. gün bitince), geniş askı (20), büyük odun (25), ikili göz (30).
 • Gün uzadı: dükkân artık 06:00'dan 18:00'e kadar açık.
 • Tahinli çöreğe sürülen yumurta kenardan taşmıyor.
 • Uygulamayı arka plana alıp dönünce ilk dokunuşta ses geri geliyor.
@@ -6,3 +7,4 @@ Yenilikler
 Lütfen dene
 • Arka plana alıp dön, ses geliyor mu?
 • Günün süresi nasıl: uygun mu, uzun mu?
+• 15. günü geçtiysen Mağaza'dan fırın çanını al, yanmadan önce uyarıyor mu?
