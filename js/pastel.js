@@ -21,13 +21,13 @@ function firinKemeri(){
     const p=new Path2D();
     p.moveTo(...nokta(a,-2));p.ellipse(1018,318,220,162,0,a,b);
     p.lineTo(...nokta(b,32));p.ellipse(1018,318,254,196,0,b,a,true);p.closePath();
-    boya(p,mix('#f5ddc5','#ffeede',sr()),{d:4,w:2,k:'#a56b58'});
+    boya(p,firinTipi().kemer(i),{d:4,w:2,k:'#a56b58'});
     g.save();g.clip(p);
     const [x,y]=nokta((a+b)/2,15);
     leke(x,y,24,18,'#ae7664',.16);leke(x-4,y-6,18,16,'#fff8ef',.48);
     g.restore();
   }
-  for(const x of [764,1240])boya(kutu(x,318,32,26,3),'#f5dfc9',{d:4,w:2});
+  for(const x of [764,1240])boya(kutu(x,318,32,26,3),firinTipi().ayak,{d:4,w:2});
 }
 // Taneler ürünün kendi resminde birikir. Her karede yalnızca yeni dökülenler çizilir.
 const TANT=new WeakMap();

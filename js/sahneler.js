@@ -24,6 +24,7 @@ function sepetYer(i){
 }
 function sepetTuttu(p,i){const [x,w,y]=sepetYer(i),tek=w>110;return Math.abs(p.x-x)<w/2+(tek?5:20)&&p.y>y-(tek?66:38)&&p.y<y+(tek?84:42)}
 function urunSepeti(u,x,y,o,golge=true){
+ if(SEPET[secili('sepet')])return sepetTipi(u,x,y,o,golge);
  g.save();g.translate(x,y);g.scale(o,o);const e=olc;olc=o;
  if(golge)yerGolge(5,52,66,10);
  boya(elips(0,2,66,17),'#b97f55',{g:0,w:2.3});boya(P2('M-59,1Q-42,-15 0,-14Q42,-15 59,1Q34,24 0,24Q-34,24 -59,1Z'),'#fff8ea',{d:4,w:1.8});
@@ -95,7 +96,7 @@ function dukkanCop(){
  ic1(()=>{copGovde(0,0);if(CD.k<=.05)copKapagi(0,-100,CD.k)});
 }
 function yanikIpucu(){if(!G.top.cop&&G.raf.some(yanik)&&!d)ipucu('Yanık satılmaz. Dokun, çöpe gitsin.',612,sepetY()-(G.raf.length<7?72:112))}
-function sahneDukkan(){serBg('dukkan');cam();hediyeler(false);G.must.forEach(kisi);serBg('tezgah');kasaTutar();bahsisKavanozu(...KAV(),G.ozet.bahsis);hediyeler(true);const A=askiY(),B=sepetY();
+function sahneDukkan(){serBg('dukkan');cam();hediyeler(false);G.must.forEach(kisi);serBg('tezgah');dukkanKedi();kasaTutar();bahsisKavanozu(...KAV(),G.ozet.bahsis);hediyeler(true);const A=askiY(),B=sepetY();
  g.save();askiYerine();for(let i=0;i<G.aski.length-ucan.filter(q=>q.aski&&G.sn-q.t0<.34).length;i++)if(!(d&&d.ne==='mal'&&d.kay==='aski'&&i===G.aski.length-1))poset(1112+(i%3)*56,206+(i/3|0)*84);g.restore();
  G.must.forEach(balon);G.must.forEach(soruDugme);
  for(const p of G.par)if(p.tur==='bozuk'&&p.t>0)boya(elips(p.x,p.y,10,10),'#f9d36b',{g:0,w:2});

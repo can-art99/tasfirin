@@ -112,10 +112,11 @@ function urun(u,x,y,o=1,b=1,gl=true){const e=olc;g.save();g.translate(x,y);g.sca
 function ornekTane(n,ic,renk){const l=[];for(let i=0;i<n*9&&l.length<n;i++){const x=sr()*84-42,y=sr()*84-42;if(ic(x,y)&&!l.some(z=>(z.x-x)**2+(z.y-y)**2<3.2))l.push({x,y,d:sr()*T,siyah:renk(i),c:TANE_RENK[sr()*4|0]})}return l}
 const ORN={pide:{tip:'pide',b:1,p:1,iz:ornekIzler(),sus:ornekTane(70,(x,y)=>(x/38)**2+(y/24)**2<1,i=>i%3>0)},somun:{tip:'somun',p:1,b:1.02,f:1,ciz:[[-30,12,-18,-13],[-5,14,7,-14],[20,12,32,-12]]},simit:{tip:'simit',p:1,b:1,kap:[],sus:ornekTane(210,(x,y)=>{const r=Math.hypot(x,y);return r>21.5&&r<38},()=>false)},acma:{tip:'acma',p:1,b:.98,yum:[],sus:ornekTane(34,(x,y)=>{const r=Math.hypot(x,y);return r>17&&r<35},()=>true)},pogaca:{tip:'pogaca',p:1,b:1,yum:[],sus:ornekTane(46,(x,y)=>(x/30)**2+((y+8)/17)**2<1,()=>true)}};
 const KY=P2('M-64,-90Q0,-97 65,-90Q75,-88 75,-74L73,56Q69,88 17,99L-17,99Q-69,88 -73,56L-75,-74Q-75,-88 -64,-90Z');
+function kurekDuz(){boya(KY,'#edc098',{d:8,k:'#a0522d',a:.2});cizgi('M-46,-82C-41,-30 -52,20 -44,66M-16,-86C-11,-30 -20,24 -15,82M17,-86C23,-34 12,20 19,80M47,-82C51,-30 41,20 45,64',1.1,'#bc835a95');cizgi('M-30,-34q6,-8 12,0M30,24q5,-7 11,0',1.2,'#a8703f');}
 function kurekCiz(k){const p=kurekP(k),o=p.o,b=p.b;g.save();g.translate(p.x,p.y);olc=o;
  g.globalAlpha=.2;R(-68*o+7,-86*o*b+12,140*o,176*o*b,30,'#1e2a3a');g.globalAlpha=1;
- olc=1;boya(kutu(-13,88*o*b-10,26,430,7),'#c98d5c',{d:5});olc=o;
- g.save();g.scale(o,o*b);boya(KY,'#edc098',{d:8,k:'#a0522d',a:.2});cizgi('M-46,-82C-41,-30 -52,20 -44,66M-16,-86C-11,-30 -20,24 -15,82M17,-86C23,-34 12,20 19,80M47,-82C51,-30 41,20 45,64',1.1,'#bc835a95');cizgi('M-30,-34q6,-8 12,0M30,24q5,-7 11,0',1.2,'#a8703f');g.restore();
+ olc=1;boya(kutu(-13,88*o*b-10,26,430,7),KUREK_SAP[secili('kurek')]||'#c98d5c',{d:5});olc=o;
+ g.save();g.scale(o,o*b);(KUREK[secili('kurek')]||kurekDuz)();g.restore();
  for(const u of k.u)if(!(d&&d.ne==='mal'&&d.u===u))urun(u,0,u.ly*o*b,o*pisenOlcu(u),lerp(1,.82,k.t));g.restore();olc=1}
 
 /* ---- kişiler ---- */

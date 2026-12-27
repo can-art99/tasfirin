@@ -20,8 +20,8 @@ cv.addEventListener('pointerup',e=>{if(!basili||e.pointerId!==pd.id)return;const
  if(G.panel&&ic(p,b.x-8,b.y-8,b.w+16,b.h+16)){Ses.cal('tikla');b.is()}});
 cv.addEventListener('pointercancel',()=>{basili=null});
 
-function panelCiz(){BUTON=[];g.fillStyle='rgba(58,34,42,.55)';g.fillRect(-ex,-ey,W+2*ex,H+2*ey);
- ({durdur:molaCiz,ayar:ayarCiz,defter:defterCiz})[G.panel]()}
+function panelCiz(){BUTON=[];if(G.panel==='magaza'&&MG.on){onizleCiz();return}g.fillStyle='rgba(58,34,42,.55)';g.fillRect(-ex,-ey,W+2*ex,H+2*ey);
+ ({durdur:molaCiz,ayar:ayarCiz,defter:defterCiz,magaza:magazaCiz})[G.panel]()}
 function kart(w,h,s){const x=(W-w)/2,y=(H-h)/2;kagit(x,y,w,h,28);kontur(kutu(x+10,y+10,w-20,h-20,20),1.8,'#e7cfae');Y(s,W/2,y+52,44,INK);return[x,y]}
 function molaCiz(){
  const[x,y]=kart(460,484,'Mola'),w=340,X=x+60;
@@ -40,9 +40,10 @@ function anahtar(s,k,x,y,w){
 function ayarCiz(){
  const mz=!!SES_DOSYA.muzik,ti=Titre.var(),hk=G.ekran!=='oyun',h=404+(mz?96:0)+(ti?72:0)+(hk?76:0),[x,y]=kart(560,h,'Ayarlar');let Y0=y+118;
  surgu('Sesler','efekt',x+60,Y0,440);Y0+=96;if(mz){surgu('Müzik','muzik',x+60,Y0,440);Y0+=96}if(ti){anahtar('Titreşim','titre',x+60,Y0-10,440);Y0+=72}
- if(hk){dgm(METIN.izle,x+60,Y0+10,440,62,()=>{panelKapat(true);hikayeBasla(G.ekran)},{b:26,...KREM});Y0+=76}
+ const mag=(w)=>dgm('Mağaza',x+60,Y0+10,w,62,()=>magazaAc(),{b:28});
+ if(hk){mag(440);Y0+=76}
  if(silOnay){Y('Bütün ilerleme silinsin mi?',W/2,Y0-2,25,'#c9584a');dgm('Sil',x+60,Y0+18,212,58,()=>{sifirla();panelKapandi=performance.now();sakla()},{b:25});dgm('Vazgeç',x+288,Y0+18,212,58,()=>silOnay=false,{b:25,...KREM})}
- else dgm('İlerlemeyi sıfırla',x+60,Y0+10,440,62,()=>silOnay=true,{b:26,...KREM});
+ else{if(hk)dgm(METIN.izle,x+60,Y0+10,214,62,()=>{panelKapat(true);hikayeBasla(G.ekran)},{b:22,...KREM});else mag(214);dgm('İlerlemeyi sıfırla',x+286,Y0+10,214,62,()=>silOnay=true,{b:22,...KREM})}
  dgm('Tamam',x+60,y+h-92,440,70,()=>panelKapat(),{b:30,...YESIL})}
 
 /* ---- defter ---- */
