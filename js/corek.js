@@ -57,7 +57,8 @@ function sarmal(q){
  return {P:O,dik:sarmalNokta(q,SAR_D/2,T).map(don).map(([x,y])=>[x+dx,y+dy]),n:P.length};
 }
 const SARMAL=sarmal(1);
-const SAR_YOL=elips(0,0,41,40.4);
+// Yumurta sarmalın kendi kenarında biter, dışına taşmaz.
+const SAR_YOL=(()=>{const p=elips(0,0,31,31);for(const [x,y] of SARMAL.P){p.moveTo(x+SAR_W/2,y);p.arc(x,y,SAR_W/2,0,T)}return p})();
 // Sürülen tahin tek bir leke gibi birleşir: önce koyu kenarı, sonra kendisi, en üstte kaşığın izi.
 function tahinLeke(l){
  const cek=(e,c,dy=0)=>{g.fillStyle=c;g.beginPath();for(const [x,y,a,v] of l){const r=7.4+v*.8+e;g.moveTo(x+r*Math.cos(a*.2),y+dy);g.ellipse(x,y+dy,r,r*.74,a*.2,0,T)}g.fill()};

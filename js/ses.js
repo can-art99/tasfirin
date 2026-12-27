@@ -14,9 +14,15 @@ const Ses={ac:null,acik:true,buf:{},son:{},
    const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(hata){this.devreDisi(hata)}
  },
  basla(){
+  if(this.tazele)this.yenile();
   if(!this.acik)return;
   if(this.ac){this.devam();return}
   try{this.kur()}catch(hata){this.devreDisi(hata)}
+ },
+ // iPhone uygulama arkadayken sesi keser, dönünce eski ses hattı çalışıyor görünüp susabilir. İlk dokunuşta hat baştan kurulur, yüklü sesler kalır.
+ yenile(){
+  this.tazele=false;const eski=this.ac;this.ac=null;this.m=this.mz=this.ates=this.sk=null;this.son={};this.acik=true;
+  try{eski?.close?.()?.catch(()=>{})}catch(_){}
  },
  kur(){
   const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
@@ -30,7 +36,8 @@ const Ses={ac:null,acik:true,buf:{},son:{},
   const nb=this.nb=a.createBuffer(1,a.sampleRate*2,a.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   const f=this.atesK=a.createBufferSource();f.buffer=nb;f.loop=true;const fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.value=210;
   this.ates=a.createGain();this.ates.gain.value=0;f.connect(fl);fl.connect(this.ates);this.ates.connect(this.m);f.start();
-  for(const k in SES_DOSYA)if(SES_DOSYA[k])fetch(SES_DOSYA[k]).then(r=>r.arrayBuffer()).then(b=>a.decodeAudioData(b)).then(b=>{this.buf[k]=b;if(k==='ates'||k==='muzik'||k==='sokak')this.dongu(k,b)}).catch(()=>console.warn('Ses yüklenemedi: '+k));
+  const hazir=(k,b)=>{if(this.ac!==a)return;this.buf[k]=b;if(k==='ates'||k==='muzik'||k==='sokak')this.dongu(k,b)};
+  for(const k in SES_DOSYA)if(SES_DOSYA[k])if(this.buf[k])hazir(k,this.buf[k]);else fetch(SES_DOSYA[k]).then(r=>r.arrayBuffer()).then(b=>a.decodeAudioData(b)).then(b=>hazir(k,b)).catch(()=>console.warn('Ses yüklenemedi: '+k));
  },
  dongu(k,b){const s=this.ac.createBufferSource();s.buffer=b;s.loop=true;if(k==='ates'){try{this.atesK.stop()}catch(_){}this.atesCarp=SES_DUZEY.ates;s.connect(this.ates)}else if(k==='sokak'){this.sk=this.ac.createGain();this.sk.gain.value=0;s.connect(this.sk);this.sk.connect(this.m)}else s.connect(this.mz);s.start()},
  sokakSesi(v){if(this.sk)try{this.sk.gain.setTargetAtTime(v*SES_DUZEY.sokak,this.ac.currentTime,.4)}catch(_){}},
@@ -70,4 +77,5 @@ const Ses={ac:null,acik:true,buf:{},son:{},
 
 // iPhone ses kilidini parmak kalkınca açar, basınca değil. İkisinde de denenir.
 for(const o of['touchend','click','keydown'])addEventListener(o,()=>Ses.basla(),{capture:true,passive:true});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)Ses.devam()});
+let gizliAn=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)gizliAn=Date.now();else{if(Ses.ac&&Date.now()-gizliAn>700)Ses.tazele=true;Ses.devam()}});

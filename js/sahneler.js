@@ -152,11 +152,11 @@ function sahneFirin(){serBg('firin');const k=G.kurek,u=G.tez,n=G.sn;
   else if(G.isi<40)ipucu('Ateş düştü, odun at',KX,E0);
   else if(!u&&G.raf.length&&!ic2.length)ipucu('Dükkâna geç, müşteriye ver',TH.x,TH.y)}
  }
-const saatYaz=t=>{const dk=360+cl(t/AYAR.gunSuresi)*360|0;return String(dk/60|0).padStart(2,'0')+':'+String(dk%60-dk%5).padStart(2,'0')};
+const saatYaz=t=>{const dk=360+cl(t/AYAR.gunSuresi)*720|0;return String(dk/60|0).padStart(2,'0')+':'+String(dk%60-dk%5).padStart(2,'0')};
 // Üst şeritteki her şey aynı çizgide ve aynı boyda durur.
 const US=10,UH=54;
 const serit=(x,w,c='#fffaf0')=>{const p=kutu(x,US,w,UH,14);R(x+1,US+4,w,UH,14,'rgba(30,60,62,.28)');g.fillStyle=c;g.fill(p);kontur(p,2.2)};
-function ust(){const dk=360+cl(G.t/AYAR.gunSuresi)*360|0,o=US+UH/2+1;
+function ust(){const dk=360+cl(G.t/AYAR.gunSuresi)*720|0,o=US+UH/2+1;
  serit(14,390);
  g.save();g.translate(42,o);if(dk<400){boya(P2('M4,-15A15,15 0 1 0 14,8A13,13 0 0 1 4,-15Z'),'#f6cf6a',{g:0,w:2})}else{for(let i=0;i<8;i++){g.rotate(T/8);cizgi('M0,-14l0,-4',3,'#eaa53f')}boya(elips(0,0,9.5,9.5),'#f9d36b',{g:0,w:2})}g.restore();Y(saatYaz(G.t),102,o,27,INK);
  g.save();g.translate(174,o+2);g.scale(.92,.92);boya(P2('M0,14C-28,-5 -12,-25 0,-10C12,-25 28,-5 0,14Z'),'#e9705c',{d:3,w:2.2});g.restore();Y(Math.round(G.gonul)+'',216,o,27,INK);

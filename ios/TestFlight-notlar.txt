@@ -1,10 +1,8 @@
 Yenilikler
-• Gün sonunda tezgâhta kalan ürünler artık sessizce kaybolmuyor. Tahtadaki "Çiftliğe gönder" düğmesine basınca çiftçi gelip alıyor.
-• Ürün başına 1 gönül geliyor, günde en çok 5. Yanıklar gitmiyor.
-• Çiftçi bazen yumurta ya da peynir hediye ediyor. Ertesi gün o kutuda "Bedava" yazıyor, kullandıkça para düşmüyor.
+• Gün uzadı: dükkân artık 06:00'dan 18:00'e kadar açık.
+• Tahinli çöreğe sürülen yumurta kenardan taşmıyor.
+• Uygulamayı arka plana alıp dönünce ilk dokunuşta ses geri geliyor.
 
 Lütfen dene
-• Günü tezgâhta birkaç ürün bırakarak bitir, düğme rahat görülüyor mu?
-• Çiftçinin gelişi uzun mu, kısa mı?
-• Gönül çok mu kolay doluyor?
-• Oynarken takılma, ısınma ya da boş ekran oluyor mu?
+• Arka plana alıp dön, ses geliyor mu?
+• Günün süresi nasıl: uygun mu, uzun mu?
