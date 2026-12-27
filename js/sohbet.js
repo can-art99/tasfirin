@@ -101,12 +101,13 @@ function sohbetBasla(){
  const masa=MASASI[id.slice(2)]||MASASI[id.slice(2,-1)]||pick(b);
  if(!G.sohbet.includes(id))G.sohbet.push(id);
  G.sb={i:0,t0:G.sn,masa,l:[...s,[Math.random()<.5?0:1,pick(SOHBET.son)]]};
- G.ekran='sohbet';dugmeYerlestir();
+ G.ekran='sohbet';dugmeYerlestir();sohbetMiril();
 }
+function sohbetMiril(){const k=G.sb,[kim,s]=k.l[k.i];Ses.miril(k.masa[kim],kim?.35:-.35,s.length)}
 function sohbetDokun(p){
  const k=G.sb;Ses.basla();
  if(ic(p,...SBGEC)||k.i>=k.l.length-1){Ses.cal('tikla');G.sb=null;G.ekran='oyun';sakla();return}
- k.i++;k.t0=G.sn;Ses.cal('konusma');
+ k.i++;k.t0=G.sn;Ses.cal('konusma');sohbetMiril();
 }
 const SBGEC=[1108,14,150,58];
 

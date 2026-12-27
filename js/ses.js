@@ -1,4 +1,8 @@
 /* ============ SES ============ */
+// Kahvedekilerin sesi: hangi kayıt, ne kadar kalın (1'den küçük kalın).
+const MIRIL={amca:[1,.94],bakkal:[2,.9],muhtar:[1,.86],balikci:[2,.98],kasap:[1,.82],manav:[2,1.04],emekli:[1,1.02],dolmuscu:[2,.86],dede:[1,.9]};
+// Parça numarası ve boyu: 1 kısa, 2 orta, 3 uzun söz.
+const MIRIL_BOY=[[0,1],[4,1],[1,1],[2,2],[6,2],[3,3],[7,3],[5,3]];
 const Ses={ac:null,acik:true,buf:{},son:{},
  // Ses açılamasa da oyun ve dokunma olayları devam etmeli.
  devreDisi(hata){
@@ -21,7 +25,7 @@ const Ses={ac:null,acik:true,buf:{},son:{},
  },
  // iPhone uygulama arkadayken sesi keser, dönünce eski ses hattı çalışıyor görünüp susabilir. İlk dokunuşta hat baştan kurulur, yüklü sesler kalır.
  yenile(){
-  this.tazele=false;const eski=this.ac;this.ac=null;this.m=this.mz=this.ates=this.sk=null;this.son={};this.acik=true;
+  this.tazele=false;const eski=this.ac;this.ac=null;this.m=this.mz=this.ates=this.sk=this.kv=this.mr=null;this.kvde=false;this.son={};this.acik=true;
   try{eski?.close?.()?.catch(()=>{})}catch(_){}
  },
  kur(){
@@ -36,11 +40,24 @@ const Ses={ac:null,acik:true,buf:{},son:{},
   const nb=this.nb=a.createBuffer(1,a.sampleRate*2,a.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   const f=this.atesK=a.createBufferSource();f.buffer=nb;f.loop=true;const fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.value=210;
   this.ates=a.createGain();this.ates.gain.value=0;f.connect(fl);fl.connect(this.ates);this.ates.connect(this.m);f.start();
-  const hazir=(k,b)=>{if(this.ac!==a)return;this.buf[k]=b;if(k==='ates'||k==='muzik'||k==='sokak')this.dongu(k,b)};
+  const hazir=(k,b)=>{if(this.ac!==a)return;this.buf[k]=b;if(k==='ates'||k==='muzik'||k==='sokak'||k==='kahve')this.dongu(k,b)};
   for(const k in SES_DOSYA)if(SES_DOSYA[k])if(this.buf[k])hazir(k,this.buf[k]);else fetch(SES_DOSYA[k]).then(r=>r.arrayBuffer()).then(b=>a.decodeAudioData(b)).then(b=>hazir(k,b)).catch(()=>console.warn('Ses yüklenemedi: '+k));
  },
- dongu(k,b){const s=this.ac.createBufferSource();s.buffer=b;s.loop=true;if(k==='ates'){try{this.atesK.stop()}catch(_){}this.atesCarp=SES_DUZEY.ates;s.connect(this.ates)}else if(k==='sokak'){this.sk=this.ac.createGain();this.sk.gain.value=0;s.connect(this.sk);this.sk.connect(this.m)}else s.connect(this.mz);s.start()},
+ dongu(k,b){const s=this.ac.createBufferSource();s.buffer=b;s.loop=true;if(k==='ates'){try{this.atesK.stop()}catch(_){}this.atesCarp=SES_DUZEY.ates;s.connect(this.ates)}else if(k==='sokak'||k==='kahve'){const q=this[k==='kahve'?'kv':'sk']=this.ac.createGain();q.gain.value=0;s.connect(q);q.connect(this.m)}else s.connect(this.mz);s.start()},
  sokakSesi(v){if(this.sk)try{this.sk.gain.setTargetAtTime(v*SES_DUZEY.sokak,this.ac.currentTime,.4)}catch(_){}},
+ // Kıraathanede müzik kısılır, yerine kahvenin sesi gelir.
+ kahveSesi(v){
+  if(!this.ac||!this.kv)return;const t=this.ac.currentTime;
+  try{this.kv.gain.setTargetAtTime(v*SES_DUZEY.kahve,t,.5);if(this.kvde!==!!v){this.kvde=!!v;if(!v)this.sus();this.duzey()}}catch(_){}},
+ // Konuşan kişi sözü okunurken mırıldanır. Her kişinin sesi ve kalınlığı aynı kalır.
+ miril(kisi,yan,uzun){
+  this.sus();if(!this.ac||!G.ses.efekt)return;
+  const [no,hiz]=MIRIL[kisi]||[1,1],b=this.buf['miril'+no];if(!b)return;
+  try{const a=this.ac,t=a.currentTime+.12,s=a.createBufferSource(),q=a.createGain(),l=MIRIL_BOY.filter(i=>uzun<22?i[1]<2:uzun<40?i[1]<3:1),[i]=pick(l);
+   s.buffer=b;s.playbackRate.value=hiz*rnd(.98,1.02);q.gain.value=SES_DUZEY.miril;s.connect(q);
+   if(a.createStereoPanner){const p=a.createStereoPanner();p.pan.value=yan;q.connect(p);p.connect(this.m)}else q.connect(this.m);
+   s.start(t,i*3.2,3.15);this.mr=[s,q]}catch(_){}},
+ sus(){if(!this.mr)return;const [s,q]=this.mr;this.mr=null;try{q.gain.setTargetAtTime(0,this.ac.currentTime,.05);s.stop(this.ac.currentTime+.3)}catch(_){}},
  ton(f,dur,v,kay=1,gec=0){const a=this.ac,t=a.currentTime+gec,o=a.createOscillator(),q=a.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*kay,t+dur);
   q.gain.setValueAtTime(0,t);q.gain.linearRampToValueAtTime(v,t+.012);q.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(q);q.connect(this.m);q.connect(this.rv);o.start(t);o.stop(t+dur+.02)},
  gur(dur,frek,v,tip='lowpass',at=.03,gec=0){const a=this.ac,t=a.currentTime+gec,s=a.createBufferSource(),f=a.createBiquadFilter(),q=a.createGain();s.buffer=this.nb;f.type=tip;f.frequency.value=frek;f.Q.value=.6;
@@ -71,7 +88,7 @@ const Ses={ac:null,acik:true,buf:{},son:{},
  // Ayarlardaki ses düzeyi
  duzey(){
   if(!this.m)return;const t=this.ac.currentTime;
-  try{this.m.gain.setTargetAtTime(.9*G.ses.efekt,t,.05);this.mz.gain.setTargetAtTime(AYAR.muzikSesi*G.ses.muzik,t,.05)}catch(hata){this.devreDisi(hata)}
+  try{this.m.gain.setTargetAtTime(.9*G.ses.efekt,t,.05);this.mz.gain.setTargetAtTime(this.kvde?0:AYAR.muzikSesi*G.ses.muzik,t,.35)}catch(hata){this.devreDisi(hata)}
  }
 };
 

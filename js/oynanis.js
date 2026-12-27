@@ -248,6 +248,7 @@ function toz(x,y,n,r){for(let i=0;i<(az?3:n);i++)G.par.push({tur:'toz',x:x+rnd(-
 function guncel(dt){
  Ses.sokakSesi(G.ekran==='giris'||G.ekran==='hikaye'&&G.hk?.i!==1?1:0);
  if(G.ekran!=='sohbet')G.bildirim=G.bildirim.filter((b,i)=>i>0||(b.o-=dt)>0);
+ Ses.kahveSesi(G.ekran==='sohbet'?G.panel?.3:1:0);
  if(G.panel){Ses.atesSesi(0);return}
  G.kayma=Math.max(0,G.kayma-dt*5);G.harcaSn=Math.max(0,(G.harcaSn||0)-dt);
  G.yazi=G.yazi.filter(y=>(y.o-=dt)>0);

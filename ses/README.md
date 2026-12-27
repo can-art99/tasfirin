@@ -24,4 +24,10 @@ M4A dosyaları. Erol Can'ın ürettiği sesler, WAV'dan dönüştürüldü (kıs
 | `hediye` | Hediye gelince |
 | `konusma` | Konuşma balonu ilerleyince |
 | `kepenk` | Hikâyede kepenk kalkınca |
+| `kahve` | Kıraathanede: uzaktan mırıltı, çay kaşığı, zar ve taş, döngü |
+| `miril1`, `miril2` | Kıraathanede konuşan kişinin mırıltısı, 3,2 saniyelik sekiz parça |
 | `sokak` | Giriş ekranında martı ve dalga, döngü |
+
+## Kıraathane sesleri
+
+Kamu malı (CC0) kayıtlardan kurgulandı, isim verme zorunluluğu yok. Bardak, tabak, kaynayan su: rubberduck (OpenGameArt). Zar ve taş: Kenney (kenney.nl). Soba: kingsrow, yudum: scottc6115 (Freesound). Mırıltılar gerçek kişilerin konuşması değil: Piper'ın CC0 Türkçe sesleriyle (fahrettin, fettah) anlamsız hecelerden üretildi.

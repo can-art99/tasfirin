@@ -37,7 +37,9 @@ const AYAR={gunSuresi:255,bant:{gecis:3},muzikSesi:.3,maxMusteri:2,gozYeri:1,ask
 const SES_DOSYA={tikla:'ses/tikla.m4a',hamur:'ses/hamur.m4a',cizik:'ses/cizik.m4a',susam:'ses/susam.m4a',firca:'ses/firca.m4a',tahta:'ses/tahta.m4a',kurek:'ses/kurek.m4a',kurekSur:'ses/kurekSur.m4a',odun:'ses/odun.m4a',hazir:'ses/hazir.m4a',para:'ses/para.m4a',kapi:'ses/kapi.m4a',olmadi:'ses/olmadi.m4a',bahsis:'ses/bahsis.m4a',gunsonu:'ses/gunsonu.m4a',hediye:'ses/hediye.m4a',konusma:'ses/konusma.m4a',kepenk:'ses/kepenk.m4a',
   ates:'ses/ates.m4a',   // fırın ateşi, döngüde çalar
   sokak:'ses/sokak.m4a', // giriş ekranında martı ve dalga, döngüde çalar
+  kahve:'ses/kahve.m4a', // kıraathane: uzaktan mırıltı, çay kaşığı, zar ve taş, döngüde çalar
+  miril1:'ses/miril1.m4a',miril2:'ses/miril2.m4a', // masadakilerin mırıltısı, her dosyada 3,2 saniyelik sekiz parça
   muzik:'ses/muzik.m4a'  // arka plan müziği, döngüde çalar
 };
 // Her sesin kendi düzeyi (1 tam ses). Sık çalanlar biraz kısık.
-const SES_DUZEY={susam:.5,firca:.6,konusma:.7,tikla:.8,ates:3.5,sokak:.9};
+const SES_DUZEY={susam:.5,firca:.6,konusma:.7,tikla:.8,ates:3.5,sokak:.9,kahve:.9,miril:.8};
