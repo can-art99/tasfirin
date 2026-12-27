@@ -237,6 +237,8 @@ function cizikAt(x1,y1,x2,y2){const u=G.tez;if(!cizilir(u)||u.ciz.length>=9)retu
  if(u.tip==='somun'&&u.ciz.length===3){const e=ustalikPuani(u);yaz(e>.88?'Usta işi!':e>.7?'Güzel çizik':'Biraz yamuk oldu',TH.x,TH.ust+78,'#ffe08a')}}
 function surus(){const k=G.kurek;if(k.t<.45)k.kilit=false;if(k.t<.93||k.kilit)return;k.kilit=true;
  const i=yakinGoz(k.x),z=G.goz[i];
+ // İkili gözde tek ürün varsa kürekteki onun yanına girer.
+ if(k.u.length&&z.length&&z.length+k.u.length<=gozYeri()&&[...z,...k.u].reduce((a,u)=>a+boyu(u),0)<=172){z.push(...k.u);k.u=[];z.forEach(u=>u.ly=undefined);dizili(z);Ses.cal('kurek');toz(GX(i),fy(320),6,'#ffe9c0');return}
  if(k.u.length&&z.length){yaz('Bu göz dolu',GX(i),fy(205));Ses.cal('olmadi');return}
  if(k.u.length){G.goz[i]=k.u;k.u=[];Ses.cal('kurek');toz(GX(i),fy(320),6,'#ffe9c0')}
  else if(z.length){k.u=z;G.goz[i]=[];Ses.cal('kurek');G.cikti=1}}
