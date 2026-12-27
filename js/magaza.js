@@ -1,4 +1,19 @@
+/* ============ YÜKSELTMELER ============ */
+if(!G.yuk)G.yuk={};
+const yukVar=id=>!!G.yuk[id],yukAcik=id=>G.gun>AYAR.yukselt[id].gun,paraYaz=n=>String(Math.floor(n)).replace(/\B(?=(\d{3})+$)/g,'.');
+const gozYeri=()=>yukVar('goz')?AYAR.yukselt.goz.yer:AYAR.gozYeri,askiYeri=()=>yukVar('aski')?AYAR.yukselt.aski.yer:AYAR.askiYeri;
+const askiNokta=i=>[1112+(i%3)*56,yukVar('aski')?187+(i/3|0)*60:206+(i/3|0)*84];
+function askiPoset(i){const [x,y]=askiNokta(i);if(!yukVar('aski'))return poset(x,y);g.save();g.translate(x,y);g.scale(.74,.74);const e=olc;olc=.74;poset(0,8);olc=e;g.restore()}
+// Fırın çanı: pişen ürün yanmaya yaklaşınca iki kez çalar.
+const CAN_ESIK=1.1;
+function canCal(){Ses.cal('hazir');setTimeout(()=>{if(G.ekran==='oyun'&&!G.panel)Ses.cal('hazir')},260);if(G.gor==='firin')yaz('Yanmadan çıkar!',KX,fy(150),'#ffe08a')}
+function yukAl(id){const u=AYAR.yukselt[id];if(yukVar(id)||!yukAcik(id)||G.para<u.bedel)return;G.para-=u.bedel;G.yuk[id]=1;Ses.cal('para');if(id==='aski')katSil('dukkan');sakla()}
+// Bir yükseltmenin günü gelince sabah bir kez haber verilir.
+function yukHaber(){for(const id in AYAR.yukselt)if(!yukVar(id)&&G.gun===AYAR.yukselt[id].gun+1)bildir(AYAR.yukselt[id].ad+' açıldı','Ayarlar, Mağaza','yildiz')}
+
 /* ============ MAĞAZA ============ */
+// Gerçek paralı bölüm, App Store satın alması bağlanana kadar yalnız denemede görünür.
+const tlAcik=()=>!!window.MAGAZA_TEST;
 // Görünüm sekmesi gerçek parayla (TL), Yükseltmeler oyun parasıyla (₺) satılır.
 // Fiyatlar örnektir. Uygulamada App Store'un verdiği fiyat yazılacak.
 const SATILIK=[
@@ -15,15 +30,15 @@ const SATILIK=[
  {id:'d-radyo',tur:'sus',d:'radyo',ad:'Eski radyo',fiyat:19.99},{id:'d-semaver',tur:'sus',d:'semaver',ad:'Semaver',fiyat:19.99},{id:'d-gramofon',tur:'sus',d:'gramofon',ad:'Gramofon',fiyat:19.99},{id:'d-vazo',tur:'sus',d:'vazo',ad:'Çiçekli vazo',fiyat:19.99},{id:'d-vapur',tur:'sus',d:'vapur',ad:'Minyatür vapur',fiyat:19.99},{id:'d-kure',tur:'sus',d:'kure',ad:'Kar küresi',fiyat:19.99},
  {id:'e-sarman',tur:'kedi',d:'sarman',ad:'Sarman',fiyat:39.99},{id:'e-tekir',tur:'kedi',d:'tekir',ad:'Tekir',fiyat:39.99},{id:'e-van',tur:'kedi',d:'van',ad:'Van kedisi',fiyat:39.99},{id:'e-kara',tur:'kedi',d:'kara',ad:'Kara kedi',fiyat:39.99}];
 const BOLUM=[['paket','Paketler'],['tema','Dükkân'],['firin','Fırın'],['kurek','Kürek'],['kasa','Kasa'],['sepet','Sepet'],['sus','Masa süsü'],['kedi','Kedi']];
-const YUKSELT=[{id:'goz',ad:'İkili göz',alt:'Her göze iki ürün sığar',bedel:400,ikon:'somun'},{id:'odun',ad:'Büyük odun',alt:'Ateş daha uzun yanar',bedel:300,ikon:'odun'},{id:'can',ad:'Fırın çanı',alt:'Ürün pişince çalar',bedel:250,ikon:'can'},{id:'aski',ad:'Geniş askı',alt:'Askıya daha çok ekmek',bedel:200,ikon:'poset'}];
-const MG={sekme:'gorunum',bolum:'paket',sahip:new Set(),yuk:new Set(),on:null,onay:null,gor:null,sahne:'dukkan'};
+const YUK_IKON={goz:'somun',odun:'odun',can:'can',aski:'poset'};
+const MG={sekme:'gorunum',bolum:'paket',sahip:new Set(),on:null,onay:null,gor:null,sahne:'dukkan'};
 const urunBul=id=>SATILIK.find(u=>u.id===id),tlYaz=n=>n.toFixed(2).replace('.',',')+' TL';
 const parcalar=u=>u.hepsi?SATILIK.filter(q=>q.tur!=='paket'):u.parca?u.parca.map(urunBul):[u];
 const benim=u=>parcalar(u).every(q=>MG.sahip.has(q.id));
 const deger=u=>u.d||u.id;
 const takili=u=>!u.hepsi&&parcalar(u).every(q=>q.tur==='sus'?TAK.sus.includes(deger(q)):TAK[q.tur]===deger(q));
 const gorunumTaze=()=>katSil('firin','dukkan','tezgah');
-function magazaAc(){panelAc('magaza')}
+function magazaAc(){if(!tlAcik())MG.sekme='yukselt';panelAc('magaza')}
 function tak(u){for(const q of parcalar(u)){const v=deger(q);if(q.tur==='sus'){if(!TAK.sus.includes(v))TAK.sus=[...TAK.sus,v].slice(-2)}else TAK[q.tur]=v}gorunumTaze()}
 function cikar(u){for(const q of parcalar(u))if(q.tur==='sus')TAK.sus=TAK.sus.filter(v=>v!==deger(q));else TAK[q.tur]=null;gorunumTaze()}
 function onizle(u){
@@ -59,7 +74,7 @@ function tikliRozet(x,y){boya(elips(x,y,15,15),'#9bd4be',{g:0,w:2.1});cizgi(`M${
 function magazaCiz(){
  const {x,y,w,h}=MGY();boya(kutu(x,y,w,h,26),'#fffaf0',{d:8,w:2.6});R(x+2,y+2,w-4,76,24,'#f3dcae');R(x+2,y+50,w-4,30,0,'#f3dcae');cizgi(`M${x},${y+80}L${x+w},${y+80}`,2.2);
  Y('Mağaza',x+34,y+42,40,INK,'left');
- [['gorunum','Görünüm'],['yukselt','Yükseltmeler']].forEach(([id,s],i)=>{const X=x+346+i*226,a=MG.sekme===id;boya(kutu(X,y+14,214,52,15),a?'#e98568':'#fff6e4',{d:4,w:2.2});Y(s,X+107,y+41,26,a?'#fffaf0':INK);alan(X,y+8,214,64,()=>MG.sekme=id)});
+ if(tlAcik())[['gorunum','Görünüm'],['yukselt','Yükseltmeler']].forEach(([id,s],i)=>{const X=x+346+i*226,a=MG.sekme===id;boya(kutu(X,y+14,214,52,15),a?'#e98568':'#fff6e4',{d:4,w:2.2});Y(s,X+107,y+41,26,a?'#fffaf0':INK);alan(X,y+8,214,64,()=>MG.sekme=id)});
  const kx=x+w-82;dgm('',kx,y+12,62,58,()=>panelKapat(),{r:16});cizgi(`M${kx+22},${y+29}l18,18m0,-18l-18,18`,6,'#fffaf0');
  if(MG.sekme==='yukselt')yukseltCiz(x,y+80,w,h-80);else gorunumCiz(x,y+80,w,h-80);
  if(MG.onay)onayCiz()}
@@ -79,13 +94,16 @@ function kartCiz(u,x,y,w,h){
  boya(kutu(x+w-fw-10,y+h-43,fw,34,11),s?(a?'#9bd4be':'#e3eedd'):'#f6cf6a',{g:0,w:1.9});Y(f,x+w-fw/2-10,y+h-25,19,INK);
  alan(x,y,w,h,()=>u.hepsi?(s?0:MG.onay=u):onizle(u))}
 function yukseltCiz(x,y,w,h){
- Y('Oyunda kazandığın parayla alınır',x+34,y+34,24,'#8a5a48','left',600);boya(elips(x+w-150,y+34,14,14),'#f9d36b',{d:3,w:2.1});Y('₺',x+w-150,y+34,17,'#9a5a30');Y(Math.floor(G.para)+'',x+w-126,y+35,27,INK,'left');
+ Y('Oyunda kazandığın parayla alınır',x+34,y+34,24,'#8a5a48','left',600);boya(elips(x+w-150,y+34,14,14),'#f9d36b',{d:3,w:2.1});Y('₺',x+w-150,y+34,17,'#9a5a30');Y(paraYaz(G.para),x+w-126,y+35,27,INK,'left');
  const a=16,cw=(w-48-a)/2,kh=Math.min(190,(h-66-20-a)/2);
- YUKSELT.forEach((u,i)=>{const X=x+24+(i%2)*(cw+a),Y0=y+64+(i>>1)*(kh+a),s=MG.yuk.has(u.id),t=kh-32;boya(kutu(X,Y0,cw,kh,16),'#fff6e4',{d:4,w:2.2});boya(kutu(X+16,Y0+16,t,t,14),'#fbe3bd',{g:0,w:1.9});
+ Object.entries(AYAR.yukselt).forEach(([id,q],i)=>{const u={...q,id,ikon:YUK_IKON[id]},acik=yukAcik(id),X=x+24+(i%2)*(cw+a),Y0=y+64+(i>>1)*(kh+a),s=yukVar(id),t=kh-32;boya(kutu(X,Y0,cw,kh,16),s?'#e6f3e6':acik?'#fff6e4':'#efe6d8',{d:4,w:2.2});boya(kutu(X+16,Y0+16,t,t,14),acik||s?'#fbe3bd':'#e2d6c4',{g:0,w:1.9});
+  g.save();if(!acik&&!s)g.globalAlpha=.45;
   if(u.ikon==='can'){g.save();g.translate(X+16+t/2,Y0+16+t/2);g.scale(1.5,1.5);olc=1.5;cizgi('M0,-34L0,-24',4);boya(elips(0,20,6,6),'#c98a2e',{g:0,w:1.8});boya(P2('M-28,18C-18,10 -22,-22 0,-26C22,-22 18,10 28,18Z'),'#f0c465',{d:5,w:2.3});g.restore();olc=1}
   else if(u.id==='goz'){ikon('somun',X+16+t/2,Y0+16+t*.34,t/92);ikon('somun',X+16+t/2,Y0+16+t*.7,t/92)}else ikon(u.ikon,X+16+t/2,Y0+16+t/2,t/84);
+  g.restore();
   const tx=X+t+36;sigdir(u.ad,tx,Y0+34,29,cw-t-52,INK);sigdir(u.alt,tx,Y0+66,21,cw-t-52,'#8d6a5c','left',600);
-  if(s){tikliRozet(tx+16,Y0+kh-42);Y('Alındı',tx+42,Y0+kh-41,24,'#4f8f78','left')}else dgm(u.bedel+' ₺',tx,Y0+kh-74,170,58,()=>{G.para-=u.bedel;MG.yuk.add(u.id);Ses.cal('para')},{b:26,pasif:G.para<u.bedel})})}
+  if(s){tikliRozet(tx+16,Y0+kh-42);Y('Alındı',tx+42,Y0+kh-41,24,'#4f8f78','left')}else if(!acik){kilit(tx+18,Y0+kh-46,.95);Y(u.gun+'. günü tamamla',tx+46,Y0+kh-55,22,'#7a5546','left');Y(paraYaz(u.bedel)+' ₺',tx+46,Y0+kh-29,20,'#a08573','left')}
+  else dgm(paraYaz(u.bedel)+' ₺',tx,Y0+kh-74,170,58,()=>yukAl(id),{b:26,pasif:G.para<u.bedel})})}
 /* ---- satın alma onayı ---- */
 function onayCiz(){
  BUTON=[];g.fillStyle='rgba(58,34,42,.5)';g.fillRect(-ex,-ey,W+2*ex,H+2*ey);const u=MG.onay,w=620,h=386,x=(W-w)/2,y=(H-h)/2;

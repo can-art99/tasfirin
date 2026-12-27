@@ -7,16 +7,16 @@ const SADAKA={bedel:5,gonul:3};
 const kutuTuttu=p=>{const[x,y]=KAV();return Math.abs(p.x-x)<54&&p.y>y-108&&p.y<y+8};
 function sadakaVer(){
   const o=G.ozet,[x,y]=KAV(),olmaz=s=>{yaz(s,x,y-128,'#ffe08a');Ses.cal('olmadi')};
-  if(G.aski.length>=6)return olmaz('Askı dolu');
+  if(G.aski.length>=askiYeri())return olmaz('Askı dolu');
   if(o.bahsis<SADAKA.bedel)return olmaz('Kutuda '+SADAKA.bedel+' ₺ birikmeli');
   o.bahsis-=SADAKA.bedel;G.sadaka++;G.kavSalla=.4;
   const i=G.aski.length;G.aski.push({...yeniHamur('somun'),p:1,b:1.05,ciz:ORN.somun.ciz});
-  if(!az)ucan.push({aski:1,x,y:y-120,X:1112+(i%3)*56+askiX(),Y:206+(i/3|0)*84+askiY(),t0:G.sn});
+  if(!az)ucan.push({aski:1,x,y:y-120,X:askiNokta(i)[0]+askiX(),Y:askiNokta(i)[1]+askiY(),t0:G.sn});
   o.aski++;say('aski');gonul(SADAKA.gonul);yaz('+'+SADAKA.gonul+' gönül',1160+askiX(),110+askiY(),'#ffd977');yaz('-'+SADAKA.bedel+' ₺',x,y-128,'#c9f0dc');Ses.cal('hazir');
 }
 // Kutuyu hiç kullanmayan oyuncuya yeterince para birikince bir kez anlatılır.
 function sadakaIpucu(){
-  if(!G.sadaka&&G.ozet.bahsis>=SADAKA.bedel&&G.aski.length<6){
+  if(!G.sadaka&&G.ozet.bahsis>=SADAKA.bedel&&G.aski.length<askiYeri()){
     const X=1160+askiX(),Y0=414+SY;kagit(X-104,Y0-27,208,54,13,'#ffe9a8');cizgi(`M${X-104},${Y0-6}L${X-118},${Y0+3}L${X-104},${Y0+10}`,2.2);
     Y('Kutuya dokun,',X,Y0-11,20,INK);Y(SADAKA.bedel+' ₺ ile askıya ekmek',X,Y0+12,19,INK,'center',600);
   }

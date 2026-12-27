@@ -99,7 +99,7 @@ function arkaDukkan(){
  boya(kd(182,80,860,328+SY,8),t.cerceve,{d:6});R(200,96,824,292+SY,0,t.cam);
  g.save();askiYerine();
  yerGolge(1174,246,102,146);boya(kd(1070,96,196,280,14,2),t.cerceve,{d:6});boya(kd(1081,107,174,258,8,1.5),t.pano,{d:6});
- Y('Askıda',1168,133,31,'#fff7e8');Y('ekmek',1168,161,31,'#fff7e8');for(let i=0;i<6;i++){const x=1112+(i%3)*56,y=206+(i/3|0)*84;boya(kutu(x-3.5,y-12,7,17,3),'#f6cf6a',{g:0,w:1.6});boya(elips(x,y+5,5.5,5),'#f6cf6a',{g:0,w:1.6})}
+ Y('Askıda',1168,133,31,'#fff7e8');Y('ekmek',1168,161,31,'#fff7e8');for(let i=0;i<askiYeri();i++){const [x,y]=askiNokta(i);boya(kutu(x-3.5,y-12,7,17,3),'#f6cf6a',{g:0,w:1.6});boya(elips(x,y+5,5.5,5),'#f6cf6a',{g:0,w:1.6})}
  g.restore();temaSus(t);ustSerit()}
 function onTezgah(){const a=SY,t=tema().tahta;tahtalar(-ex,402+a,W+2*ex,H+ey-402-a,4+Math.round((DY-SY)/45),t[0],t[1]);boya(P2(`M${-ex-9},${386+a}L${W+ex+9},${386+a}L${W+ex+9},${414+a}L${-ex-9},${414+a}Z`),t[2],{d:5});
  ortu(sepetY());acikDefter(270,434+a);kasaCiz(...kasaYer());susler();

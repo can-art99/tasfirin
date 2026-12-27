@@ -97,7 +97,7 @@ function dukkanCop(){
 }
 function yanikIpucu(){if(!G.top.cop&&G.raf.some(yanik)&&!d)ipucu('Yanık satılmaz. Dokun, çöpe gitsin.',612,sepetY()-(G.raf.length<7?72:112))}
 function sahneDukkan(){serBg('dukkan');cam();hediyeler(false);G.must.forEach(kisi);serBg('tezgah');dukkanKedi();kasaTutar();bahsisKavanozu(...KAV(),G.ozet.bahsis);hediyeler(true);const A=askiY(),B=sepetY();
- g.save();askiYerine();for(let i=0;i<G.aski.length-ucan.filter(q=>q.aski&&G.sn-q.t0<.34).length;i++)if(!(d&&d.ne==='mal'&&d.kay==='aski'&&i===G.aski.length-1))poset(1112+(i%3)*56,206+(i/3|0)*84);g.restore();
+ g.save();askiYerine();for(let i=0;i<G.aski.length-ucan.filter(q=>q.aski&&G.sn-q.t0<.34).length;i++)if(!(d&&d.ne==='mal'&&d.kay==='aski'&&i===G.aski.length-1))askiPoset(i);g.restore();
  G.must.forEach(balon);G.must.forEach(soruDugme);
  for(const p of G.par)if(p.tur==='bozuk'&&p.t>0)boya(elips(p.x,p.y,10,10),'#f9d36b',{g:0,w:2});
  sepetler();sepetUcan();dukkanCop();sadakaIpucu();yanikIpucu();
@@ -166,7 +166,7 @@ function ust(){const dk=360+cl(G.t/AYAR.gunSuresi)*720|0,o=US+UH/2+1;
  if(G.gor==='firin')biletler();
  else{const mv=muhtarVar();if(mv)muhtarKutu(o);else sigdir(gunYazi(),424,o,28,mx>=.9?236:440,'#fff6e4','left');
   // Muhtarın kutucuğu varken uyarı biraz daralır ve sağa yanaşır.
-  if(mx>=.9){const s=1+.04*Math.sin(G.sn*7),w=mv?160:192;g.save();g.translate(mv?810:776,o);g.scale(s,s);boya(kutu(-w/2,-20,w,40,13),mx>1.32?'#d9604e':'#ffe08a',{g:0,w:2.2});Y(mx>1.32?'Yanıyor!':'Pişti, çıkar',0,0,mv?24:25,mx>1.32?'#fff':INK);g.restore()}}
+  if(mx>=.9){const s=1+.04*Math.sin(G.sn*7),w=mv?160:192;g.save();g.translate(mv?810:776,o);g.scale(s,s);boya(kutu(-w/2,-20,w,40,13),mx>1.32?'#d9604e':'#ffe08a',{g:0,w:2.2});Y(mx>1.32?'Yanıyor!':yukVar('can')&&mx>=CAN_ESIK?'Yanacak!':'Pişti, çıkar',0,0,mv?24:25,mx>1.32?'#fff':INK);g.restore()}}
  ustDugmeler(902,false);
  const[x,,w]=BT.gec,X=x+w/2;serit(x,w,'#e98568');Y(G.gor==='firin'?'Dükkân':'Fırın',X+15,o,29,'#fffaf0');
  g.save();g.translate(x+34,o);if(G.gor==='firin')g.rotate(Math.PI);cizgi('M-10,-4L0,6L10,-4',4.6,'#fffaf0');g.restore()}

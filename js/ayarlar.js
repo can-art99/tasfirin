@@ -1,7 +1,7 @@
 /* ============ AYARLAR (dengeyi buradan değiştir) ============ */
-// gozYeri: fırın gözüne ve küreğe sığan ürün sayısı. İkili gözler ileride yükseltme olarak açılacak.
+// gozYeri: fırın gözüne ve küreğe sığan ürün sayısı, ikili göz alınınca bir artar. askiYeri: askıdaki çengel sayısı.
 // bant.gecis: bantta iki hamur arasındaki saniye. Büyütülürse bant yavaşlar.
-const AYAR={gunSuresi:255,bant:{gecis:3},muzikSesi:.3,maxMusteri:2,gozYeri:1,hamurBedeli:4,odunBedeli:3,
+const AYAR={gunSuresi:255,bant:{gecis:3},muzikSesi:.3,maxMusteri:2,gozYeri:1,askiYeri:6,odunIsi:20,hamurBedeli:4,odunBedeli:3,
   urun:{
     // acilis: alınabildiği gün, bedel: açma ücreti, yaninda: birlikte gelen alet
     somun:{ad:'ekmek',baslik:'Ekmek',fiyat:20,sure:21,boy:54,acilis:1,bedel:0},
@@ -24,6 +24,12 @@ const AYAR={gunSuresi:255,bant:{gecis:3},muzikSesi:.3,maxMusteri:2,gozYeri:1,ham
     peynir:{baslik:'Peynir',acilis:11,gider:.125,enCok:4,ile:'Poğaça ile'},
     kiyma:{baslik:'Kıyma',acilis:14,gider:.2,enCok:6,ile:'Kır pidesi ile',satan:'kir'},
     tahin:{baslik:'Tahin',acilis:20,gider:.22,enCok:6,ile:'Tahinli çörek ile'}},
+  // Yükseltmeler oyun parasıyla alınır. gun: bu gün tamamlanınca açılır.
+  yukselt:{
+    can:{ad:'Fırın çanı',alt:'Yanmadan önce uyarır',gun:18,bedel:2000},
+    aski:{ad:'Geniş askı',alt:'Askıya dokuz ekmek sığar',gun:19,bedel:2250,yer:9},
+    odun:{ad:'Büyük odun',alt:'Ateş daha uzun yanar',gun:21,bedel:2500,isi:34},
+    goz:{ad:'İkili göz',alt:'Her göze iki ürün sığar',gun:22,bedel:3000,yer:2}},
   goz:[{x:912,k:1.3},{x:1032,k:1},{x:1152,k:.76}]};
 
 /* ============ SES DOSYALARI ============
