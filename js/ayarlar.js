@@ -26,10 +26,10 @@ const AYAR={gunSuresi:255,bant:{gecis:3},muzikSesi:.3,maxMusteri:2,gozYeri:1,ask
     tahin:{baslik:'Tahin',acilis:20,gider:.22,enCok:6,ile:'Tahinli çörek ile'}},
   // Yükseltmeler oyun parasıyla alınır. gun: bu gün tamamlanınca açılır.
   yukselt:{
-    can:{ad:'Fırın çanı',alt:'Yanmadan önce uyarır',gun:18,bedel:2000},
-    aski:{ad:'Geniş askı',alt:'Askıya dokuz ekmek sığar',gun:19,bedel:2250,yer:9},
-    odun:{ad:'Büyük odun',alt:'Ateş daha uzun yanar',gun:21,bedel:2500,isi:34},
-    goz:{ad:'İkili göz',alt:'Her göze iki ürün sığar',gun:22,bedel:3000,yer:2}},
+    can:{ad:'Fırın çanı',alt:'Yanmadan önce uyarır',gun:15,bedel:2000},
+    aski:{ad:'Geniş askı',alt:'Askıya dokuz ekmek sığar',gun:20,bedel:2250,yer:9},
+    odun:{ad:'Büyük odun',alt:'Ateş daha uzun yanar',gun:25,bedel:2500,isi:34},
+    goz:{ad:'İkili göz',alt:'Her göze iki ürün sığar',gun:30,bedel:3000,yer:2}},
   goz:[{x:912,k:1.3},{x:1032,k:1},{x:1152,k:.76}]};
 
 /* ============ SES DOSYALARI ============
