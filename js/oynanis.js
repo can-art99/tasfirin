@@ -56,7 +56,7 @@ function yerel(e){
  if(r&&r.width&&r.height){x=(x-r.left)*innerWidth/r.width;y=(y-r.top)*innerHeight/r.height}
  if(rot)[x,y]=[y,innerWidth-x];return{x:(x-ox)/S,y:(y-oy)/S}}
 const ic=(p,x,y,w,h)=>p.x>x&&p.x<x+w&&p.y>y&&p.y<y+h;
-const BT={gec:[1050,7,216,62],defter:[900,8,66,66],dur:[978,8,66,66],ana:[70,392,300,92],mag:[934,8,172,66],zarf:[0,0,0,0],haber:[0,0,0,0]};
+const BT={gec:[1050,7,216,62],defter:[900,8,66,66],dur:[978,8,66,66],ana:[70,392,300,92],mag:[934,8,172,66],zarf:[0,0,0,0],haber:[0,0,0,0],gonul:[0,0,0,0]};
 const sepetX=i=>sepetYer(i)[0],sepetY=()=>500+SY+(DY-SY)*.45,askiY=()=>SY*.6,askiX=()=>ADA.sag?-28:0;
 // Ada sağdaysa askı panosu küçülüp pencereyle adanın arasına girer.
 function askiYerine(){g.translate(0,askiY());if(ADA.sag){g.translate(1046,96);g.scale(.79,.79);g.translate(-1070,-96)}}
@@ -113,6 +113,7 @@ cv.addEventListener('pointerdown',e=>{
  if(G.ekran==='hikaye'){hikayeDokun(p);return}
  if(G.ekran==='sohbet'){sohbetDokun(p);return}
  if(haberDokun(p))return;
+ if((G.ekran==='giris'||G.ekran==='oyun'&&!d)&&ic(p,...BT.gonul)){Ses.cal('tikla');panelAc('gonul');return}
  for(const[b,e]of[['mag',{giris:1,ozet:1}],['zarf',{giris:1}]])if(e[G.ekran]&&ic(p,...BT[b])){Ses.cal('tikla');b==='mag'?magazaAc():panelAc('yenilik');return}
  if(G.ekran!=='yukleme')for(const b of ['defter','dur'])if(ic(p,...BT[b])){Ses.basla();Ses.cal('tikla');panelAc(b==='defter'?'defter':G.ekran==='oyun'?'durdur':'ayar');return}
  if(G.ekran==='ozet'&&ciftGec())return;

@@ -21,7 +21,7 @@ cv.addEventListener('pointerup',e=>{if(!basili||e.pointerId!==pd.id)return;const
 cv.addEventListener('pointercancel',()=>{basili=null});
 
 function panelCiz(){BUTON=[];if(G.panel==='magaza'&&MG.on){onizleCiz();return}g.fillStyle='rgba(58,34,42,.55)';g.fillRect(-ex,-ey,W+2*ex,H+2*ey);
- ({durdur:molaCiz,ayar:ayarCiz,defter:defterCiz,magaza:magazaCiz,yenilik:yenilikCiz})[G.panel]()}
+ ({durdur:molaCiz,ayar:ayarCiz,defter:defterCiz,magaza:magazaCiz,yenilik:yenilikCiz,gonul:gonulCiz})[G.panel]()}
 function kart(w,h,s){const x=(W-w)/2,y=(H-h)/2;kagit(x,y,w,h,28);kontur(kutu(x+10,y+10,w-20,h-20,20),1.8,'#e7cfae');Y(s,W/2,y+52,44,INK);return[x,y]}
 function molaCiz(){
  const[x,y]=kart(460,484,'Mola'),w=340,X=x+60;
@@ -62,7 +62,7 @@ function defterCiz(){
  const {y}=DF();
  // sekmeler kapağın arkasından çıkar
  SEKME.forEach(([id,s,c],i)=>{const x=74+i*196,a=id===sekme,t=a?y-62:y-52;boya(P2(`M${x},${y+20}L${x},${t+14}Q${x},${t} ${x+14},${t}L${x+170},${t}Q${x+184},${t} ${x+184},${t+14}L${x+184},${y+20}Z`),a?'#fffaf0':c,{d:5,w:2.3});Y(s,x+92,t+(a?32:28),25,INK);
-  const n=id==='urun'?alinabilir().filter(t=>G.para>=KALEM[t].bedel).length:id==='gorev'?gorevler().filter(q=>q.bitti&&!q.alindi).length:id==='basarim'?BASARIM.filter(b=>basarim(b).hazir).length:0;if(n){boya(elips(x+174,t+6,13,13),'#d9604e',{g:0,w:2});Y(n+'',x+174,t+6,18,'#fffaf0')}
+  const n=id==='urun'?alinabilir().filter(t=>G.para>=KALEM[t].bedel).length:id==='gorev'?gorevler().filter(q=>q.bitti&&!q.alindi).length+(isHediyesi()?1:0):id==='basarim'?BASARIM.filter(b=>basarim(b).hazir).length:0;if(n){boya(elips(x+174,t+6,13,13),'#d9604e',{g:0,w:2});Y(n+'',x+174,t+6,18,'#fffaf0')}
   alan(x,t,184,y-t+8,()=>{sekme=id;sayfa=0})});
  kagit(874,12,176,48,14);boya(elips(902,36,14,14),'#f9d36b',{d:3,w:2.1});Y('₺',902,36,17,'#9a5a30');Y(Math.floor(G.para)+'',980,36,26,INK);
  const kx=1166;dgm('',kx,6,66,60,()=>panelKapat(),{r:16});cizgi(`M${kx+23},23l20,20m0,-20l-20,20`,6,'#fffaf0');
@@ -100,9 +100,26 @@ function gorevSayfa(){
  // defterin kenarına çizilmiş fırın kedisi
  g.save();g.translate(X,O+D.ic*.2);const s=Math.min(1.7,D.ic/300);g.scale(s,s);g.globalAlpha=.5;g.fillStyle=doku('#f6cf6a');g.beginPath();g.ellipse(0,-46,118,74,0,0,T);g.fill();g.globalAlpha=1;olc=s;
  kedi(-58,28);sepet(50,30,104,46,()=>{for(let i=0;i<3;i++)urun(ORN.simit,28,-20-i*9,.6,.48);for(const[x,r]of[[58,-1.3],[78,-1.05]]){g.save();g.translate(x,-36);g.rotate(r);urun(ORN.somun,0,0,.56,1,false);g.restore()}});g.restore();olc=1;
+ isHediyeCiz(X,D.ust+62);
  const n=l.filter(q=>q.bitti).length;Y(n+' / '+l.length+' tamam',X,D.ust+D.ic-58,28,'#5f9f8c');Y('Yeni işler: '+kalanSure(),X,D.ust+D.ic-22,23,'#8d6a5c','center',600);
  const ar=10,h=Math.min(124,(D.ic-ar*3)/4),y0=D.ust+(D.ic-h*4-ar*3)/2;
  l.forEach((q,i)=>satir(D.sag,y0+i*(h+ar),D.w-6,h,{ad:q.ad,alt:q.alindi?'Ödül alındı':q.bitti?'Tamamlandı, ödülünü al':'Bugün için',ikon:q.ikon,var:q.var,hedef:q.n,odul:q.o,hazir:q.bitti&&!q.alindi,tamam:q.alindi,al:()=>gorevAl(q)}))}
+// Bütün işler bitince başlığın altında hediye şeridi, alınınca paralar kasaya uçar.
+function isHediyeCiz(X,y){
+ const t=G.sn-isHediyeSn,w=356,h=68,x=X-w/2;
+ if(isHediyesi()){boya(kutu(x,y,w,h,14),'#e6f3e6',{d:4,w:2.2});g.save();g.translate(x+40,y+36);if(!az)g.rotate(Math.sin(G.sn*6)*.07);hediyeKutu();g.restore();
+  Y('Bütün işler bitti!',x+78,y+22,19,'#4f8f78','left',700);Y(IS_HEDIYE+' ₺',x+78,y+47,26,INK,'left');dgm('Al',x+w-104,y+8,92,54,isHediyeAl,{b:25,...YESIL})}
+ else if(G.gorev.hep){boya(elips(X-104,y+30,14,14),'#9bd4be',{g:0,w:2});cizgi(`M${X-110},${y+30}l5,5 8,-10`,3.2,INK);Y('Günün hediyesi alındı',X-80,y+31,22,'#4f8f78','left',700)}
+ if(t<1.1&&!az)for(let i=0;i<8;i++){const q=cl((t-i*.05)/.7);if(q<=0||q>=1)continue;const a=x+60,b=y+36;boya(elips(lerp(a,902,q),lerp(b,36,q)-Math.sin(q*Math.PI)*(70+i*9),12,12),'#f9d36b',{g:0,w:2})}}
+// Gönül göstergesine dokununca ne işe yaradığı. Yüzdeler başlangıçtaki 50 gönüle göredir.
+function gonulCiz(){
+ const M=METIN_GONUL,n=Math.round(G.gonul),w=640,h=486,[x,y]=kart(w,h,M.baslik),yz=(a,b)=>Math.round((a/b-1)*100),sabir=yz(1.3-50/170,1.3-n/170),bah=yz(.6+n/100,1.1);
+ ikon('kalp',x+74,y+118,.95);bar(x+112,y+107,w-172,n,100);
+ [[M.sabir,sabir],[M.bahsis,bah]].forEach(([s,v],i)=>{const Y0=y+166+i*46;Y(s,x+50,Y0,25,INK,'left',700);Y(v?(v>0?M.fazla:M.eksik).replace('%n',Math.abs(v)):M.normal,x+w-50,Y0,25,v<0?'#c9584a':'#4f8f78','right')});
+ cizgi(`M${x+50},${y+242}l${w-100},0`,1.6,'#e7cfae');
+ [[M.artar,M.artarSoz,'#4f8f78'],[M.azalir,M.azalirSoz,'#c9584a']].forEach(([s,l,c],i)=>{const Y0=y+270+i*66;Y(s,x+50,Y0,23,c,'left');l.forEach((q,j)=>Y(q,x+158,Y0+j*28,22,'#7a5546','left',600))});
+ dgm(M.tamam,x+w/2-150,y+h-90,300,66,()=>panelKapat(),{b:28,...YESIL})}
+const METIN_GONUL={baslik:'Mahallenin gönlü',sabir:'Müşterinin sabrı',bahsis:'Bahşiş',fazla:'%%n fazla',eksik:'%%n az',normal:'Normal',artar:'Artar',artarSoz:['Askıya ekmek asınca, ihtiyacı olana verince,','veresiye yazınca ve indirim yapınca.'],azalir:'Azalır',azalirSoz:['Müşteri bekleyip giderse, isteği geri çevrilirse.'],tamam:'Tamam'};
 function basarimSayfa(){
  const D=DF(),ar=10,kac=H<700?4:6,h=Math.min(124,(D.ic-ar*(kac-1))/kac),y0=D.ust+(D.ic-h*kac-ar*(kac-1))/2,son=Math.ceil(BASARIM.length/(kac*2))-1;sayfa=Math.min(sayfa,son);
  // Ödülü hazır olanlar öne gelir.
