@@ -1,0 +1,61 @@
+name: Tas Firin Android
+on:
+  push:
+    branches: [main, android/play-console]
+    paths: ['android/**', '.github/workflows/android.yml', 'index.html', 'js/**', 'ses/**', 'font/**', 'gorsel/**', 'ios/**/Icon.png']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - run: |
+          sdkmanager "platforms;android-36" "build-tools;35.0.0"
+          gradle -p android assembleDebug bundleRelease --no-daemon
+          cp android/build/outputs/apk/debug/*.apk TasFirin-test.apk
+          cp android/build/outputs/bundle/release/*.aab TasFirin-unsigned.aab
+          for asset in index.html js/baslat.js ses/muzik.m4a font/baloo-2-latin-wght-normal.woff2; do
+            unzip -p TasFirin-test.apk "assets/$asset" | cmp - "$asset"
+            unzip -p TasFirin-unsigned.aab "base/assets/$asset" | cmp - "$asset"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TasFirin-test
+          path: TasFirin-test.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TasFirin-unsigned
+          path: TasFirin-unsigned.aab
+      - name: Sign Play bundle on manual main builds
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        env:
+          KEY_B64: ${{ secrets.TASFIRIN_UPLOAD_BASE64 }}
+          STORE_PASS: ${{ secrets.TASFIRIN_STORE_PASSWORD }}
+          KEY_PASS: ${{ secrets.TASFIRIN_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.TASFIRIN_KEY_ALIAS }}
+        run: |
+          set -eu
+          umask 077
+          key="$RUNNER_TEMP/upload.jks"
+          trap 'rm -f "$key"' EXIT
+          printf %s "${KEY_B64:?Missing upload key}" | base64 --decode > "$key"
+          jarsigner -keystore "$key" -storepass:env STORE_PASS -keypass:env KEY_PASS -signedjar TasFirin-play.aab TasFirin-unsigned.aab "$KEY_ALIAS"
+          jarsigner -verify TasFirin-play.aab
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        with:
+          name: TasFirin-play
+          path: TasFirin-play.aab
+          if-no-files-found: error
