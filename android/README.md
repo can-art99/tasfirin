@@ -8,8 +8,9 @@ JDK 17, Android SDK 36 ve Gradle 8.11.1 ile depo kökünde `gradle -p android as
 
 - TasFirin-test.apk doğrudan cihazda denenebilir. Farklı çalıştırmalarda geçici debug imzası değişebilir. Test uygulamasını kaldırmak yerel ilerlemeyi siler.
 - TasFirin-unsigned.aab imzasız ara çıktıdır. Play'e yüklemeyin.
-- İmzalı sürüm için kalıcı yükleme anahtarını güvenli bir yerde yedekleyin. GitHub Actions secrets bölümünde TASFIRIN_UPLOAD_BASE64 (JKS dosyasının Base64 değeri), TASFIRIN_STORE_PASSWORD, TASFIRIN_KEY_ALIAS ve TASFIRIN_KEY_PASSWORD tanımlayın. Anahtarları depoya eklemeyin.
-- Birleştirmeden sonra Actions altında Tas Firin Android akışını main üzerinde elle başlatın. TasFirin-play.aab çıktısını Play Console dahili test sürümünde kullanın. Otomatik gönderim yoktur. Yeni sürüm kodu için akışı yeniden başlatın, eski çalışmayı tekrar denemek aynı kodu kullanır.
+- İmzalama ayrı bir çalıştırıcıda TASFIRIN_UPLOAD_PEM_B64 sırrıyla yapılır. Bu kayıt özel anahtar ve sertifikayı içerir. Silmeyin ve depoya eklemeyin.
+- TasFirin-Play çıktısındaki TasFirin.aab dosyasını Play Console'a yükleyin. tasfirin-upload.crt açık sertifikadır. SHA256SUMS dosyası bütünlük kontrolü içindir. Google Play'e otomatik gönderim yoktur.
+- Her yeni çalıştırma sürüm kodunu artırır. Aynı çalışmayı yeniden denemek sürüm kodunu değiştirmez.
 
 ## Cihaz kontrolü
 
