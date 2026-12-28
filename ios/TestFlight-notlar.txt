@@ -1,13 +1,10 @@
 Yenilikler
-• Yeni giriş ekranı: Defter ve Mağaza altta, gönül ve para üstte.
-• "Fırında yeni ne var?" penceresi ve içinde 100 ₺ hediye. Zarfa dokununca yeniden açılır.
-• Gün sonunda da Mağaza düğmesi var.
-• Sözler harf harf yazılıyor, müşteriler ve kahvedekiler hafifçe mırıldanıyor.
-• Kahvede müzik yerine çay kaşığı, zar ve soba sesi var.
-• Düğme, odun, ateş, zil, satış, bahşiş ve kapı sesleri yenilendi.
-• Müzik girişte açık, çalışırken kısık. Ekranlar yumuşak geçiyor.
+• Mağazada Görünüm bölümü: dükkân, fırın, kürek, kasa, sepet, masa süsü ve kedi. Karta dokununca önce izlersin, istersen satın alırsın.
+• Günün dört işi bitince Defter'de 50 ₺ hediye çıkıyor.
+• Kalbe dokununca gönülün ne işe yaradığı yazıyor.
+• Gün sonu ezgisi artık genel müzikle karışmıyor.
 
-Lütfen dene
-• Müzik, mırıltı ve efektlerin dengesi nasıl?
-• Yazının akış hızı iyi mi?
-• Uygulamayı arka plana alıp dön, ses geliyor mu?
+Lütfen dene (TestFlight'ta satın almak ücretsiz, kartından para çekilmez)
+• Bir ürün satın al, bir başkasında vazgeç.
+• Oyunu silip yeniden kur, "Satın alımları geri yükle"ye bas. Aldıkların geliyor mu?
+• Fiyatlar doğru görünüyor mu?
