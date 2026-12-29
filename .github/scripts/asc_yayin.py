@@ -67,15 +67,15 @@ def iletisim():
     return "dolu"
 adim("inceleme iletişimi", iletisim)
 
-EK = ["Tas-Firin-oyun-ici.mp4", "Tas-Firin-ekran-kaydi.mp4"]
+EK = ["Tas-Firin-inceleme.mp4"]  # Apple tek ek kabul ediyor
 def ekler():
-    """İnceleme ekibinin gördüğü Attachment alanı. Yalnızca bu iki addaki dosyayı yeniler, başka dosyaya dokunmaz."""
+    """İnceleme ekibinin gördüğü Attachment alanı. Yalnızca adı "Tas-Firin" ile başlayan dosyayı yeniler, başka dosyaya dokunmaz."""
     r = call("GET", f"/appStoreVersions/{v['id']}/appStoreReviewDetail")["data"]["id"]
     var = call("GET", f"/appStoreReviewDetails/{r}/appStoreReviewAttachments", limit=20)["data"]
     for ad in EK:
         veri = urllib.request.urlopen("https://raw.githubusercontent.com/can-art99/tasfirin/magaza-medya/" + ad, timeout=180).read()
-        ozet = hashlib.md5(veri).hexdigest(); ayni = [x for x in var if x["attributes"]["fileName"] == ad]
-        if any(x["attributes"].get("sourceFileChecksum") == ozet and (x["attributes"].get("assetDeliveryState") or {}).get("state") == "COMPLETE" for x in ayni): continue
+        ozet = hashlib.md5(veri).hexdigest(); ayni = [x for x in var if x["attributes"]["fileName"].startswith("Tas-Firin")]
+        if any(x["attributes"]["fileName"] == ad and x["attributes"].get("sourceFileChecksum") == ozet and (x["attributes"].get("assetDeliveryState") or {}).get("state") == "COMPLETE" for x in ayni): continue
         for x in ayni: call("DELETE", f"/appStoreReviewAttachments/{x['id']}")
         x = call("POST", "/appStoreReviewAttachments", {"data": {"type": "appStoreReviewAttachments", "attributes": {"fileName": ad, "fileSize": len(veri)}, "relationships": {"appStoreReviewDetail": {"data": {"type": "appStoreReviewDetails", "id": r}}}}})["data"]
         for o in x["attributes"]["uploadOperations"]:
