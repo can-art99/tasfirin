@@ -2,12 +2,17 @@
 import sys, time
 from asc_ortak import call, uygulama, Hata, BUNDLE
 BEKLENEN, SURUM = 35, "1.0"
+SADECE_BAK = True  # yeniden göndermek için Erol Can'ın onayıyla False yapılır
 if BUNDLE != "com.canart99.tasfirin": sys.exit("SORUN başka uygulama")
 app = uygulama(BUNDLE)["id"]
 v = next((x for x in call("GET", f"/apps/{app}/appStoreVersions", limit=20)["data"] if x["attributes"]["versionString"] == SURUM), None)
 if not v: sys.exit("SORUN 1.0 sürümü yok")
 a = v["attributes"]; print("DURUM sürüm", a["versionString"], a["appStoreState"], a.get("releaseType"))
 o = call("GET", f"/apps/{app}", **{"fields[apps]": "contentRightsDeclaration"})["data"]["attributes"]; print("DURUM içerik hakkı kaydı", o)
+if SADECE_BAK:
+    say = {}
+    for x in call("GET", f"/apps/{app}/inAppPurchasesV2", limit=200)["data"]: say[x["attributes"]["state"]] = say.get(x["attributes"]["state"], 0) + 1
+    print("DURUM ürünler", say); print("DURUM paketler", [(r["attributes"]["state"], r["attributes"].get("submittedDate")) for r in call("GET", "/reviewSubmissions", limit=20, **{"filter[app]": app, "filter[platform]": "IOS"})["data"]]); sys.exit(0)
 if a["appStoreState"] not in {"PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "DEVELOPER_REJECTED"}: sys.exit("SORUN sürüm gönderilecek durumda değil")
 if a.get("releaseType") != "MANUAL": sys.exit("SORUN yayın elle değil")
 call("PATCH", f"/apps/{app}", {"data": {"type": "apps", "id": app, "attributes": {"contentRightsDeclaration": "USES_THIRD_PARTY_CONTENT"}}})
