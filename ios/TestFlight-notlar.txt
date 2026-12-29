@@ -1,5 +1,5 @@
 Yenilikler
-• Ayarlar'da Gizlilik bağlantısı var.
+• App Store'a gidecek 1.0 sürümü.
 
 Lütfen dene
-• Ayarlar'ı aç, sağ üstteki Gizlilik yazısına dokun. Sayfa Safari'de açılmalı, dönünce oyun kaldığı yerde durmalı.
+• Oyun açılıyor mu, kaydın duruyor mu? Ayarlar'da Gizlilik yazısı Safari'yi açıyor mu?
