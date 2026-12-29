@@ -7,6 +7,7 @@ app = uygulama(BUNDLE)["id"]
 v = next((x for x in call("GET", f"/apps/{app}/appStoreVersions", limit=20)["data"] if x["attributes"]["versionString"] == SURUM), None)
 if not v: sys.exit("SORUN 1.0 sürümü yok")
 a = v["attributes"]; print("DURUM sürüm", a["versionString"], a["appStoreState"], a.get("releaseType"))
+o = call("GET", f"/apps/{app}", **{"fields[apps]": "contentRightsDeclaration"})["data"]["attributes"]; print("DURUM içerik hakkı kaydı", o)
 if a["appStoreState"] not in {"PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "DEVELOPER_REJECTED"}: sys.exit("SORUN sürüm gönderilecek durumda değil")
 if a.get("releaseType") != "MANUAL": sys.exit("SORUN yayın elle değil")
 call("PATCH", f"/apps/{app}", {"data": {"type": "apps", "id": app, "attributes": {"contentRightsDeclaration": "USES_THIRD_PARTY_CONTENT"}}})
