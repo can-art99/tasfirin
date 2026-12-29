@@ -76,10 +76,12 @@ def kapak():
                 return call("GET", f"/appPreviews/{p['id']}")["data"]["attributes"].get("previewFrameTimeCode")
 adim("video kapağı", kapak)
 def derleme():
-    l = [x for x in call("GET", "/builds", limit=20, sort="-uploadedDate", **{"filter[app]": app, "filter[processingState]": "VALID", "filter[preReleaseVersion.version]": v["attributes"]["versionString"]})["data"] if not x["attributes"].get("expired")]
+    l = [x for x in call("GET", "/builds", limit=20, sort="-uploadedDate", **{"filter[app]": app, "filter[processingState]": "VALID"})["data"] if not x["attributes"].get("expired")]
     if not l: raise Hata("uygun derleme yok")
+    m = call("GET", f"/builds/{l[0]['id']}/preReleaseVersion")["data"]["attributes"]["version"]; print("DURUM derlemenin sürüm adı", m, "sayfadaki", v["attributes"]["versionString"])
+    if m != v["attributes"]["versionString"]: call("PATCH", f"/appStoreVersions/{v['id']}", {"data": {"type": "appStoreVersions", "id": v["id"], "attributes": {"versionString": m}}})
     call("PATCH", f"/appStoreVersions/{v['id']}/relationships/build", {"data": {"type": "builds", "id": l[0]["id"]}})
     return l[0]["attributes"]["version"]
 adim("derleme bağlandı", derleme)
-b = call("GET", f"/appStoreVersions/{v['id']}/build").get("data"); print("DURUM bağlı derleme", b and b["attributes"].get("version"))
+b = call("GET", f"/appStoreVersions/{v['id']}/build").get("data"); print("DURUM bağlı derleme", b and b["attributes"].get("version"), "sürüm", call("GET", f"/appStoreVersions/{v['id']}")["data"]["attributes"]["versionString"])
 print("DURUM içerik hakkı", call("GET", f"/apps/{app}")["data"]["attributes"].get("contentRightsDeclaration"))
