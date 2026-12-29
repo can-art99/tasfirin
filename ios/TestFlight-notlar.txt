@@ -1,6 +1,5 @@
 Yenilikler
-• Mağazada gerçek para yeşil, oyun parası sarı ve paralı. Sekmelerin altında da yazıyor.
-• Geniş askı resmi çerçevesine sığıyor.
+• Ayarlar'da Gizlilik bağlantısı var.
 
 Lütfen dene
-• Hangisinin gerçek parayla alındığı ilk bakışta anlaşılıyor mu?
+• Ayarlar'ı aç, sağ üstteki Gizlilik yazısına dokun. Sayfa Safari'de açılmalı, dönünce oyun kaldığı yerde durmalı.

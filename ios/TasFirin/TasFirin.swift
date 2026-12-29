@@ -217,7 +217,10 @@ struct OyunGorunumu: UIViewRepresentable {
 
         func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
                      decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
-            decisionHandler(navigationAction.request.url?.scheme == "tasfirin" ? .allow : .cancel)
+            guard let adres = navigationAction.request.url, adres.scheme != "tasfirin" else { return decisionHandler(.allow) }
+            decisionHandler(.cancel)
+            // Gizlilik sayfasını Safari açar, oyun yerinde kalır.
+            if adres.host == "can-art99.github.io" { UIApplication.shared.open(adres) }
         }
     }
 }

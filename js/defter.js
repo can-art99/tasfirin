@@ -37,8 +37,11 @@ function anahtar(s,k,x,y,w){
  const v=G.ses[k];Y(s,x,y+20,28,INK,'left');const X=x+w-92;
  boya(kutu(X,y,92,44,22),v?'#8fc9bd':'#ecdcc4',{d:4,w:2.2});boya(elips(X+(v?70:22),y+22,17,17),v?'#e98568':'#fffaf0',{d:4,w:2.4});
  alan(x-20,y-8,w+40,60,()=>{G.ses[k]=v?0:1;Titre.cal('tahta');sakla()})}
+// Uygulamada bağlantıyı Safari açar (TasFirin.swift), tarayıcıda yeni sekme.
+function gizlilikAc(){const a='https://can-art99.github.io/tasfirin/gizlilik.html';Ses.cal('tikla');if(location.protocol==='tasfirin:')location.href=a;else window.open(a,'_blank','noopener')}
 function ayarCiz(){
  const mz=!!SES_DOSYA.muzik,ti=Titre.var(),hk=G.ekran!=='oyun',h=404+(mz?96:0)+(ti?72:0)+(hk?76:0),[x,y]=kart(560,h,'Ayarlar');let Y0=y+118;
+ Y('Gizlilik',x+504,y+48,21,'#9a6a4f','right');cizgi(`M${x+440},${y+61}L${x+504},${y+61}`,1.8,'#9a6a4f');alan(x+410,y+20,120,56,gizlilikAc);
  surgu('Sesler','efekt',x+60,Y0,440);Y0+=96;if(mz){surgu('Müzik','muzik',x+60,Y0,440);Y0+=96}if(ti){anahtar('Titreşim','titre',x+60,Y0-10,440);Y0+=72}
  const mag=(w)=>dgm('Mağaza',x+60,Y0+10,w,62,()=>magazaAc(),{b:28});
  if(hk){mag(440);Y0+=76}
