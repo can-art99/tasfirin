@@ -17,8 +17,8 @@ adim("telif", lambda: call("PATCH", f"/appStoreVersions/{v['id']}", {"data": {"t
 
 def yas():
     d = call("GET", f"/appInfos/{bilgi['id']}/ageRatingDeclaration")["data"]; o = d["attributes"]; print("DURUM yaş alanları", sorted(o))
-    evet = {"advertising", "gambling", "healthOrWellnessTopics", "lootBox", "messagingAndChat", "parentalControls", "ageAssurance", "unrestrictedWebAccess", "userGeneratedContent"}
-    atla = {"kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride", "developerAgeRatingInfoUrl"}
+    evet = {"advertising", "gambling", "healthOrWellnessTopics", "lootBox", "messagingAndChat", "parentalControls", "ageAssurance", "unrestrictedWebAccess", "userGeneratedContent", "datingAndRelationships", "sharedLocation", "socialMedia", "socialMediaAgeRestricted"}
+    atla = {"kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride", "developerAgeRatingInfoUrl", "gracRatingClassificationNumber"}
     yeni = {k: (False if k in evet else "NONE") for k in o if k not in atla}
     call("PATCH", f"/ageRatingDeclarations/{d['id']}", {"data": {"type": "ageRatingDeclarations", "id": d["id"], "attributes": yeni}})
     return call("GET", f"/appInfos/{bilgi['id']}")["data"]["attributes"].get("appStoreAgeRating")
@@ -75,5 +75,11 @@ def kapak():
                 call("PATCH", f"/appPreviews/{p['id']}", {"data": {"type": "appPreviews", "id": p["id"], "attributes": {"previewFrameTimeCode": "00:00:12:00"}}})
                 return call("GET", f"/appPreviews/{p['id']}")["data"]["attributes"].get("previewFrameTimeCode")
 adim("video kapağı", kapak)
+def derleme():
+    l = [x for x in call("GET", "/builds", limit=20, sort="-uploadedDate", **{"filter[app]": app, "filter[processingState]": "VALID", "filter[preReleaseVersion.version]": v["attributes"]["versionString"]})["data"] if not x["attributes"].get("expired")]
+    if not l: raise Hata("uygun derleme yok")
+    call("PATCH", f"/appStoreVersions/{v['id']}/relationships/build", {"data": {"type": "builds", "id": l[0]["id"]}})
+    return l[0]["attributes"]["version"]
+adim("derleme bağlandı", derleme)
 b = call("GET", f"/appStoreVersions/{v['id']}/build").get("data"); print("DURUM bağlı derleme", b and b["attributes"].get("version"))
 print("DURUM içerik hakkı", call("GET", f"/apps/{app}")["data"]["attributes"].get("contentRightsDeclaration"))
