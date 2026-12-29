@@ -1,10 +1,6 @@
 Yenilikler
-• Mağazada Görünüm bölümü: dükkân, fırın, kürek, kasa, sepet, masa süsü ve kedi. Karta dokununca önce izlersin, istersen satın alırsın.
-• Günün dört işi bitince Defter'de 50 ₺ hediye çıkıyor.
-• Kalbe dokununca gönülün ne işe yaradığı yazıyor.
-• Gün sonu ezgisi artık genel müzikle karışmıyor.
+• Mağazada gerçek para yeşil, oyun parası sarı ve paralı. Sekmelerin altında da yazıyor.
+• Geniş askı resmi çerçevesine sığıyor.
 
-Lütfen dene (TestFlight'ta satın almak ücretsiz, kartından para çekilmez)
-• Bir ürün satın al, bir başkasında vazgeç.
-• Oyunu silip yeniden kur, "Satın alımları geri yükle"ye bas. Aldıkların geliyor mu?
-• Fiyatlar doğru görünüyor mu?
+Lütfen dene
+• Hangisinin gerçek parayla alındığı ilk bakışta anlaşılıyor mu?
