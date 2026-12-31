@@ -1,5 +1,6 @@
 import Foundation
 import StoreKit
+import UIKit
 
 /// Görünüşlerin satın alınması. Apple'ın StoreKit'i kullanılır: ödeme ve kart Apple'dadır, oyun yalnızca neyin alındığını öğrenir.
 /// Sunucu yoktur; haklar her açılışta Apple'ın telefondaki imzalı kaydından okunur, internetsiz de çalışır.
@@ -61,6 +62,18 @@ final class Magaza {
             @unknown default: return "hata"
             }
         } catch StoreKitError.userCancelled { return "vazgecti" } catch { return "hata" }
+    }
+
+    /// Apple'ın kod ekranı. Kodu Apple denetler, oyun yalnızca yeni bir hak gelip gelmediğine bakar.
+    func kodGir(_ sahne: UIWindowScene?) async -> String {
+        guard #available(iOS 16.3, *), let sahne else { return "kodhata" }
+        let once = await haklar()
+        do { try await AppStore.presentOfferCodeRedeemSheet(in: sahne) } catch { return "kodhata" }
+        for _ in 0..<4 {
+            if await haklar() != once { return "kodoldu" }
+            try? await Task.sleep(nanoseconds: 700_000_000)
+        }
+        return "kod"
     }
 
     func geriYukle() async -> String {

@@ -136,6 +136,9 @@ struct OyunGorunumu: UIViewRepresentable {
                     oyuna("Satis.urunler(l)", ["l": await magaza.fiyatlar()])
                 case "urunler":
                     oyuna("Satis.urunler(l)", ["l": await magaza.fiyatlar()])
+                case "kod":
+                    let sonuc = await magaza.kodGir(web?.window?.windowScene)
+                    oyuna("Satis.hak(l);Satis.sonuc(k,s)", ["l": await magaza.haklar(), "k": "", "s": sonuc])
                 case "al", "geri":
                     let geri = istek["is"] as? String == "geri"
                     guard geri || Magaza.kodlar.contains(kod) else { return }

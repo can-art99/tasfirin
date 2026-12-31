@@ -49,6 +49,7 @@ const Satis={
   if(!this.fiyat[k]){this.soyle(this.durum==='bekle'?METIN_SATIS.bekle:METIN_SATIS.yok);this.tazele();return}
   this.isle=k;this.gonder('al',k)},
  geri(){if(this.isle)return;if(!this.kopru())return this.soyle(METIN_SATIS.geri);this.isle='geri';this.gonder('geri')},
+ kodGir(){if(this.isle||!this.kopru())return;this.isle='kod';this.gonder('kod')},
  // iPhone'dan gelenler
  urunler(l){for(const[k,f]of l)this.fiyat[k]=f;this.durum=l.length?'hazir':'yok'},
  hak(l){this.alinan=l;MG.sahip=new Set(SATILIK.filter(u=>l.includes(this.kod(u))).flatMap(u=>[u.id,...parcalar(u).map(q=>q.id)]));
@@ -64,7 +65,7 @@ const Satis={
  sakla(){if(this.kopru())try{localStorage.setItem(GORUNUM_KAYIT,JSON.stringify({tak:TAK,hak:this.alinan}))}catch(e){}},
  oku(){try{const q=JSON.parse(localStorage.getItem(GORUNUM_KAYIT));if(!q)return;Object.assign(TAK,q.tak);TAK.sus=q.tak?.sus||[];this.hak(q.hak||[])}catch(e){}}};
 const GORUNUM_KAYIT='tasfirin-gorunum';
-const METIN_SATIS={acilis:'App Store açılıyor...',bekle:'Fiyatlar geliyor, bir an bekle',yok:'App Store\'a ulaşılamadı, internetini kontrol et',oldu:'Hayrını gör, senin oldu',vazgecti:'',bekliyor:'Onay bekleniyor, gelince kendiliğinden açılır',geri:'Satın aldıkların geri geldi',geriyok:'Bu hesapta satın alım bulunamadı',hata:'Satın alma tamamlanamadı, biraz sonra dene'};
+const METIN_SATIS={acilis:'App Store açılıyor...',bekle:'Fiyatlar geliyor, bir an bekle',yok:'App Store\'a ulaşılamadı, internetini kontrol et',oldu:'Hayrını gör, senin oldu',vazgecti:'',bekliyor:'Onay bekleniyor, gelince kendiliğinden açılır',geri:'Satın aldıkların geri geldi',geriyok:'Bu hesapta satın alım bulunamadı',kodoldu:'Kodun kabul edildi, hayrını gör',kod:'',kodhata:'Kod ekranı açılamadı, biraz sonra dene',hata:'Satın alma tamamlanamadı, biraz sonra dene'};
 const benim=u=>parcalar(u).every(q=>MG.sahip.has(q.id));
 const deger=u=>u.d||u.id;
 const takili=u=>!u.hepsi&&parcalar(u).every(q=>q.tur==='sus'?TAK.sus.includes(deger(q)):TAK[q.tur]===deger(q));
@@ -124,7 +125,9 @@ function gorunumCiz(x,y,w,h){
  cizgi(`M${x+246},${y+12}L${x+246},${y+h-14}`,1.6,'#e7cfae');
  const l=SATILIK.filter(u=>u.tur===MG.bolum),X=x+262,B=w-262-20,a=14,cw=(B-a*2)/3,kh=Math.min(300,(h-28-a)/2),toplam=kh*2+a,Y0=y+Math.max(14,(h-toplam)/2);
  l.forEach((u,i)=>kartCiz(u,X+(i%3)*(cw+a),Y0+(i/3|0)*(kh+a),cw,kh));
- if(l.length===5){const cx=X+2*(cw+a),cy=Y0+kh+a;['Karta dokun,','dükkânında dene.'].forEach((s,i)=>Y(s,cx+cw/2,cy+kh/2-15+i*30,22,'#a9826c','center',600))}}
+ if(l.length===5){const kod=!!Satis.kopru(),cx=X+2*(cw+a),cy=Y0+kh+a;['Karta dokun,','dükkânında dene.'].forEach((s,i)=>Y(s,cx+cw/2,cy+kh/2-(kod?53:15)+i*30,22,'#a9826c','center',600));
+  // Apple'ın kod ekranı yalnızca iPhone uygulamasında var, tarayıcıda düğme çıkmaz.
+  if(kod){const bw=Math.min(170,cw-24),bx=cx+cw/2-bw/2,by=cy+kh/2+8;boya(kutu(bx,by,bw,50,15),GERCEK.renk,{d:4,w:2.2});Y('Kod gir',cx+cw/2,by+26,25,GERCEK.yazi);alan(bx-6,by-6,bw+12,62,()=>Satis.kodGir())}}}
 function kartCiz(u,x,y,w,h){
  const a=takili(u),s=benim(u),rh=h-58;boya(kutu(x,y,w,h,16),a?'#e6f3e6':'#fff6e4',{d:4,w:a?3:2.2});
  g.save();g.clip(kutu(x+8,y+8,w-16,rh-8,11));mini(u.id,x+8,y+8,w-16,rh-8,(b,c)=>urunMini(u,b,c));g.restore();kontur(kutu(x+8,y+8,w-16,rh-8,11),1.9);
