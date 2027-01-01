@@ -153,7 +153,7 @@ function kesSur(p){
  if(Math.abs(X)>KIR_B+4)return;
  // İlk kesimden sonra dilimler iki yana açılmıştır, parmağın değdiği yer ona göre bulunur.
  const x=cl(X-l.reduce((n,z)=>n+Math.sign(X-z[0])*KIR_ACIK/2,0),-37,37);
- if(l.some(z=>Math.abs(z[0]-x)<KES_ARA)){yaz('Biraz öteden kes',KY0()[0],KY0()[1]-96);Ses.cal('olmadi');return}
+ if(l.some(z=>Math.abs(z[0]-x)<KES_ARA)){yaz(Dl('Biraz öteden kes'),KY0()[0],KY0()[1]-96);Ses.cal('olmadi');return}
  l.push([x,e]);ETIKET.delete(u);KES.sn=G.sn;Ses.cal('cizik');Titre.cal('cizik');
  if(l.length>=2){KES.bit=G.sn+.7;say('dilim');Ses.cal('hazir',.5)}
 }
@@ -172,7 +172,7 @@ function kesCiz(){
  // Kesilecek yerler yalnız öneridir, başka yerden de kesilir.
  if(!KES.bit){g.save();g.setLineDash([9,8]);g.globalAlpha=t*(.8+.2*Math.sin(G.sn*5));let kal=2-n;for(const X of [-16,16]){if(!kal||(u.dil||[]).some(z=>Math.abs(z[0]-X)<16))continue;kal--;const x1=(X+(u.dil||[]).reduce((s,z)=>s+Math.sign(X-z[0])*KIR_ACIK/2,0))*KES_O;cizgi(`M${x1},-66L${x1},66`,4,'#fffaf0');cizgi(`M${x1},-66L${x1},66`,2.2,'#c9584a')}g.restore()}
  g.restore();
- if(!KES.bit&&t===1)ipucu(n?'Bir kez daha kes':'Parmağınla iki kez kes',x,y-104);
+ if(!KES.bit&&t===1)ipucu(n?Dl('Bir kez daha kes'):Dl('Parmağınla iki kez kes'),x,y-104);
  // Parmağın ucundaki bıçak
  if(d?.ne==='dilim')bicak(d.x,d.y);
 }
@@ -185,5 +185,5 @@ function bicak(x,y){
 function dilimRozet(x,y,o){
  const s=az?1:1+.04*Math.sin(G.sn*5);g.save();g.translate(x,y);g.scale(o*s,o*s);olc=o;
  boya(kutu(-58,-17,116,34,12),'#9bd4be',{d:3,w:2.2});g.save();g.translate(-47,7);g.rotate(-.5);g.scale(.26,.26);olc=o*.6;boya(P2('M-4,2Q18,-20 66,-15L66,7L10,8Z'),'#fffdf5',{g:0,w:1.8});boya(kutu(64,-17,42,24,8),'#8d5a40',{g:0,w:1.8});g.restore();olc=o;
- Y('Dilimle',17,1,20,INK);g.restore();olc=1;
+ Y(Dl('Dilimle'),17,1,20,INK);g.restore();olc=1;
 }

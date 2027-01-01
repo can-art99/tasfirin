@@ -3,8 +3,8 @@
    Arada çiftlikten yumurta ya da peynir gelir, ertesi gün o malzeme bedava olur. Yanıklar gönderilmez. */
 const CIFTLIK={enCok:5,hediye:.35,enAz:2,ara:3}; // en çok gönül, hediye olasılığı, hediye için en az ürün, iki hediye arasındaki gün
 const METIN_CIFTLIK={
- soz:['Tavuklar bayram edecek!','Keçi bunları görmesin, üstüme atlar.','Kazlar kapıda bekliyor.','Eşek simide bayılır, bilesin.','Eline sağlık usta, boşa gitmedi.'],
- hediye:{yumurta:'Tavuklardan selam var. Yarın yumurta benden!',peynir:'Bizim peynirden getireceğim. Yarın benden!'}};
+ soz:[Dl('Tavuklar bayram edecek!'),Dl('Keçi bunları görmesin, üstüme atlar.'),Dl('Kazlar kapıda bekliyor.'),Dl('Eşek simide bayılır, bilesin.'),Dl('Eline sağlık usta, boşa gitmedi.')],
+ hediye:{yumurta:Dl('Tavuklardan selam var. Yarın yumurta benden!'),peynir:Dl('Bizim peynirden getireceğim. Yarın benden!')}};
 Object.assign(KISI,{ciftci:{t:'#dba27c',u:'#c75d4c',w:45,c:-92,j:34}});
 KAS.ciftci='#8a5a34';BURUN.ciftci=[11,9.5];CANLI.ten([KISI.ciftci.t,...[.08,.22].map(q=>mix(KISI.ciftci.t,'#c4695a',q))]);
 KISI_CIZ.ciftci={
@@ -37,9 +37,9 @@ function ciftGonder(){
 function ciftSatir(X,w,q){
  const c=G.cift,n=ciftKalan().length;
  if(c){const s=az?9:G.sn-c.sn;if(s<CIFT_SURE-.5)return true;if(s>CIFT_SURE+6)return false;
-  sigdir(`Çiftliğe ${c.n} ürün gitti, +${c.puan} gönül.`+(c.h?` Yarın ${AYAR.alet[c.h].baslik.toLocaleLowerCase('tr')} bedava!`:''),X+w/2,414,24,w-120,'#ffe08a','center',700);return true}
+  sigdir(Dl`Çiftliğe ${c.n} ürün gitti, +${c.puan} gönül.`+(c.h?Dl` Yarın ${AYAR.alet[c.h].baslik.toLocaleLowerCase(DIL)} bedava!`:''),X+w/2,414,24,w-120,'#ffe08a','center',700);return true}
  if(!n)return false;
- CIF.splice(0,4,X+w-300,394+q,238,50);sigdir(`Tezgâhta ${n} ürün kaldı`,X+62,418,26,250,'#fff4dc','left',700);dgm('Çiftliğe gönder',X+w-300,399,238,42,null,{b:24,...YESIL});return true;
+ CIF.splice(0,4,X+w-300,394+q,238,50);sigdir(Dl`Tezgâhta ${n} ürün kaldı`,X+62,418,26,250,'#fff4dc','left',700);dgm(Dl('Çiftliğe gönder'),X+w-300,399,238,42,null,{b:24,...YESIL});return true;
 }
 /* Çiftçi sağdan gelir, ürünler kasasına dolar, soldan çıkar. Dokununca geçilir. */
 const CIFT_SURE=5;
@@ -60,9 +60,9 @@ function ciftSahne(M){
  if(s>2.2&&s<4.1){const a=cl((s-2.2)*6);g.save();g.globalAlpha=a;g.font='700 25px "Baloo 2",sans-serif';const w=g.measureText(c.soz).width+48,X=cl(x-w/2,14,W-w-14),yy=y-316;boya(kutu(X,yy,w,54,18),'#fffaf0',{d:3});boya(P2(`M${x-14},${yy+50}L${x+2},${yy+72}L${x+16},${yy+50}Z`),'#fffaf0',{g:0});R(x-12,yy+44,26,8,0,'#fffaf0');Y(c.soz,X+w/2,yy+28,25,INK,'center',700);g.restore()}
 }
 const ciftGec=()=>G.cift&&!az&&G.sn-G.cift.sn<CIFT_SURE-.5?(G.cift.sn=G.sn-CIFT_SURE,true):false;
-function bedavaHaber(){if(bedavaMi(G.bedava?.t))bildir('Çiftlikten geldi',AYAR.alet[G.bedava.t].baslik+' bugün bedava',G.bedava.t)}
+function bedavaHaber(){if(bedavaMi(G.bedava?.t))bildir(Dl('Çiftlikten geldi'),Dl`${AYAR.alet[G.bedava.t].baslik} bugün bedava`,G.bedava.t)}
 // Bedava malzemenin kutusunda küçük etiket
 function bedavaEtiket(){
  const a=G.bedava&&bedavaMi(G.bedava.t)&&ALETLER.find(q=>q.tur===G.bedava.t);if(!a)return;
- const w=Math.min(a.w-4,74),x=a.x+a.w/2-w/2,y=a.y-8;boya(kutu(x,y,w,23,8),'#8fcf9f',{g:0,w:1.9});sigdir('Bedava',a.x+a.w/2,y+12,17,w-8,INK,'center');
+ const w=Math.min(a.w-4,74),x=a.x+a.w/2-w/2,y=a.y-8;boya(kutu(x,y,w,23,8),'#8fcf9f',{g:0,w:1.9});sigdir(Dl('Bedava'),a.x+a.w/2,y+12,17,w-8,INK,'center');
 }

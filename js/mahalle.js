@@ -1,5 +1,5 @@
 /* ============ MAHALLE: bahşiş, hediyeler, Evet/Hayır konuşmaları, veresiye ============ */
-const KISI_AD={teyze:'Teyze',amca:'Amca',ogrenci:'Öğrenci',kurye:'Kurye',esnaf:'Esnaf',hemsire:'Hemşire',balikci:'Balıkçı',ogretmen:'Öğretmen',muzisyen:'Müzisyen',nine:'Nine',bakkal:'Bakkal',kasap:'Kasap',manav:'Manav',turist:'Turist',mudavim:'Postacı',dolmuscu:'Dolmuşçu',kararsiz:'Kararsız',aile:'Aile',emekli:'Emekli Öğretmen'};
+const KISI_AD={teyze:Dl('Teyze'),amca:Dl('Amca'),ogrenci:Dl('Öğrenci'),kurye:Dl('Kurye'),esnaf:Dl('Esnaf'),hemsire:Dl('Hemşire'),balikci:Dl('Balıkçı'),ogretmen:Dl('Öğretmen'),muzisyen:Dl('Müzisyen'),nine:Dl('Nine'),bakkal:Dl('Bakkal'),kasap:Dl('Kasap'),manav:Dl('Manav'),turist:Dl('Turist'),mudavim:Dl('Postacı'),dolmuscu:Dl('Dolmuşçu'),kararsiz:Dl('Kararsız'),aile:Dl('Aile'),emekli:Dl('Emekli Öğretmen')};
 
 /* ---- sadaka kutusu: bahşişler burada birikir. Dokununca biriken paradan askıya bir ekmek asılır,
    dokunulmayan para gün sonunda dükkâna kalır. Gönlü elle asılan ekmekten az artırır. ---- */
@@ -7,28 +7,28 @@ const SADAKA={bedel:5,gonul:3};
 const kutuTuttu=p=>{const[x,y]=KAV();return Math.abs(p.x-x)<54&&p.y>y-108&&p.y<y+8};
 function sadakaVer(){
   const o=G.ozet,[x,y]=KAV(),olmaz=s=>{yaz(s,x,y-128,'#ffe08a');Ses.cal('olmadi')};
-  if(G.aski.length>=askiYeri())return olmaz('Askı dolu');
-  if(o.bahsis<SADAKA.bedel)return olmaz('Kutuda '+SADAKA.bedel+' ₺ birikmeli');
+  if(G.aski.length>=askiYeri())return olmaz(Dl('Askı dolu'));
+  if(o.bahsis<SADAKA.bedel)return olmaz(Dl`Kutuda ${SADAKA.bedel} ₺ birikmeli`);
   o.bahsis-=SADAKA.bedel;G.sadaka++;G.kavSalla=.4;
   const i=G.aski.length;G.aski.push({...yeniHamur('somun'),p:1,b:1.05,ciz:ORN.somun.ciz});
   if(!az)ucan.push({aski:1,x,y:y-120,X:askiNokta(i)[0]+askiX(),Y:askiNokta(i)[1]+askiY(),t0:G.sn});
-  o.aski++;say('aski');gonul(SADAKA.gonul);yaz('+'+SADAKA.gonul+' gönül',1160+askiX(),110+askiY(),'#ffd977');yaz('-'+SADAKA.bedel+' ₺',x,y-128,'#c9f0dc');Ses.cal('hazir');
+  o.aski++;say('aski');gonul(SADAKA.gonul);yaz(Dl`+${SADAKA.gonul} gönül`,1160+askiX(),110+askiY(),'#ffd977');yaz('-'+SADAKA.bedel+' ₺',x,y-128,'#c9f0dc');Ses.cal('hazir');
 }
 // Kutuyu hiç kullanmayan oyuncuya yeterince para birikince bir kez anlatılır.
 function sadakaIpucu(){
   if(!G.sadaka&&G.ozet.bahsis>=SADAKA.bedel&&G.aski.length<askiYeri()){
     const X=1160+askiX(),Y0=414+SY;kagit(X-104,Y0-27,208,54,13,'#ffe9a8');cizgi(`M${X-104},${Y0-6}L${X-118},${Y0+3}L${X-104},${Y0+10}`,2.2);
-    Y('Kutuya dokun,',X,Y0-11,20,INK);Y(SADAKA.bedel+' ₺ ile askıya ekmek',X,Y0+12,19,INK,'center',600);
+    Y(Dl('Kutuya dokun,'),X,Y0-11,20,INK);Y(Dl`${SADAKA.bedel} ₺ ile askıya ekmek`,X,Y0+12,19,INK,'center',600);
   }
 }
 const KAV=()=>[985,452+SY];
 function bahsisBirak(m){
   const hiz=m.kal/m.sab;
   const pay=m.esnaf?.2:m.huy?huyBahsis(m):0;
-  if(pay&&!m.veresiye&&m.kalite>=.6){const n=Math.max(3,Math.round(m.ucret*pay));G.ozet.bahsis+=n;yaz('+'+n+' ₺ bahşiş',XM(m)+40,300+SY,'#c9f0dc');for(let i=0;i<3;i++)G.par.push({tur:'bozuk',x0:XM(m),y0:330+SY,x:XM(m),y:330+SY,t:-i*.16,o:1});return}
+  if(pay&&!m.veresiye&&m.kalite>=.6){const n=Math.max(3,Math.round(m.ucret*pay));G.ozet.bahsis+=n;yaz(Dl`+${n} ₺ bahşiş`,XM(m)+40,300+SY,'#c9f0dc');for(let i=0;i<3;i++)G.par.push({tur:'bozuk',x0:XM(m),y0:330+SY,x:XM(m),y:330+SY,t:-i*.16,o:1});return}
   if(m.fakir||m.veresiye||m.kalite<.8||hiz<.45)return;
   const n=Math.max(1,Math.round(m.ucret*(.08+.22*(hiz-.45)/.55)*(.6+G.gonul/100)*havaBahsis()));
-  G.ozet.bahsis+=n;yaz('+'+n+' ₺ bahşiş',XM(m)+40,300+SY,'#c9f0dc');
+  G.ozet.bahsis+=n;yaz(Dl`+${n} ₺ bahşiş`,XM(m)+40,300+SY,'#c9f0dc');
   for(let i=0;i<Math.min(4,n);i++)G.par.push({tur:'bozuk',x0:XM(m),y0:330+SY,x:XM(m),y:330+SY,t:-i*.16,o:1});
 }
 function bahsisKavanozu(x,y,n,o=1){
@@ -37,24 +37,24 @@ function bahsisKavanozu(x,y,n,o=1){
   g.fillStyle='rgba(226,243,240,.82)';g.fill(p);g.save();g.clip(p);
   const k=Math.min(30,Math.ceil(n/2));for(let i=0;i<k;i++){const s=i/6|0,X=((i*37)%70)-35+(s%2?6:0),Y0=-6-s*10-((i*13)%5);boya(elips(X,Y0,11,6.5,((i*7)%5-2)*.12),i%4?'#f9d36b':'#e9b65a',{g:0,w:1.6})}
   g.globalAlpha=.55;R(-34,-66,8,50,4,'#fff');g.globalAlpha=1;g.restore();kontur(p,2.2,'#4d6f70');
-  boya(kutu(-32,-97,64,12,5),'#c3dcd8',{g:0,w:2.1});boya(kutu(-33,-47,66,24,6),'#fff6e4',{g:0,w:1.8});Y('Sadaka',0,-35,17.5,INK);
+  boya(kutu(-32,-97,64,12,5),'#c3dcd8',{g:0,w:2.1});boya(kutu(-33,-47,66,24,6),'#fff6e4',{g:0,w:1.8});Y(Dl('Sadaka'),0,-35,17.5,INK);
   boya(kutu(-23,-72,46,20,6),'#478e83',{g:0,w:1.7});sigdir(n+' ₺',0,-61.5,16,40,'#fffdf2','center');
   g.restore();olc=1;
 }
 
 /* ---- hediyeler: ihtiyaç sahibi bazen bir şey bırakır, dükkânda durur ---- */
 const HEDIYE=[
-  {id:'boncuk',ad:'Nazar boncuğu',soz:'Nazar değmesin, bunu dükkânına as.'},
-  {id:'foto',ad:'Eski fotoğraf',soz:'Bu fırının eski hali. Sende dursun.',kim:'dede'},
-  {id:'resim',ad:'Çocuk resmi',soz:'Senin fırınının resmini yaptım!',kim:'cocuk'},
-  {id:'saksi',ad:'Fesleğen',soz:'Kendim yetiştirdim, tezgâhına koy.'},
-  {id:'degirmen',ad:'Kahve değirmeni',soz:'Babamdan kalmaydı. Artık senin.',kim:'dede'},
-  {id:'cezve',ad:'Bakır cezve',soz:'Bununla kendine bir kahve yap.',kim:'dede'}
+  {id:'boncuk',ad:Dl('Nazar boncuğu'),soz:Dl('Nazar değmesin, bunu dükkânına as.')},
+  {id:'foto',ad:Dl('Eski fotoğraf'),soz:Dl('Bu fırının eski hali. Sende dursun.'),kim:'dede'},
+  {id:'resim',ad:Dl('Çocuk resmi'),soz:Dl('Senin fırınının resmini yaptım!'),kim:'cocuk'},
+  {id:'saksi',ad:Dl('Fesleğen'),soz:Dl('Kendim yetiştirdim, tezgâhına koy.')},
+  {id:'degirmen',ad:Dl('Kahve değirmeni'),soz:Dl('Babamdan kalmaydı. Artık senin.'),kim:'dede'},
+  {id:'cezve',ad:Dl('Bakır cezve'),soz:Dl('Bununla kendine bir kahve yap.'),kim:'dede'}
 ];
 function hediyeGetir(m){
   const l=HEDIYE.filter(h=>!G.hediye.includes(h.id)&&(!h.kim||h.kim===m.tip));G.hediyeBekle++;
   if(!l.length||Math.random()>.3&&G.hediyeBekle<3)return;
-  const h=pick(l);G.hediye.push(h.id);G.hediyeBekle=0;m.soz=h.soz;m.yavas=1;bildir('Hediye geldi',h.ad,h.id);Ses.cal('hediye');
+  const h=pick(l);G.hediye.push(h.id);G.hediyeBekle=0;m.soz=h.soz;m.yavas=1;bildir(Dl('Hediye geldi'),h.ad,h.id);Ses.cal('hediye');
 }
 function hediyeCiz(id,x,y,o=1){
   g.save();g.translate(x,y);g.scale(o,o);const e=olc;olc=o;
@@ -88,17 +88,17 @@ function belkiSor(m){
 const gonul=n=>G.gonul=cl(G.gonul+n,0,100);
 function cevapla(m,evet){
   const tur=m.soru;m.soru=null;Ses.cal('tikla');
-  if(evet){if(tur==='veresiye'){m.veresiye=1;gonul(5)}else{m.indirim=.8;gonul(3)}m.soz=m.asil;yaz(tur==='veresiye'?'Yarına yazıldı':'%20 indirim',XM(m),250+SY,'#ffe08a');return}
-  if(tur==='pazarlik'&&Math.random()<.5){m.soz=m.asil;yaz('Canın sağ olsun',XM(m),250+SY);return}
-  m.cik=.01;m.ruh=-1;m.soz='Peki, başka zaman uğrarım.';gonul(-2);siradaki();
+  if(evet){if(tur==='veresiye'){m.veresiye=1;gonul(5)}else{m.indirim=.8;gonul(3)}m.soz=m.asil;yaz(tur==='veresiye'?Dl('Yarına yazıldı'):Dl('%20 indirim'),XM(m),250+SY,'#ffe08a');return}
+  if(tur==='pazarlik'&&Math.random()<.5){m.soz=m.asil;yaz(Dl('Canın sağ olsun'),XM(m),250+SY);return}
+  m.cik=.01;m.ruh=-1;m.soz=Dl('Peki, başka zaman uğrarım.');gonul(-2);siradaki();
 }
 const soruAlan=(m,i)=>[XM(m)-130+i*134,94+Math.round(SY*.72)+122,126,58];
 function soruDugme(m){
   if(!m.soru||m.gir<.87||m.cik)return;
-  ['Evet','Hayır'].forEach((s,i)=>{const [x,y,w,h]=soruAlan(m,i);boya(kutu(x,y+6,w,h-6,16),i?'#c9a88c':'#507f78',{g:0});boya(kutu(x,y,w,h-6,16),i?'#fff6e4':'#9bd4be',{d:5,i:.5});Y(s,x+w/2,y+h/2-3,27,INK)});
+  [Dl('Evet'),Dl('Hayır')].forEach((s,i)=>{const [x,y,w,h]=soruAlan(m,i);boya(kutu(x,y+6,w,h-6,16),i?'#c9a88c':'#507f78',{g:0});boya(kutu(x,y,w,h-6,16),i?'#fff6e4':'#9bd4be',{d:5,i:.5});Y(s,x+w/2,y+h/2-3,27,INK)});
 }
 // Veresiye alan ertesi sabah öder, üstünü de bırakır.
 function borclar(){
-  for(const b of G.veresiye){G.para+=b.n;G.ozet.kazanc+=b.n;say('kazanc',b.n);bildir('Borç ödendi',KISI_AD[b.tip]+' '+b.n+' ₺ getirdi','para')}
+  for(const b of G.veresiye){G.para+=b.n;G.ozet.kazanc+=b.n;say('kazanc',b.n);bildir(Dl('Borç ödendi'),Dl`${KISI_AD[b.tip]} ${b.n} ₺ getirdi`,'para')}
   G.veresiye=[];
 }

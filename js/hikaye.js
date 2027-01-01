@@ -1,22 +1,22 @@
 /* ============ HİKÂYE: babadan kalan fırın, bakkal abinin karşılaması, ilk günlerin esnaf desteği ============
    Bütün isimler ve konuşmalar burada. Oyun başka dile çevrilince yalnız METIN değişir. */
 const METIN={
- ad:{bakkal:'Hüsnü Abi',kasap:'Kasap Rıza',manav:'Manav Nermin'},
+ ad:{bakkal:Dl('Hüsnü Abi'),kasap:Dl('Kasap Rıza'),manav:Dl('Manav Nermin')},
  kare:[
-  'Babam bu fırında kırk yıl ekmek pişirdi. Bütün mahalle sabah ekmeğini buradan alırdı.',
-  'Babamdan bana bu not, bir de dükkânın anahtarı kaldı.',
-  'Kepengi yıllar sonra ilk kez kaldırdım.',
-  'Taş Fırın yeniden açılıyor. Hadi bakalım usta!'],
- not:['Evladım,','Bu fırın mahallenin sofrasıdır.','Ateşi sönmesin, kapısı kimseye kapanmasın.','Gerisini Hüsnü Abin anlatır.','— Baban'],
- gec:'Geç',devam:'Dokun',dokun:'Dokun, devam et',ac:'Dükkânı aç',bitir:'Bitir',izle:'Hikâyeyi izle',
+  Dl('Babam bu fırında kırk yıl ekmek pişirdi. Bütün mahalle sabah ekmeğini buradan alırdı.'),
+  Dl('Babamdan bana bu not, bir de dükkânın anahtarı kaldı.'),
+  Dl('Kepengi yıllar sonra ilk kez kaldırdım.'),
+  Dl('Taş Fırın yeniden açılıyor. Hadi bakalım usta!')],
+ not:[Dl('Evladım,'),Dl('Bu fırın mahallenin sofrasıdır.'),Dl('Ateşi sönmesin, kapısı kimseye kapanmasın.'),Dl('Gerisini Hüsnü Abin anlatır.'),Dl('— Baban')],
+ gec:Dl('Geç'),devam:Dl('Dokun'),dokun:Dl('Dokun, devam et'),ac:Dl('Dükkânı aç'),bitir:Dl('Bitir'),izle:Dl('Hikâyeyi izle'),
  bakkal:[
-  'Hoş geldin evladım! Kepengi açık görünce gözlerim doldu.',
-  'Baban bu fırında kırk yıl ekmek pişirdi. Bütün çarşı onun ekmeğiyle büyüdü.',
-  'Fırın arkada. Hamuru al, şekil ver, küreğe koy, fırına sür.',
-  'Ateşi canlı tut, sönerse odun at. Pişince üstüne dokun, dükkâna gelsin.',
-  'Siftah benden olsun. Bir ekmek ver bakalım!'],
- bakkalSag:'Eline sağlık! Babanın ekmeğinin tadı var.',
- tanis:{kasap:'Ben kasap Rıza, babanla komşuyduk. %s ver.',manav:'Ben manav Nermin, hayırlı olsun. %s alayım.',bakkal:'Yine ben geldim evladım. %s ver bakalım.'}
+  Dl('Hoş geldin evladım! Kepengi açık görünce gözlerim doldu.'),
+  Dl('Baban bu fırında kırk yıl ekmek pişirdi. Bütün çarşı onun ekmeğiyle büyüdü.'),
+  Dl('Fırın arkada. Hamuru al, şekil ver, küreğe koy, fırına sür.'),
+  Dl('Ateşi canlı tut, sönerse odun at. Pişince üstüne dokun, dükkâna gelsin.'),
+  Dl('Siftah benden olsun. Bir ekmek ver bakalım!')],
+ bakkalSag:Dl('Eline sağlık! Babanın ekmeğinin tadı var.'),
+ tanis:{kasap:Dl('Ben kasap Rıza, babanla komşuyduk. %s ver.'),manav:Dl('Ben manav Nermin, hayırlı olsun. %s alayım.'),bakkal:Dl('Yine ben geldim evladım. %s ver bakalım.')}
 };
 const ESNAF=['bakkal','kasap','manav'];
 // İlk günler müşterilerin çoğu çarşı esnafıdır. Sonra arada bir uğrarlar.

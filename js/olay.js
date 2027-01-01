@@ -3,17 +3,17 @@
    Metinler METIN_OLAY içinde. Denemek için adrese ?olay=yagmur,muhtar,marti eklenir. */
 const METIN_OLAY={
  hava:{
-  yagmur:{ad:'Yağmurlu',ust:'Bugün hava yağmurlu',alt:'Gelen az, bahşişi bol',ikon:'damla',soz:['Sırılsıklam oldum usta. %s ver de ısınayım.','Bu yağmurda sıcak ekmek ilaç gibi. %s lütfen.','Şemsiyeyi evde unuttum. %s alayım.','Paçalarım su içinde usta. %s ver.','Damlaya damlaya geldim. %s alayım.','Yağmur dinene kadar buradayım. %s!']},
-  elektrik:{ad:'Elektrik kesik',ust:'Mahallede elektrik kesik',alt:'Bir tek odun fırını yanıyor',ikon:'alev',soz:['Öbür fırınlar kapalı, iyi ki sen varsın. %s lütfen.','Mumla kahvaltı edeceğiz. %s ver usta.','Elektrik gitti ama kokun gitmemiş. %s alayım.','Asansör durdu, yürüyerek indim. %s!','Evde ocak da çalışmıyor. %s lütfen.','Karanlıkta kokuyu takip ettim. %s ver.']},
-  cuma:{ad:'Cuma',ust:'Bugün Cuma',alt:'Pide isteyen çok olur',ikon:'pide',soz:['Hayırlı cumalar usta. %s lütfen.','Hayırlı cumalar. %s alayım.','Cuman mübarek olsun usta. %s ver.','Cuma sofrasına %s lazım.','Camiden önce uğradım. %s alayım.']},
-  kalabalik:{ad:'Gazetedesin',ust:'Yazın gazetede çıktı',alt:'Bugün kalabalık olacak',ikon:'yildiz',soz:['Seni gazetede okudum. %s lütfen.','Yazıyı okuyup geldim usta. %s alayım.','Meşhur olmuşsun usta. %s lütfen.','Gazeteyi kesip sakladım. %s ver.','Yazı doğru mu bakalım? %s alayım.','Öbür mahalleden geldim. %s ver usta.']},
-  sakin:{ad:'Sakin gün',ust:'Yazar pek beğenmemiş',alt:'Bugün sakin geçer',ikon:'balon',soz:[]}},
- muhtar:['Kolay gelsin usta! Ben mahallenin muhtarıyım.','Panoya haftanın esnafını yazacağım, aklımda senin fırının var.','Bugün %n müşteriye hizmet et, fırının adını yazayım.','Bana da bir ekmek ver, dört gözle bekliyorum.'],
- muhtarSag:'Eline sağlık usta. Akşama haber beklerim.',
- yazar:['Merhaba, gazeteye mahalle fırınlarını yazıyorum.','Tek bir siparişim olacak. Yazıyı ona göre yazarım.','%s lütfen, tam kıvamında olsun.'],
- yazarIyi:'Harika! Yarın gazeteye mutlaka bak.',yazarOrta:'Güzelmiş, teşekkür ederim.',yazarKotu:'Hmm... Bunu da yazacağım.',
- not:{muhtar:'Adın mahalle panosunda! Muhtardan %o ₺ ödül.',yarim:'Muhtarın görevi yarım kaldı: %s/%n müşteri.',iyi:'Yemek yazarı bayıldı. Yarın kalabalık olur.',kotu:'Yemek yazarı beğenmedi. Yarın sakin geçer.',marti:'Martı sepetten bir simit kaptı.'},
- kapti:'Martı simidi kaptı!'
+  yagmur:{ad:Dl('Yağmurlu'),ust:Dl('Bugün hava yağmurlu'),alt:Dl('Gelen az, bahşişi bol'),ikon:'damla',soz:[Dl('Sırılsıklam oldum usta. %s ver de ısınayım.'),Dl('Bu yağmurda sıcak ekmek ilaç gibi. %s lütfen.'),Dl('Şemsiyeyi evde unuttum. %s alayım.'),Dl('Paçalarım su içinde usta. %s ver.'),Dl('Damlaya damlaya geldim. %s alayım.'),Dl('Yağmur dinene kadar buradayım. %s!')]},
+  elektrik:{ad:Dl('Elektrik kesik'),ust:Dl('Mahallede elektrik kesik'),alt:Dl('Bir tek odun fırını yanıyor'),ikon:'alev',soz:[Dl('Öbür fırınlar kapalı, iyi ki sen varsın. %s lütfen.'),Dl('Mumla kahvaltı edeceğiz. %s ver usta.'),Dl('Elektrik gitti ama kokun gitmemiş. %s alayım.'),Dl('Asansör durdu, yürüyerek indim. %s!'),Dl('Evde ocak da çalışmıyor. %s lütfen.'),Dl('Karanlıkta kokuyu takip ettim. %s ver.')]},
+  cuma:{ad:Dl('Cuma'),ust:Dl('Bugün Cuma'),alt:Dl('Pide isteyen çok olur'),ikon:'pide',soz:[Dl('Hayırlı cumalar usta. %s lütfen.'),Dl('Hayırlı cumalar. %s alayım.'),Dl('Cuman mübarek olsun usta. %s ver.'),Dl('Cuma sofrasına %s lazım.'),Dl('Camiden önce uğradım. %s alayım.')]},
+  kalabalik:{ad:Dl('Gazetedesin'),ust:Dl('Yazın gazetede çıktı'),alt:Dl('Bugün kalabalık olacak'),ikon:'yildiz',soz:[Dl('Seni gazetede okudum. %s lütfen.'),Dl('Yazıyı okuyup geldim usta. %s alayım.'),Dl('Meşhur olmuşsun usta. %s lütfen.'),Dl('Gazeteyi kesip sakladım. %s ver.'),Dl('Yazı doğru mu bakalım? %s alayım.'),Dl('Öbür mahalleden geldim. %s ver usta.')]},
+  sakin:{ad:Dl('Sakin gün'),ust:Dl('Yazar pek beğenmemiş'),alt:Dl('Bugün sakin geçer'),ikon:'balon',soz:[]}},
+ muhtar:[Dl('Kolay gelsin usta! Ben mahallenin muhtarıyım.'),Dl('Panoya haftanın esnafını yazacağım, aklımda senin fırının var.'),Dl('Bugün %n müşteriye hizmet et, fırının adını yazayım.'),Dl('Bana da bir ekmek ver, dört gözle bekliyorum.')],
+ muhtarSag:Dl('Eline sağlık usta. Akşama haber beklerim.'),
+ yazar:[Dl('Merhaba, gazeteye mahalle fırınlarını yazıyorum.'),Dl('Tek bir siparişim olacak. Yazıyı ona göre yazarım.'),Dl('%s lütfen, tam kıvamında olsun.')],
+ yazarIyi:Dl('Harika! Yarın gazeteye mutlaka bak.'),yazarOrta:Dl('Güzelmiş, teşekkür ederim.'),yazarKotu:Dl('Hmm... Bunu da yazacağım.'),
+ not:{muhtar:Dl('Adın mahalle panosunda! Muhtardan %o ₺ ödül.'),yarim:Dl('Muhtarın görevi yarım kaldı: %s/%n müşteri.'),iyi:Dl('Yemek yazarı bayıldı. Yarın kalabalık olur.'),kotu:Dl('Yemek yazarı beğenmedi. Yarın sakin geçer.'),marti:Dl('Martı sepetten bir simit kaptı.')},
+ kapti:Dl('Martı simidi kaptı!')
 };
 const KONUK=['muhtar','yazar'],MUHTAR_ODUL=40,OLAY_ILK=4;
 const havaTur=()=>G.ozet?.hava||'';
@@ -48,7 +48,7 @@ function konukGelsin(yer){
  o.konukGeldi=1;G.gel++;
  const t=o.konuk,s=[t==='muhtar'?'somun':pick(aciklar())];
  if(t==='muhtar')o.hedef=Math.round(cl((G.dun.servis||6)+1,5,10)*(havaAra()>1?.6:1)); // müşterinin az olduğu günde hedef düşer
- const u=siparisYaz(s),l=METIN_OLAY[t].map(q=>q.replace('%n',o.hedef).replace('%s',u[0].toLocaleUpperCase('tr')+u.slice(1)));
+ const u=siparisYaz(s),l=METIN_OLAY[t].map(q=>q.replace('%n',o.hedef).replace('%s',u[0].toLocaleUpperCase(DIL)+u.slice(1)));
  G.must.push({tip:t,yer,konuk:t,fakir:false,s,konusma:l.slice(1),soz:l[0],sab:120,kal:120,gir:0,cik:0,ruh:0,f:rnd(9),tesekkur:METIN_OLAY.muhtarSag});Ses.cal('kapi');return true;
 }
 // Siparişi biten her müşteride çağrılır.
@@ -60,14 +60,14 @@ function olayServis(m){
  }
  if(o.hedef&&o.servis===o.hedef){
   G.para+=MUHTAR_ODUL;o.kazanc+=MUHTAR_ODUL;say('kazanc',MUHTAR_ODUL);gonul(8);o.not=METIN_OLAY.not.muhtar.replace('%o',MUHTAR_ODUL);
-  bildir('Muhtarın görevi tamam','+'+MUHTAR_ODUL+' ₺, +8 gönül','yildiz');Ses.cal('hazir');
+  bildir(Dl('Muhtarın görevi tamam'),Dl`+${MUHTAR_ODUL} ₺, +8 gönül`,'yildiz');Ses.cal('hazir');
  }
 }
 function olayKacti(m){if(m.konuk==='yazar'){G.yarin='sakin';G.ozet.not=METIN_OLAY.not.kotu}}
 // Üst şeritte günün yanında yazan kısa bilgi
 function gunYazi(){
  const h=METIN_OLAY.hava[G.ozet?.hava];
- return G.t>AYAR.gunSuresi?'Son müşteriler':G.gun+'. gün'+(h?' · '+h.ad:'');
+ return G.t>AYAR.gunSuresi?Dl('Son müşteriler'):Dl`${G.gun}. gün${h?' · '+h.ad:''}`;
 }
 
 /* ---- muhtarın görevi: üst şeritte günün yanında kendi kutucuğu ----
@@ -86,8 +86,8 @@ function muhtarKutu(y){
  const o=G.ozet,n=G.sn,v=Math.min(o.servis||0,o.hedef),ok=v>=o.hedef,h=havaTur(),son=G.t>AYAR.gunSuresi,x=h?568:532,w=146;
  if(MK.o!==o)MK={o,t0:n,v,tv:-9};
  if(v!==MK.v){MK.v=v;MK.tv=n}
- if(son){Y('Son',424,y-11,21,'#fff6e4','left');Y('müşteriler',424,y+11,21,'#fff6e4','left')}
- else{sigdir(G.gun+'. gün',424,y,28,98,'#fff6e4','left');if(h)havaSimge(543,y)}
+ if(son){Y(Dl('Son'),424,y-11,21,'#fff6e4','left');Y(Dl('müşteriler'),424,y+11,21,'#fff6e4','left')}
+ else{sigdir(Dl`${G.gun}. gün`,424,y,28,98,'#fff6e4','left');if(h)havaSimge(543,y)}
  const i=az?1:cl((n-MK.t0)/.3),e=1-(1-i)**3,vur=az?0:Math.max(0,1-(n-MK.tv)/.4),k=.8+.2*e;
  g.save();g.globalAlpha=e;g.translate(x+w/2,y);g.scale(k,k);g.translate(-x-w/2,-y);
  serit(x,w,ok?'#d3eedd':'#fffaf0');

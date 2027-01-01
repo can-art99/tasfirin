@@ -1,11 +1,11 @@
 /* ============ YENİLİKLER, GİRİŞ DÜĞMELERİ, GEÇİŞ PERDESİ ============ */
 // surum büyüyünce pencere eski oyuncuya bir kez kendiliğinden açılır, hediye de bir kez alınır.
 const YENILIK={surum:19,hediye:100};
-const METIN_YENI={baslik:'Fırında yeni ne var?',hediye:'Senin için hediye',al:'Al',aldi:'Alındı',git:'Mağazaya git',tamam:'Tamam',
- l:[{r:'yukselt',ad:'Dört yükseltme geldi',s:['Fırın çanı, geniş askı, büyük odun ve','ikili göz. Oyunda kazandığın parayla alınır.'],git:'yukselt'},
-  {r:'gorunum',ad:'Dükkânına yeni görünüm',s:['İznik, Köy Evi, Ramazan ve Sahil.','Beğendiğini önce kendi dükkânında dene.'],git:'gorunum'},
-  {r:'corek',ad:'Çatal ve tahinli çörek',s:['17. günde çatal, 20. günde tahinli.','Tahini sür, sar, yumurtasını unutma.']},
-  {r:'kahve',ad:'Kahve artık sessiz değil',s:['Kaşık, zar ve sohbet mırıltısı.','İki günde bir sabah, fırın açılmadan.']}]};
+const METIN_YENI={baslik:Dl('Fırında yeni ne var?'),hediye:Dl('Senin için hediye'),al:Dl('Al'),aldi:Dl('Alındı'),git:Dl('Mağazaya git'),tamam:Dl('Tamam'),
+ l:[{r:'yukselt',ad:Dl('Dört yükseltme geldi'),s:[Dl('Fırın çanı, geniş askı, büyük odun ve'),Dl('ikili göz. Oyunda kazandığın parayla alınır.')],git:'yukselt'},
+  {r:'gorunum',ad:Dl('Dükkânına yeni görünüm'),s:[Dl('İznik, Köy Evi, Ramazan ve Sahil.'),Dl('Beğendiğini önce kendi dükkânında dene.')],git:'gorunum'},
+  {r:'corek',ad:Dl('Çatal ve tahinli çörek'),s:[Dl('17. günde çatal, 20. günde tahinli.'),Dl('Tahini sür, sar, yumurtasını unutma.')]},
+  {r:'kahve',ad:Dl('Kahve artık sessiz değil'),s:[Dl('Kaşık, zar ve sohbet mırıltısı.'),Dl('İki günde bir sabah, fırın açılmadan.')]}]};
 // Yeni başlayana her şey yenidir, pencere kendiliğinden açılmaz.
 if(!G.yen)G.yen={gor:YENILIK.surum,al:YENILIK.surum};
 const YN={i:0,aldi:false},yenilikler=()=>METIN_YENI.l.filter(q=>q.git!=='gorunum'||tlAcik());
@@ -28,11 +28,11 @@ function girisDugme(){
  kagit(px,10,pw,54,16);boya(elips(px+30,37,15,15),'#f9d36b',{d:3,w:2.1});Y('₺',px+30,37,18,'#9a5a30');sigdir(paraYaz(G.para),px+100,38,28,120,INK,'center');
  kose(sx,disliIkon);BT.dur.splice(0,4,sx-4,6,70,64);kose(sx-74,zarfIkon);BT.zarf.splice(0,4,sx-78,6,70,64);if(yenilikOkunmadi())nokta(sx-15,15);
  const n=hazirSayi();
- [['Defter','defter',()=>{g.scale(1.35,1.35);olc=1.35;defterIkon();olc=1}],['Mağaza','mag',()=>magazaIkon(1.4)]].forEach(([s,k,f],i)=>{
+ [[Dl('Defter'),'defter',()=>{g.scale(1.35,1.35);olc=1.35;defterIkon();olc=1}],[Dl('Mağaza'),'mag',()=>magazaIkon(1.4)]].forEach(([s,k,f],i)=>{
   const x=22+i*116,y=H-116;BT[k].splice(0,4,x-4,y-6,112,114);boya(kutu(x,y+5,104,98,18),'#c9a06a',{g:0,w:2.3});boya(kutu(x,y,104,96,18),'#fff6e4',{d:4,w:2.3});
   g.save();g.translate(x+52,y+38);f();g.restore();Y(s,x+52,y+79,22,INK);
   if(i?magazaYeni():n){if(i)nokta(x+98,y+6);else{boya(elips(x+98,y+6,13,13),'#d9604e',{g:0,w:2});Y(n+'',x+98,y+6,18,'#fffaf0')}}});
- const bw=318,bh=96,bx=W-bw-22,by=H-bh-18,s=G.an?G.gun+'. gün  ·  '+saatYaz(G.an.t):G.gun>1?G.gun+'. gün':'İlk gün',tw=G.an?226:178;BT.ana.splice(0,4,bx,by,bw,bh);
+ const bw=318,bh=96,bx=W-bw-22,by=H-bh-18,s=G.an?Dl`${G.gun}. gün  ·  ${saatYaz(G.an.t)}`:G.gun>1?Dl`${G.gun}. gün`:Dl('İlk gün'),tw=G.an?226:178;BT.ana.splice(0,4,bx,by,bw,bh);
  kagit(bx+(bw-tw)/2,by-40,tw,58,13,'#fff6e4');sigdir(s,bx+bw/2,by-20,25,tw-24,INK,'center');dugme(anaYazi(),40)}
 
 /* ---- pencere ---- */

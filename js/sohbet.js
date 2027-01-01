@@ -3,77 +3,77 @@
    olay: o günün olayını önceden fısıldar. dun: dünkü işini konuşur. genel: ekmek üzerine derin meseleler. */
 const SOHBET={
  genel:{
-  delik:[[0,'Simidin ortası niye boş, hiç düşündün mü?'],[1,'Düşündüm. Oradan mahalleye bakılıyor.'],[0,'Otuz yıldır yiyorum, bir kere bakmadım.']],
-  buzluk:[[0,'Ekmeği buzluğa koydum, taze kalsın diye.'],[1,'Kaldı mı?'],[0,'Kaldı. Hâlâ çözülmesini bekliyoruz.']],
-  sendika:[[0,'Martılar sendika kurmuş.'],[1,'Ne istiyorlarmış?'],[0,'Günde iki simit, pazarları izin.']],
-  tavla:[[0,'Dün rüyamda ekmekle tavla oynadım.'],[1,'Kim kazandı?'],[0,'Ekmek. Zar tutuyor kerata.']],
-  yolpayi:[[0,'Ekmeği tarttım, fırındakinden hafif çıktı.'],[1,'Yolda ucunu yemişsindir.'],[0,'O yol payı. Tartıya girmez.']],
-  yassi:[[0,'Pide ekmeğin yassısı mı, ekmek pidenin kabarığı mı?'],[1,'Bu soruyu sana kim sordurdu?'],[2,'Burada sorulmasın. Geçen sefer akşama kadar sürdü.']],
-  cay:[[0,'Bu kaçıncı çay?'],[2,'Sekiz.'],[0,'Dokuzda bırakıyorum. Söz verdim.']],
-  surpriz:[[0,'Poğaçanın içinde peynir varmış.'],[1,'Biliyorum.'],[0,'Bana kimse söylemedi. Kırk yıldır sürpriz sanıyordum.']],
-  olta:[[1,'Balığa çıktım, simit tuttum.'],[0,'Büyük müydü?'],[1,'Şu kadar vardı. Ama ortası kaçtı.']],
-  birikim:[[0,'Simitten düşen susamları biriktiriyorum.'],[1,'Ne yapacaksın?'],[0,'Hesapladım. Kırk yılda bir simit ediyor.']],
-  saat:[[2,'Duvardaki saat durmuş.'],[0,'Ne zaman?'],[2,'Baktığımda dokuzdu. Hâlâ dokuz.']],
-  acma:[[0,'Açma niye açma? Bildiğin kapalı.'],[1,'Belki bir gün açılır diye.'],[0,'Umutlu hamur yani.']],
-  sira:[[0,'Kedi sabah fırının önünde oturuyordu.'],[1,'Ekmek mi bekliyor?'],[0,'Yok. Sıra tutuyor, parayla satacak.']],
-  aslan:[[0,'Takvimde bugün ne yazıyor?'],[2,'"Ekmek aslanın ağzında" yazıyor.'],[1,'Aslan hangi fırından almış?']],
-  uclar:[[0,'Ekmeğin ucunu kim yedi?'],[1,'Hangi ucunu?'],[0,'Demek iki ucu da gitti.']],
-  biraktim:[[1,'Ben ekmeği bıraktım.'],[0,'Nereye bıraktın?'],[1,'Masanın üstüne. Akşam yine buldum.']],
-  kose:[[0,'Ekmeğin köşesi neden iki tane?'],[1,'Evde kavga çıkmasın diye.'],[0,'Biz üç kişiyiz. Şimdi anladım.']],
-  bayat:[[0,'Bayat ekmek mi yaşlı, dünkü ekmek mi?'],[1,'Dünkü ekmek daha genç. Bayat, onun emeklisi.'],[0,'Desene bizim yaşıt.']],
-  terazi:[[0,'Terazi bu sabah yarım kilo fazla gösterdi.'],[1,'Bozulmuştur.'],[0,'Yok. Üstünde kahvaltımı unutmuşum.']],
-  karpuz:[[0,'Sabah karpuza vurdum, ses gelmedi.'],[1,'Ham mıymış?'],[0,'Bilmem. Müsait değildi herhalde.']],
-  musait:[[0,'Dün bir yolcu "müsait bir yerde" dedi.'],[1,'İndirdin mi?'],[0,'Hâlâ arıyorum. Hiçbir yer müsait değil.']],
-  unlem:[[0,'Fırının tabelasında bir eksik var.'],[1,'"Taş Fırın" yazıyor, nesi eksik?'],[0,'Sonunda ünlem yok. O koku ünlem ister.']],
-  sifir:[[0,'Otuz yıl matematik anlattım, bir simidi bölemedim.'],[1,'Niye?'],[0,'Ortası sıfır. Sıfıra bölünmez.']],
-  gozluk:[[0,'Gözlüğümü bulamıyorum.'],[1,'Gözünde.'],[0,'Demek ondan bulamadığımı bu kadar net görüyorum.']],
-  bardak:[[2,'Gece bardaklar birbirine girmiş.'],[0,'Kırılan var mı?'],[2,'Bir tabak. Araya girmiş.']],
-  seker:[[0,'Ben artık çayı şekersiz içiyorum.'],[1,'Zor olmuyor mu?'],[0,'Yok. Şekeri ayrı yiyorum.']],
-  numara:[[0,'Rüyamda bir numara gördüm: otuz yedi.'],[1,'Bilet aldın mı?'],[0,'Aldım. Fırın sırasıymış.']],
-  selam:[[0,'Kedi bu sabah bana selam verdi.'],[1,'Sen ne yaptın?'],[0,'Almadım. Dünden kırgınım.']],
-  parcali:[[0,'Radyo yarın parçalı bulutlu dedi.'],[1,'Kaç parça?'],[0,'Söylemedi. Çaycı bilir, sekize böler.'],[2,'Bulut kesmiyoruz.']],
-  unuttum:[[0,'Fırına gittim, ne alacağımı unuttum.'],[1,'Ne aldın?'],[0,'Ekmek. Belki yerken hatırlarım.']],
-  kirinti:[[1,'Masada kırıntı var.'],[0,'Dokunma, kuşa ayırdım.'],[1,'Hangi kuşa?'],[0,'Daha haberi yok.']],
-  terlik:[[1,'Terliklerin teki siyah, teki kahverengi.'],[0,'Evde bir çift daha var, o da böyle.'],[2,'Demek bu sene moda.']]
+  delik:[[0,Dl('Simidin ortası niye boş, hiç düşündün mü?')],[1,Dl('Düşündüm. Oradan mahalleye bakılıyor.')],[0,Dl('Otuz yıldır yiyorum, bir kere bakmadım.')]],
+  buzluk:[[0,Dl('Ekmeği buzluğa koydum, taze kalsın diye.')],[1,Dl('Kaldı mı?')],[0,Dl('Kaldı. Hâlâ çözülmesini bekliyoruz.')]],
+  sendika:[[0,Dl('Martılar sendika kurmuş.')],[1,Dl('Ne istiyorlarmış?')],[0,Dl('Günde iki simit, pazarları izin.')]],
+  tavla:[[0,Dl('Dün rüyamda ekmekle tavla oynadım.')],[1,Dl('Kim kazandı?')],[0,Dl('Ekmek. Zar tutuyor kerata.')]],
+  yolpayi:[[0,Dl('Ekmeği tarttım, fırındakinden hafif çıktı.')],[1,Dl('Yolda ucunu yemişsindir.')],[0,Dl('O yol payı. Tartıya girmez.')]],
+  yassi:[[0,Dl('Pide ekmeğin yassısı mı, ekmek pidenin kabarığı mı?')],[1,Dl('Bu soruyu sana kim sordurdu?')],[2,Dl('Burada sorulmasın. Geçen sefer akşama kadar sürdü.')]],
+  cay:[[0,Dl('Bu kaçıncı çay?')],[2,Dl('Sekiz.')],[0,Dl('Dokuzda bırakıyorum. Söz verdim.')]],
+  surpriz:[[0,Dl('Poğaçanın içinde peynir varmış.')],[1,Dl('Biliyorum.')],[0,Dl('Bana kimse söylemedi. Kırk yıldır sürpriz sanıyordum.')]],
+  olta:[[1,Dl('Balığa çıktım, simit tuttum.')],[0,Dl('Büyük müydü?')],[1,Dl('Şu kadar vardı. Ama ortası kaçtı.')]],
+  birikim:[[0,Dl('Simitten düşen susamları biriktiriyorum.')],[1,Dl('Ne yapacaksın?')],[0,Dl('Hesapladım. Kırk yılda bir simit ediyor.')]],
+  saat:[[2,Dl('Duvardaki saat durmuş.')],[0,Dl('Ne zaman?')],[2,Dl('Baktığımda dokuzdu. Hâlâ dokuz.')]],
+  acma:[[0,Dl('Açma niye açma? Bildiğin kapalı.')],[1,Dl('Belki bir gün açılır diye.')],[0,Dl('Umutlu hamur yani.')]],
+  sira:[[0,Dl('Kedi sabah fırının önünde oturuyordu.')],[1,Dl('Ekmek mi bekliyor?')],[0,Dl('Yok. Sıra tutuyor, parayla satacak.')]],
+  aslan:[[0,Dl('Takvimde bugün ne yazıyor?')],[2,Dl('"Ekmek aslanın ağzında" yazıyor.')],[1,Dl('Aslan hangi fırından almış?')]],
+  uclar:[[0,Dl('Ekmeğin ucunu kim yedi?')],[1,Dl('Hangi ucunu?')],[0,Dl('Demek iki ucu da gitti.')]],
+  biraktim:[[1,Dl('Ben ekmeği bıraktım.')],[0,Dl('Nereye bıraktın?')],[1,Dl('Masanın üstüne. Akşam yine buldum.')]],
+  kose:[[0,Dl('Ekmeğin köşesi neden iki tane?')],[1,Dl('Evde kavga çıkmasın diye.')],[0,Dl('Biz üç kişiyiz. Şimdi anladım.')]],
+  bayat:[[0,Dl('Bayat ekmek mi yaşlı, dünkü ekmek mi?')],[1,Dl('Dünkü ekmek daha genç. Bayat, onun emeklisi.')],[0,Dl('Desene bizim yaşıt.')]],
+  terazi:[[0,Dl('Terazi bu sabah yarım kilo fazla gösterdi.')],[1,Dl('Bozulmuştur.')],[0,Dl('Yok. Üstünde kahvaltımı unutmuşum.')]],
+  karpuz:[[0,Dl('Sabah karpuza vurdum, ses gelmedi.')],[1,Dl('Ham mıymış?')],[0,Dl('Bilmem. Müsait değildi herhalde.')]],
+  musait:[[0,Dl('Dün bir yolcu "müsait bir yerde" dedi.')],[1,Dl('İndirdin mi?')],[0,Dl('Hâlâ arıyorum. Hiçbir yer müsait değil.')]],
+  unlem:[[0,Dl('Fırının tabelasında bir eksik var.')],[1,Dl('"Taş Fırın" yazıyor, nesi eksik?')],[0,Dl('Sonunda ünlem yok. O koku ünlem ister.')]],
+  sifir:[[0,Dl('Otuz yıl matematik anlattım, bir simidi bölemedim.')],[1,Dl('Niye?')],[0,Dl('Ortası sıfır. Sıfıra bölünmez.')]],
+  gozluk:[[0,Dl('Gözlüğümü bulamıyorum.')],[1,Dl('Gözünde.')],[0,Dl('Demek ondan bulamadığımı bu kadar net görüyorum.')]],
+  bardak:[[2,Dl('Gece bardaklar birbirine girmiş.')],[0,Dl('Kırılan var mı?')],[2,Dl('Bir tabak. Araya girmiş.')]],
+  seker:[[0,Dl('Ben artık çayı şekersiz içiyorum.')],[1,Dl('Zor olmuyor mu?')],[0,Dl('Yok. Şekeri ayrı yiyorum.')]],
+  numara:[[0,Dl('Rüyamda bir numara gördüm: otuz yedi.')],[1,Dl('Bilet aldın mı?')],[0,Dl('Aldım. Fırın sırasıymış.')]],
+  selam:[[0,Dl('Kedi bu sabah bana selam verdi.')],[1,Dl('Sen ne yaptın?')],[0,Dl('Almadım. Dünden kırgınım.')]],
+  parcali:[[0,Dl('Radyo yarın parçalı bulutlu dedi.')],[1,Dl('Kaç parça?')],[0,Dl('Söylemedi. Çaycı bilir, sekize böler.')],[2,Dl('Bulut kesmiyoruz.')]],
+  unuttum:[[0,Dl('Fırına gittim, ne alacağımı unuttum.')],[1,Dl('Ne aldın?')],[0,Dl('Ekmek. Belki yerken hatırlarım.')]],
+  kirinti:[[1,Dl('Masada kırıntı var.')],[0,Dl('Dokunma, kuşa ayırdım.')],[1,Dl('Hangi kuşa?')],[0,Dl('Daha haberi yok.')]],
+  terlik:[[1,Dl('Terliklerin teki siyah, teki kahverengi.')],[0,Dl('Evde bir çift daha var, o da böyle.')],[2,Dl('Demek bu sene moda.')]]
  },
  // İki oturuş süren sohbetler: ikincisi hep bir sonraki oturuşta, aynı masada konuşulur.
  devam:{
-  borc:[[[0,'Sana geçen hafta bir çay ısmarladım.'],[1,'Hiç hatırlamıyorum.'],[0,'Yazdım. Bir dahakine defteri getiririm.']],
-        [[0,'Defteri getirdim. Bak, burada yazıyor.'],[1,'Burada "iki çay" yazıyor. Benden sana.'],[0,'Ben bu defteri bakkaldan almıştım, bozuk çıktı.']]],
-  rovans:[[[0,'Bu eli alırsam tavlayı bırakıyorum.'],[1,'Ya alamazsan?'],[0,'O zaman mecbur devam.']],
-          [[1,'Geçen eli aldın, hani bırakacaktın?'],[0,'Bıraktım. Bu, bırakmanın rövanşı.'],[2,'Dokuzuncu rövanş.']]],
-  binen:[[[0,'Bir martı her sabah dolmuşa biniyor.'],[1,'Parasını veriyor mu?'],[0,'Arka sıradan uzatıyor.']],
-         [[0,'Martı bugün dolmuşa binmedi.'],[1,'Hasta mıymış?'],[0,'Ehliyet almış diyorlar.']]]
+  borc:[[[0,Dl('Sana geçen hafta bir çay ısmarladım.')],[1,Dl('Hiç hatırlamıyorum.')],[0,Dl('Yazdım. Bir dahakine defteri getiririm.')]],
+        [[0,Dl('Defteri getirdim. Bak, burada yazıyor.')],[1,Dl('Burada "iki çay" yazıyor. Benden sana.')],[0,Dl('Ben bu defteri bakkaldan almıştım, bozuk çıktı.')]]],
+  rovans:[[[0,Dl('Bu eli alırsam tavlayı bırakıyorum.')],[1,Dl('Ya alamazsan?')],[0,Dl('O zaman mecbur devam.')]],
+          [[1,Dl('Geçen eli aldın, hani bırakacaktın?')],[0,Dl('Bıraktım. Bu, bırakmanın rövanşı.')],[2,Dl('Dokuzuncu rövanş.')]]],
+  binen:[[[0,Dl('Bir martı her sabah dolmuşa biniyor.')],[1,Dl('Parasını veriyor mu?')],[0,Dl('Arka sıradan uzatıyor.')]],
+         [[0,Dl('Martı bugün dolmuşa binmedi.')],[1,Dl('Hasta mıymış?')],[0,Dl('Ehliyet almış diyorlar.')]]]
  },
  // Fırında yeni çıkan ürün, ilk günlerinde burada konuşulur.
  urun:{
-  simit:[[0,'Fırın simide başlamış.'],[1,'Martılara haber veren oldu mu?'],[0,'Gerek kalmadı. Cam kenarını tutmuşlar.']],
-  pide:[[0,'Fırından pide çıkmış.'],[1,'Ramazan mı geldi?'],[0,'Yok. Pide erken davranmış.']],
-  acma:[[0,'Fırın açma yapmaya başlamış.'],[1,'Kapama da yapıyor mu?'],[0,'Onu akşam kepenkle yapıyor.']],
-  pogaca:[[0,'Fırında poğaça varmış, peyniri içinde.'],[1,'Niye içinde?'],[0,'Dışarısı soğuk.']],
-  kir:[[0,'Fırın kır pidesi çıkarmış.'],[1,'Burada kır ne gezer?'],[0,'Pencerede saksı var ya, ondan.']],
-  catal:[[0,'Bu sabah fırından çatal aldım.'],[1,'Kaşık da var mıymış?'],[0,'Sordum. Usta bana uzun uzun baktı.']],
-  tahinli:[[0,'Tahinli çöreğe ucundan başladım.'],[1,'Nereye kadar vardın?'],[0,'Ortasına. Dönüş yolunu bulamadım.']]
+  simit:[[0,Dl('Fırın simide başlamış.')],[1,Dl('Martılara haber veren oldu mu?')],[0,Dl('Gerek kalmadı. Cam kenarını tutmuşlar.')]],
+  pide:[[0,Dl('Fırından pide çıkmış.')],[1,Dl('Ramazan mı geldi?')],[0,Dl('Yok. Pide erken davranmış.')]],
+  acma:[[0,Dl('Fırın açma yapmaya başlamış.')],[1,Dl('Kapama da yapıyor mu?')],[0,Dl('Onu akşam kepenkle yapıyor.')]],
+  pogaca:[[0,Dl('Fırında poğaça varmış, peyniri içinde.')],[1,Dl('Niye içinde?')],[0,Dl('Dışarısı soğuk.')]],
+  kir:[[0,Dl('Fırın kır pidesi çıkarmış.')],[1,Dl('Burada kır ne gezer?')],[0,Dl('Pencerede saksı var ya, ondan.')]],
+  catal:[[0,Dl('Bu sabah fırından çatal aldım.')],[1,Dl('Kaşık da var mıymış?')],[0,Dl('Sordum. Usta bana uzun uzun baktı.')]],
+  tahinli:[[0,Dl('Tahinli çöreğe ucundan başladım.')],[1,Dl('Nereye kadar vardın?')],[0,Dl('Ortasına. Dönüş yolunu bulamadım.')]]
  },
  olay:{
-  yagmur:[[[0,'Dizim sızlıyor, bugün yağar.'],[1,'Geçen de sızladı, güneş açtı.'],[0,'O öbür dizimdi.']],
-          [[1,'Balıklar şemsiye açmış, yağmur geliyor.'],[0,'Balık ıslanmaktan mı korkuyor?'],[1,'Prensip meselesi.']]],
-  elektrik:[[[2,'Elektrik gitti. Çayı odunda demledim.'],[0,'Belli, içinden orman geliyor.'],[1,'Bizim fırın hiç fark etmemiştir.']],
-            [[0,'Televizyon kapandı.'],[1,'Elektrik gitti ya.'],[0,'Ben bana küstü sanmıştım.']]],
-  cuma:[[[0,'Bugün Cuma, pideye erken gitmek lazım.'],[1,'Dün de erken gittin.'],[0,'Dün prova yaptım.']]],
-  kalabalik:[[[0,'Gazetede bizim fırın çıkmış.'],[1,'Ne yazıyor?'],[0,'Okuyamadım, içine pide sarmışlar.']]],
-  sakin:[[[0,'Gazeteci fırını pek beğenmemiş.'],[1,'Ekmeği neyle yemiş?'],[0,'Ayakta yemiş. Ondan olmamış.']]],
-  muhtar:[[[0,'Muhtar bu sabah ceketini giymiş.'],[1,'Eyvah, birine görev verecek.'],[2,'Fırına doğru yürüyordu.']]],
-  yazar:[[[0,'Gazeteden biri mahallede dolaşıyormuş.'],[1,'Nereden anladın?'],[0,'Simide bakıp not aldı.']]],
-  marti:[[[1,'Martılar bu sabah pek aç.'],[0,'Nereden belli?'],[1,'Biri bana saati sordu. Gözü simitteydi.']]]
+  yagmur:[[[0,Dl('Dizim sızlıyor, bugün yağar.')],[1,Dl('Geçen de sızladı, güneş açtı.')],[0,Dl('O öbür dizimdi.')]],
+          [[1,Dl('Balıklar şemsiye açmış, yağmur geliyor.')],[0,Dl('Balık ıslanmaktan mı korkuyor?')],[1,Dl('Prensip meselesi.')]]],
+  elektrik:[[[2,Dl('Elektrik gitti. Çayı odunda demledim.')],[0,Dl('Belli, içinden orman geliyor.')],[1,Dl('Bizim fırın hiç fark etmemiştir.')]],
+            [[0,Dl('Televizyon kapandı.')],[1,Dl('Elektrik gitti ya.')],[0,Dl('Ben bana küstü sanmıştım.')]]],
+  cuma:[[[0,Dl('Bugün Cuma, pideye erken gitmek lazım.')],[1,Dl('Dün de erken gittin.')],[0,Dl('Dün prova yaptım.')]]],
+  kalabalik:[[[0,Dl('Gazetede bizim fırın çıkmış.')],[1,Dl('Ne yazıyor?')],[0,Dl('Okuyamadım, içine pide sarmışlar.')]]],
+  sakin:[[[0,Dl('Gazeteci fırını pek beğenmemiş.')],[1,Dl('Ekmeği neyle yemiş?')],[0,Dl('Ayakta yemiş. Ondan olmamış.')]]],
+  muhtar:[[[0,Dl('Muhtar bu sabah ceketini giymiş.')],[1,Dl('Eyvah, birine görev verecek.')],[2,Dl('Fırına doğru yürüyordu.')]]],
+  yazar:[[[0,Dl('Gazeteden biri mahallede dolaşıyormuş.')],[1,Dl('Nereden anladın?')],[0,Dl('Simide bakıp not aldı.')]]],
+  marti:[[[1,Dl('Martılar bu sabah pek aç.')],[0,Dl('Nereden belli?')],[1,Dl('Biri bana saati sordu. Gözü simitteydi.')]]]
  },
  dun:{
-  yanik:[[0,'Dün fırından duman çıkmış.'],[1,'Ekmek mi yanmış?'],[0,'Bir şey olmaz. Yana yana pişer usta.']],
-  kayip:[[0,'Dün fırında sıra beklemişler.'],[1,'Çok mu?'],[0,'Biri sırada emekli olmuş.']],
-  kusursuz:[[0,'Dün fırından eli boş dönen olmamış.'],[1,'Babasına çekmiş.'],[0,'Ekmek de öyle diyor.']],
-  aski:[[0,'Dün askıya ekmek asılmış.'],[1,'Kim asmış?'],[0,'Soran olmamış. En güzeli de o.']]
+  yanik:[[0,Dl('Dün fırından duman çıkmış.')],[1,Dl('Ekmek mi yanmış?')],[0,Dl('Bir şey olmaz. Yana yana pişer usta.')]],
+  kayip:[[0,Dl('Dün fırında sıra beklemişler.')],[1,Dl('Çok mu?')],[0,Dl('Biri sırada emekli olmuş.')]],
+  kusursuz:[[0,Dl('Dün fırından eli boş dönen olmamış.')],[1,Dl('Babasına çekmiş.')],[0,Dl('Ekmek de öyle diyor.')]],
+  aski:[[0,Dl('Dün askıya ekmek asılmış.')],[1,Dl('Kim asmış?')],[0,Dl('Soran olmamış. En güzeli de o.')]]
  },
- son:['Bak, fırının ışığı yandı.','Fırın açıldı, hadi kalk.','Kokusu geldi bile.','Çayı bırak, ekmek çıkıyor.','Işık yandı. Usta iş başında.']
+ son:[Dl('Bak, fırının ışığı yandı.'),Dl('Fırın açıldı, hadi kalk.'),Dl('Kokusu geldi bile.'),Dl('Çayı bırak, ekmek çıkıyor.'),Dl('Işık yandı. Usta iş başında.')]
 };
 const MASA=[['amca','balikci'],['bakkal','amca'],['amca','muhtar'],['bakkal','balikci'],['kasap','manav'],['emekli','amca'],['dolmuscu','bakkal'],['emekli','balikci'],['manav','emekli'],['kasap','amca']];
 // Kimin ağzından olduğu belli sohbetlerin masası sabittir.
@@ -134,7 +134,7 @@ KATLAR.kahve=()=>{
  boya(kd(-ex-8,C-4,ex+322,22,4,.8),'#f0e3cd',{d:4,w:2.3});
  // raf: çay kutuları, tabaklar, ince belliler
  const ry=82+B;boya(kd(20,ry,228,12,3,.8),'#a8653f',{d:4,w:2});for(const x of[48,220])boya(P2(`M${x-3},${ry+12}L${x+3},${ry+12}L${x+3},${ry+26}Z`),'#8a5a3c',{g:0,w:1.7});
- for(const[x,c,h]of[[30,'#c9584a',46],[68,'#3f7f7c',38]]){boya(kutu(x,ry-h,32,h,4),c,{d:4,w:2});R(x+1.5,ry-h*.66,29,h*.34,0,'#f6e3bd');Y('Çay',x+16,ry-h*.49,11.5,INK);boya(kutu(x+4,ry-6-h,24,7,2),'#dcaa4c',{g:0,w:1.7})}
+ for(const[x,c,h]of[[30,'#c9584a',46],[68,'#3f7f7c',38]]){boya(kutu(x,ry-h,32,h,4),c,{d:4,w:2});R(x+1.5,ry-h*.66,29,h*.34,0,'#f6e3bd');Y(Dl('Çay'),x+16,ry-h*.49,11.5,INK);boya(kutu(x+4,ry-6-h,24,7,2),'#dcaa4c',{g:0,w:1.7})}
  for(let i=0;i<5;i++)boya(elips(132,ry-3-i*5,20,5),i%2?'#fffaf0':'#e9f0ea',{g:0,w:1.6});
  for(let i=0;i<3;i++){const x=174+i*27;boya(P2(`M${x-10},${ry-32}C${x-9},${ry-22} ${x-5},${ry-20} ${x-6},${ry-14}C${x-10},${ry-9} ${x-10},${ry-3} ${x-7},${ry-1}L${x+7},${ry-1}C${x+10},${ry-3} ${x+10},${ry-9} ${x+6},${ry-14}C${x+5},${ry-20} ${x+9},${ry-22} ${x+10},${ry-32}Z`),'#e3efec',{g:0,w:1.8});cizgi(`M${x-5},${ry-28}l1,7`,1.6,'#fff')}
  // sarkan lamba

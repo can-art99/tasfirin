@@ -18,7 +18,7 @@ let YENI=[];
 function kalemAc(t){for(const y of [t].concat(KALEM[t].yaninda||[])){if(!acikMi(y)){if(ALETLER.some(k=>k.tur===y))YENI.push({tur:y});else if(HAMURLAR.includes(y))bantaYeni(y)}G.sahip[y]=1}G.yeniSor.push(t);delete bg.firin}
 function kalemAl(t){
   const a=KALEM[t];if(!alinabilir().includes(t)||G.para<a.bedel)return;
-  G.para-=a.bedel;kalemAc(t);bildir('Tezgâhta hazır',a.baslik,t);Ses.cal('para');sakla();
+  G.para-=a.bedel;kalemAc(t);bildir(Dl('Tezgâhta hazır'),a.baslik,t);Ses.cal('para');sakla();
 }
 // Ücretsiz malzeme günü gelince kendiliğinden gelir.
 function hediyeKalem(){const t=Object.keys(KALEM).find(t=>KALEM[t].bedel===0&&!acikMi(t)&&gunuGeldi(t));if(t)kalemAc(t);return t}
@@ -31,39 +31,39 @@ function kalemCiz(t,x,y,o=1){
 /* Başarımların üçer basamağı var. k: sayılan iş, b: basamaklar, is: açıklama */
 const ODUL=[20,60,150];
 const BASARIM=[
-  {id:'sat',ad:'Fırıncı',k:'sat',b:[10,50,200],is:n=>n+' ürün sat',ikon:'somun'},
-  {id:'gun',ad:'İş Başında',k:'gun',b:[1,7,30],is:n=>n+' gün tamamla',ikon:'gunes'},
-  {id:'nar',ad:'Nar Gibi',k:'nar',b:[10,60,200],is:n=>n+' ürünü tam kıvamında sat',ikon:'alev'},
-  {id:'istek',ad:'Tam İstediği Gibi',k:'istek',b:[5,25,100],is:n=>n+' özel siparişi tuttur',ikon:'balon'},
-  {id:'kusursuz',ad:'Kusursuz Gün',k:'kusursuz',b:[1,5,20],is:n=>n+' günü müşteri kaçırmadan bitir',ikon:'yildiz'},
-  {id:'aski',ad:'Askıda Ekmek',k:'aski',b:[3,20,75],is:n=>'Askıya '+n+' ekmek as',ikon:'poset'},
-  {id:'fakir',ad:'Gönül Kapısı',k:'fakir',b:[1,10,50],is:n=>n+' ihtiyaç sahibine ekmek ver',ikon:'kalp'},
-  {id:'simit',ad:'Simitçi',k:'simit',b:[10,50,150],is:n=>n+' simit sat',ikon:'simit'},
-  {id:'pide',ad:'Pideci',k:'pide',b:[10,50,150],is:n=>n+' pide sat',ikon:'pide'},
-  {id:'acma',ad:'Açmacı',k:'acma',b:[10,50,150],is:n=>n+' açma sat',ikon:'acma'},
-  {id:'pogaca',ad:'Poğaçacı',k:'pogaca',b:[10,50,150],is:n=>n+' poğaça sat',ikon:'pogaca'},
-  {id:'kir',ad:'Kır Pideci',k:'kir',b:[10,50,150],is:n=>n+' kır pidesi sat',ikon:'kir'},
-  {id:'catal',ad:'Çatalcı',k:'catal',b:[10,50,150],is:n=>n+' çatal sat',ikon:'catal'},
-  {id:'tahinli',ad:'Tahin Ustası',k:'tahinli',b:[10,50,150],is:n=>n+' tahinli çörek sat',ikon:'tahinli'},
-  {id:'kazanc',ad:'Bereketli Kasa',k:'kazanc',b:[500,3000,10000],is:n=>'Toplam '+n+' ₺ kazan',ikon:'para'},
-  {id:'odun',ad:'Ateşbaz',k:'odun',b:[10,60,250],is:n=>'Fırına '+n+' odun at',ikon:'odun'}
+  {id:'sat',ad:Dl('Fırıncı'),k:'sat',b:[10,50,200],is:n=>Dl`${n} ürün sat`,ikon:'somun'},
+  {id:'gun',ad:Dl('İş Başında'),k:'gun',b:[1,7,30],is:n=>Dl`${n} gün tamamla`,ikon:'gunes'},
+  {id:'nar',ad:Dl('Nar Gibi'),k:'nar',b:[10,60,200],is:n=>Dl`${n} ürünü tam kıvamında sat`,ikon:'alev'},
+  {id:'istek',ad:Dl('Tam İstediği Gibi'),k:'istek',b:[5,25,100],is:n=>Dl`${n} özel siparişi tuttur`,ikon:'balon'},
+  {id:'kusursuz',ad:Dl('Kusursuz Gün'),k:'kusursuz',b:[1,5,20],is:n=>Dl`${n} günü müşteri kaçırmadan bitir`,ikon:'yildiz'},
+  {id:'aski',ad:Dl('Askıda Ekmek'),k:'aski',b:[3,20,75],is:n=>Dl`Askıya ${n} ekmek as`,ikon:'poset'},
+  {id:'fakir',ad:Dl('Gönül Kapısı'),k:'fakir',b:[1,10,50],is:n=>Dl`${n} ihtiyaç sahibine ekmek ver`,ikon:'kalp'},
+  {id:'simit',ad:Dl('Simitçi'),k:'simit',b:[10,50,150],is:n=>Dl`${n} simit sat`,ikon:'simit'},
+  {id:'pide',ad:Dl('Pideci'),k:'pide',b:[10,50,150],is:n=>Dl`${n} pide sat`,ikon:'pide'},
+  {id:'acma',ad:Dl('Açmacı'),k:'acma',b:[10,50,150],is:n=>Dl`${n} açma sat`,ikon:'acma'},
+  {id:'pogaca',ad:Dl('Poğaçacı'),k:'pogaca',b:[10,50,150],is:n=>Dl`${n} poğaça sat`,ikon:'pogaca'},
+  {id:'kir',ad:Dl('Kır Pideci'),k:'kir',b:[10,50,150],is:n=>Dl`${n} kır pidesi sat`,ikon:'kir'},
+  {id:'catal',ad:Dl('Çatalcı'),k:'catal',b:[10,50,150],is:n=>Dl`${n} çatal sat`,ikon:'catal'},
+  {id:'tahinli',ad:Dl('Tahin Ustası'),k:'tahinli',b:[10,50,150],is:n=>Dl`${n} tahinli çörek sat`,ikon:'tahinli'},
+  {id:'kazanc',ad:Dl('Bereketli Kasa'),k:'kazanc',b:[500,3000,10000],is:n=>Dl`Toplam ${n} ₺ kazan`,ikon:'para'},
+  {id:'odun',ad:Dl('Ateşbaz'),k:'odun',b:[10,60,250],is:n=>Dl`Fırına ${n} odun at`,ikon:'odun'}
 ];
 const GOREV=[
-  {k:'musteri',n:8,o:25,ad:'8 müşteriye servis yap',ikon:'musteri'},
-  {k:'gun',n:2,o:30,ad:'2 gün tamamla',ikon:'gunes'},
-  {k:'nar',n:8,o:25,ad:'8 ürünü tam kıvamında sat',ikon:'alev'},
-  {k:'istek',n:3,o:20,ad:'3 özel siparişi tuttur',ikon:'balon',tip:'susam'},
-  {k:'aski',n:3,o:20,ad:'Askıya 3 ekmek as',ikon:'poset'},
-  {k:'odun',n:6,o:15,ad:'Fırına 6 odun at',ikon:'odun'},
-  {k:'somun',n:6,o:20,ad:'6 ekmek sat',ikon:'somun',tip:'somun'},
-  {k:'simit',n:5,o:20,ad:'5 simit sat',ikon:'simit',tip:'simit'},
-  {k:'pide',n:4,o:25,ad:'4 pide sat',ikon:'pide',tip:'pide'},
-  {k:'acma',n:4,o:25,ad:'4 açma sat',ikon:'acma',tip:'acma'},
-  {k:'pogaca',n:4,o:30,ad:'4 poğaça sat',ikon:'pogaca',tip:'pogaca'},
+  {k:'musteri',n:8,o:25,ad:Dl('8 müşteriye servis yap'),ikon:'musteri'},
+  {k:'gun',n:2,o:30,ad:Dl('2 gün tamamla'),ikon:'gunes'},
+  {k:'nar',n:8,o:25,ad:Dl('8 ürünü tam kıvamında sat'),ikon:'alev'},
+  {k:'istek',n:3,o:20,ad:Dl('3 özel siparişi tuttur'),ikon:'balon',tip:'susam'},
+  {k:'aski',n:3,o:20,ad:Dl('Askıya 3 ekmek as'),ikon:'poset'},
+  {k:'odun',n:6,o:15,ad:Dl('Fırına 6 odun at'),ikon:'odun'},
+  {k:'somun',n:6,o:20,ad:Dl('6 ekmek sat'),ikon:'somun',tip:'somun'},
+  {k:'simit',n:5,o:20,ad:Dl('5 simit sat'),ikon:'simit',tip:'simit'},
+  {k:'pide',n:4,o:25,ad:Dl('4 pide sat'),ikon:'pide',tip:'pide'},
+  {k:'acma',n:4,o:25,ad:Dl('4 açma sat'),ikon:'acma',tip:'acma'},
+  {k:'pogaca',n:4,o:30,ad:Dl('4 poğaça sat'),ikon:'pogaca',tip:'pogaca'},
   // Kayıt görevi sırasıyla tutar, yenisi hep sona eklenir.
-  {k:'kir',n:3,o:30,ad:'3 kır pidesi sat',ikon:'kir',tip:'kir'},
-  {k:'catal',n:3,o:30,ad:'3 çatal sat',ikon:'catal',tip:'catal'},
-  {k:'tahinli',n:3,o:35,ad:'3 tahinli çörek sat',ikon:'tahinli',tip:'tahinli'}
+  {k:'kir',n:3,o:30,ad:Dl('3 kır pidesi sat'),ikon:'kir',tip:'kir'},
+  {k:'catal',n:3,o:30,ad:Dl('3 çatal sat'),ikon:'catal',tip:'catal'},
+  {k:'tahinli',n:3,o:35,ad:Dl('3 tahinli çörek sat'),ikon:'tahinli',tip:'tahinli'}
 ];
 const bugun=()=>{const t=new Date();return t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate()};
 // Görevler her gün gece yarısı değişir. Aynı gün içinde liste sabit kalır.
@@ -89,9 +89,9 @@ const bildir=(ust,alt,ikon='yildiz',git)=>G.bildirim.push({ust,alt,ikon,git,o:gi
 function say(k,n=1){
   gorevTazele();
   const once=G.top[k]||0,son=G.top[k]=once+n;
-  for(const b of BASARIM)if(b.k===k)b.b.forEach((h,i)=>{if(once<h&&son>=h){bildir('Başarım kazanıldı',b.ad+' '+basamak(i));Ses.cal('hazir')}});
+  for(const b of BASARIM)if(b.k===k)b.b.forEach((h,i)=>{if(once<h&&son>=h){bildir(Dl('Başarım kazanıldı'),b.ad+' '+basamak(i));Ses.cal('hazir')}});
   const g0n=G.gorev.say[k]||0,g1=G.gorev.say[k]=g0n+n;
-  G.gorev.l.forEach(i=>{const q=GOREV[i];if(q.k===k&&g0n<q.n&&g1>=q.n){bildir('Görev tamam',q.ad);Ses.cal('hazir');if(isHediyesi())bildir('Bütün işler bitti','Defterde hediyen var')}});
+  G.gorev.l.forEach(i=>{const q=GOREV[i];if(q.k===k&&g0n<q.n&&g1>=q.n){bildir(Dl('Görev tamam'),q.ad);Ses.cal('hazir');if(isHediyesi())bildir(Dl('Bütün işler bitti'),Dl('Defterde hediyen var'))}});
 }
 function odulAl(n){G.para+=n;Ses.cal('para');sakla()}
 function basarimAl(b){const q=basarim(b);if(!q.hazir)return;G.bas[b.id]=q.t+1;odulAl(ODUL[q.t])}

@@ -35,7 +35,7 @@ function copGovde(x=867,b=H-20){
   boya(kutu(x-15,b-8,30,13,5),'#c3ccc8',{g:0,w:2});
   const p=P2(`M${x-w/2},${t}L${x-w/2+5},${b-10}Q${x-w/2+6},${b} ${x-w/2+18},${b}L${x+w/2-18},${b}Q${x+w/2-6},${b} ${x+w/2-5},${b-10}L${x+w/2},${t}Z`);
   boya(p,'#f4ead4',{d:10});g.save();g.clip(p);R(x-60,b-27,120,11,0,'#e98568');R(x-60,b-13,120,4,0,'#5f9f9c');R(x-w/2+12,t+8,6,h-44,3,'rgba(255,255,255,.75)');g.restore();kontur(p);
-  boya(kutu(x-29,t+24,58,32,8),'#5f9f9c',{d:3,w:2});Y('Çöp',x,t+40,23,'#fff6e4');
+  boya(kutu(x-29,t+24,58,32,8),'#5f9f9c',{d:3,w:2});Y(Dl('Çöp'),x,t+40,23,'#fff6e4');
 }
 let kapak=0;
 function copKutusu(){
@@ -76,7 +76,7 @@ function arkaFirin(){
   for(let i=0;i<9;i++){const a=Math.PI+(i+.5)*Math.PI/9,x=c+Math.cos(a)*(r+6),y=top+r*.72+Math.sin(a)*(r*.72+5);g.save();g.translate(x,y);g.rotate(a+Math.PI/2);boya(kd(-13,-9,26,18,4,1),mix('#f7e5c6','#ecd2aa',sr()),{d:3,w:1.9});g.restore()}
   g.fillStyle='#4b333c';g.fill(ic);g.save();g.clip(ic);leke(c,top+20,r,30,'#2a1a28',.5);
   const o=18;for(let s=0,y=yF-o;y>top+24;s++,y-=o*1.72)for(let x=c-r+o+1-(s%2?o:0);x<c+r+o;x+=o*2)odunUc(x+(sr()-.5)*3,y+(sr()-.5)*3,o*(.9+sr()*.14));
-  g.restore();kontur(ic);kagit(c-38,yF-33,76,30,8);Y('Odun',c,yF-18,22,INK)}
+  g.restore();kontur(ic);kagit(c-38,yF-33,76,30,8);Y(Dl('Odun'),c,yF-18,22,INK)}
  boya(kd(SAG+4,-ey-5,13,H+2*ey+10,3),'#b27350',{d:4});
  g.save();g.translate(OX,FY+11);g.scale(OS,OS);const X2=(W+ex-OX)/OS+12;
  firinKemeri();
@@ -99,7 +99,7 @@ function arkaDukkan(){
  boya(kd(182,80,860,328+SY,8),t.cerceve,{d:6});R(200,96,824,292+SY,0,t.cam);
  g.save();askiYerine();
  yerGolge(1174,246,102,146);boya(kd(1070,96,196,280,14,2),t.cerceve,{d:6});boya(kd(1081,107,174,258,8,1.5),t.pano,{d:6});
- Y('Askıda',1168,133,31,'#fff7e8');Y('ekmek',1168,161,31,'#fff7e8');for(let i=0;i<askiYeri();i++){const [x,y]=askiNokta(i);boya(kutu(x-3.5,y-12,7,17,3),'#f6cf6a',{g:0,w:1.6});boya(elips(x,y+5,5.5,5),'#f6cf6a',{g:0,w:1.6})}
+ Y(Dl('Askıda'),1168,133,31,'#fff7e8');Y(EN_MI?'the hook':'ekmek',1168,161,31,'#fff7e8');for(let i=0;i<askiYeri();i++){const [x,y]=askiNokta(i);boya(kutu(x-3.5,y-12,7,17,3),'#f6cf6a',{g:0,w:1.6});boya(elips(x,y+5,5.5,5),'#f6cf6a',{g:0,w:1.6})}
  g.restore();temaSus(t);ustSerit()}
 function onTezgah(){const a=SY,t=tema().tahta;tahtalar(-ex,402+a,W+2*ex,H+ey-402-a,4+Math.round((DY-SY)/45),t[0],t[1]);boya(P2(`M${-ex-9},${386+a}L${W+ex+9},${386+a}L${W+ex+9},${414+a}L${-ex-9},${414+a}Z`),t[2],{d:5});
  ortu(sepetY());acikDefter(270,434+a);kasaCiz(...kasaYer());susler();

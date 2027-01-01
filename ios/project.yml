@@ -28,6 +28,7 @@ targets:
       properties:
         CFBundleDisplayName: Taş Fırın
         CFBundleDevelopmentRegion: tr
+        CFBundleLocalizations: [tr, en]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.games
