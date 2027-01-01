@@ -1,5 +1,6 @@
 Yenilikler
-• Mağaza, Paketler sayfasına "Kod gir" düğmesi geldi.
+• Oyun artık İngilizce de oynanıyor. Ayarlar'ın sol üstündeki English yazısına dokun.
 
 Lütfen dene
-• Düğmeye basınca Apple'ın kod ekranı açılıyor mu, kapatınca oyun kaldığı yerden sürüyor mu?
+• English'e geçip bir gün oyna: taşan, kesilen ya da tuhaf gelen yazı var mı?
+• Türkçeye dönünce ilerlemen yerinde mi?
