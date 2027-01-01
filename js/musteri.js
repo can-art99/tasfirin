@@ -53,7 +53,7 @@ function soruKutu(x,y,o=1){boya(kutu(x-20*o,y-18*o,40*o,36*o,10*o),'#f6cf6a',{d:
 /* ---- çizimleri ---- */
 Object.assign(KISI,{
  turist:{t:'#f6b193',u:'#4fa79d',w:43,c:-95,j:28},mudavim:{t:'#e3ad86',u:'#466a94',w:42,c:-96,j:26},dolmuscu:{t:'#d39a70',u:'#c9705c',w:45,c:-92,j:36},
- kararsiz:{t:'#f3c6a5',u:'#a993c4',w:42,c:-97,j:24},aile:{t:'#e9b794',u:'#6f9a78',w:43,c:-94,j:32},emekli:{t:'#efc4a5',u:'#a8784f',w:41,c:-93,j:27}});
+ kararsiz:{t:'#f3c6a5',u:'#a993c4',w:42,c:-97,j:24},aile:{t:'#e9b794',u:'#6f9a78',w:43,c:-94,j:32},emekli:{t:'#efc4a5',u:'#a8784f',w:37,c:-88,j:21,ust:-228}});
 CANLI.ten(['turist','mudavim','dolmuscu','kararsiz','aile','emekli'].flatMap(k=>[KISI[k].t,...[.08,.22].map(q=>mix(KISI[k].t,'#c4695a',q))]).concat('#f8d3b8'));
 Object.assign(KAS,{turist:'#c99a55',mudavim:'#5a3a30',dolmuscu:'#2f2226',kararsiz:'#7d5038',aile:'#5d3d30',emekli:'#aaa39a'});
 Object.assign(BURUN,{turist:[8,7.5],mudavim:[8.5,8],dolmuscu:[11.5,9.5],kararsiz:[6.5,7],aile:[9,8],emekli:[10,10]});
@@ -135,6 +135,6 @@ const KISI_CIZ={
    b('M-38,-46L-20,-44L-20,-34L-38,-36Z','#a8784f',{g:0,w:1.6});cizgi('M-32,-58L-31,-43',5.6);cizgi('M-32,-58L-31,-43',2.8,'#d9604e');cizgi('M-25,-55L-25,-42',5.2);cizgi('M-25,-55L-25,-42',2.5,'#3f6aa8')},
   sac(b){
    for(const s of[-1,1])b(`M${s*37},-140C${s*46},-134 ${s*57},-142 ${s*54},-152C${s*63},-158 ${s*59},-171 ${s*51},-171C${s*52},-183 ${s*41},-188 ${s*37},-180C${s*39},-168 ${s*39},-154 ${s*37},-140Z`,'#d9d3c8',{d:3,i:.2,w:2.1});
-   for(const q of['M-30,-187C-20,-203 10,-207 29,-192','M-22,-191C-10,-203 12,-204 24,-195','M-34,-182C-28,-194 -18,-199 -8,-201']){cizgi(q,4.4,'#aaa39a');cizgi(q,2.4,'#efeae0')}
-   b('M0,-122C-8,-130 -22,-128 -30,-116C-20,-112 -8,-113 0,-118C8,-113 20,-112 30,-116C22,-128 8,-130 0,-122Z','#d9d3c8',{d:2,w:1.9})}}
+   for(const q of['M-4,-211C-8,-222 -2,-230 7,-228','M5,-211C6,-219 13,-223 19,-219'])cizgi(q,2.6,'#aaa39a');
+   b('M0,-123C-10,-132 -32,-130 -46,-112C-32,-107 -12,-107 0,-114C12,-107 32,-107 46,-112C32,-130 10,-132 0,-123Z','#e4ddd2',{d:3,w:2});cizgi('M-30,-116q10,-6 19,-5M30,-116q-10,-6 -19,-5',1.3,'#b9afa2')}}
 };
