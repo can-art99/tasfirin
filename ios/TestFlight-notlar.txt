@@ -1,5 +1,5 @@
 Yenilikler
-• App Store'a gidecek 1.0 sürümü.
+• Mağaza, Paketler sayfasına "Kod gir" düğmesi geldi.
 
 Lütfen dene
-• Oyun açılıyor mu, kaydın duruyor mu? Ayarlar'da Gizlilik yazısı Safari'yi açıyor mu?
+• Düğmeye basınca Apple'ın kod ekranı açılıyor mu, kapatınca oyun kaldığı yerden sürüyor mu?
