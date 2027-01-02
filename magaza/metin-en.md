@@ -26,3 +26,8 @@ The game is free. If you'd like to decorate, the İznik, Village, Ramadan and Se
 
 ## Yenilikler
 • Taş Fırın now speaks English. Change the language at the top of Settings.
+
+## İnceleme notu
+New in 1.1: the game is now playable in English. It opens in English on devices not set to Turkish. To switch, open Settings on the start screen and tap "English" or "Türkçe" at the top left. Plays in landscape. No account is needed.
+
+In-app purchases: on the start screen tap Store (Mağaza), then Looks (Görünüm). Tap a card to preview it, then Buy (Satın al). Restore: "Restore purchases" at the bottom left of the same page. "Enter code" (Kod gir) on the Packs tab opens Apple's own offer code sheet.
