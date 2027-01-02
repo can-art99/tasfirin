@@ -1,0 +1,14 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:label="Taş Fırın" android:icon="@drawable/icon"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar.Fullscreen"
+        android:appCategory="game" android:allowBackup="false" android:usesCleartextTraffic="false">
+        <activity android:name=".GameActivity" android:exported="true"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

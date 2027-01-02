@@ -1,0 +1,83 @@
+name: Tas Firin Android
+on:
+  push:
+    branches: [main, android/play-console]
+    paths: ['android/**', '.github/workflows/android.yml', 'index.html', 'js/**', 'ses/**', 'font/**', 'gorsel/**', 'ios/**/Icon.png']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"
+          gradle -p android assembleDebug bundleRelease --no-daemon
+          cp android/build/outputs/apk/debug/*.apk TasFirin-test.apk
+          cp android/build/outputs/bundle/release/*.aab TasFirin-unsigned.aab
+          for asset in index.html js/baslat.js ses/muzik.m4a font/baloo-2-latin-wght-normal.woff2; do
+            unzip -p TasFirin-test.apk "assets/$asset" | cmp - "$asset"
+            unzip -p TasFirin-unsigned.aab "base/assets/$asset" | cmp - "$asset"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TasFirin-test
+          path: TasFirin-test.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TasFirin-intermediate-${{ github.run_id }}
+          overwrite: true
+          retention-days: 1
+          path: TasFirin-unsigned.aab
+  sign:
+    needs: build
+    if: github.ref == 'refs/heads/android/play-console' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/download-artifact@v4
+        with:
+          name: TasFirin-intermediate-${{ github.run_id }}
+      - name: Sign and verify TasFirin Play bundle
+        env:
+          UPLOAD_PEM: ${{ secrets.TASFIRIN_UPLOAD_PEM_B64 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          dir=$(mktemp -d)
+          trap 'rm -rf "$dir"' EXIT
+          printf %s "${UPLOAD_PEM:?Missing TasFirin upload secret}" | base64 -d > "$dir/key.pem"
+          unset UPLOAD_PEM
+          expected=c9ba979a73bf0d871d83b016262ffd7bcfddb86885959ff7ee03381c4f310ed0
+          openssl x509 -in "$dir/key.pem" -out tasfirin-upload.crt
+          test "$(openssl x509 -in tasfirin-upload.crt -outform DER | sha256sum | cut -d' ' -f1)" = "$expected"
+          export PASS="$(openssl rand -hex 32)"
+          openssl pkcs12 -export -in tasfirin-upload.crt -inkey "$dir/key.pem" -name tasfirin -out "$dir/upload.p12" -passout env:PASS
+          jarsigner -keystore "$dir/upload.p12" -storetype PKCS12 -storepass:env PASS -signedjar TasFirin.aab TasFirin-unsigned.aab tasfirin
+          jarsigner -verify -strict -keystore "$dir/upload.p12" -storetype PKCS12 -storepass:env PASS TasFirin.aab tasfirin
+          keytool -printcert -jarfile TasFirin.aab -rfc | openssl x509 -outform DER > "$dir/signer.der"
+          test "$(sha256sum "$dir/signer.der" | cut -d' ' -f1)" = "$expected"
+          sha256sum TasFirin.aab > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TasFirin-Play-${{ github.run_number }}
+          path: |
+            TasFirin.aab
+            tasfirin-upload.crt
+            SHA256SUMS
+          if-no-files-found: error
